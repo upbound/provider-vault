@@ -6,9 +6,15 @@ package clients
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
+	"net/http"
 	"os"
 	"strconv"
+	"strings"
+	"sync"
+	"time"
 
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	"github.com/crossplane/upjet/v2/pkg/terraform"
@@ -17,9 +23,12 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
+	"github.com/hashicorp/golang-lru/simplelru"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	tfsdk "github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
 	"github.com/hashicorp/terraform-provider-vault/xpprovider"
+	"github.com/hashicorp/vault/api"
+	"golang.org/x/sync/singleflight"
 
 	clusterv1beta1 "github.com/upbound/provider-vault/v4/apis/cluster/v1beta1"
 	namespacedv1beta1 "github.com/upbound/provider-vault/v4/apis/namespaced/v1beta1"
@@ -78,7 +87,89 @@ const (
 	serviceAccountTokenPath = "/var/run/secrets/kubernetes.io/serviceaccount/token"
 
 	credentialsSourceKubernetes xpv2.CredentialsSource = "Kubernetes"
+
+	errConfigure = "failed to configure the no-fork Vault client"
 )
+
+// tokenRefreshMargin is how long before its expiry a cached token stops being
+// reused, so that a reconcile never starts with a token about to expire.
+const tokenRefreshMargin = time.Minute
+
+// tokenReuseWithoutTTL bounds the reuse of tokens that report no TTL, such as
+// root tokens, so that the lookup still runs regularly.
+const tokenReuseWithoutTTL = 20 * time.Minute
+
+// tokenCacheSize bounds the number of provider configurations whose token is
+// remembered. The least recently used one is forgotten first.
+const tokenCacheSize = 1024
+
+var now = time.Now
+
+// A tokenCache remembers the token the Terraform provider ended up with for a
+// given provider configuration. The Terraform provider logs in and mints a
+// child token every time it is configured, and it is configured on every
+// reconcile, so without the cache every reconcile of every resource creates
+// one or two Vault leases that are never revoked.
+type tokenCache struct {
+	mu      sync.Mutex
+	entries *simplelru.LRU
+}
+
+type cachedToken struct {
+	token     string
+	expiresAt time.Time
+}
+
+func newTokenCache(size int) *tokenCache {
+	entries, err := simplelru.NewLRU(size, nil)
+	if err != nil {
+		panic(err)
+	}
+	return &tokenCache{entries: entries}
+}
+
+var (
+	tokens = newTokenCache(tokenCacheSize)
+	// logins collapses concurrent logins for one configuration into one.
+	logins singleflight.Group
+)
+
+func (c *tokenCache) get(key string) (string, bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	v, ok := c.entries.Get(key)
+	if !ok {
+		return "", false
+	}
+	e := v.(cachedToken)
+	if !now().Add(tokenRefreshMargin).Before(e.expiresAt) {
+		c.entries.Remove(key)
+		return "", false
+	}
+	return e.token, true
+}
+
+func (c *tokenCache) put(key, token string, expiresAt time.Time) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	c.entries.Add(key, cachedToken{token: token, expiresAt: expiresAt})
+}
+
+// drop forgets the token of a configuration, unless a newer token has
+// replaced it in the meantime.
+func (c *tokenCache) drop(key, token string) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if v, ok := c.entries.Peek(key); ok && v.(cachedToken).token == token {
+		c.entries.Remove(key)
+	}
+}
+
+func (c *tokenCache) len() int {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.entries.Len()
+}
 
 // credsKeys are copied from the credentials JSON as they are. authKeys are the
 // auth method blocks, which the Terraform provider declares as single element
@@ -119,11 +210,154 @@ func TerraformSetupBuilder(tfProvider *schema.Provider) terraform.SetupFn {
 			}
 		}
 
-		return ps, errors.Wrap(
-			configureNoForkVaultClient(ctx, &ps, *tfProvider),
-			"failed to configure the no-fork Vault client",
-		)
+		return configureWithCachedToken(ctx, ps, *tfProvider)
 	}
+}
+
+// configureWithCachedToken configures the Terraform provider, reusing the
+// token of an earlier login for the same configuration while it is valid. A
+// reused token is passed as the token with skip_child_token set and the
+// auth_login blocks removed, so the Terraform provider only looks the token
+// up instead of logging in and creating a child token again.
+//
+// The Terraform provider authenticates on the first GetClient call, not in
+// Configure, so the reused token is checked by calling GetClient here. If
+// Vault refuses it, for example because it was revoked, the cached entry is
+// dropped and the original configuration logs in again. Any other error is
+// returned and the entry is kept.
+func configureWithCachedToken(ctx context.Context, ps terraform.Setup, p schema.Provider) (terraform.Setup, error) {
+	key, err := configurationKey(ps.Configuration)
+	if err != nil {
+		return ps, errors.Wrap(err, errConfigure)
+	}
+
+	if token, ok := tokens.get(key); ok {
+		cached, err := configureWithToken(ctx, ps, p, token)
+		if err == nil {
+			return cached, nil
+		}
+		if !isRefused(err) {
+			return ps, errors.Wrap(err, errConfigure)
+		}
+		tokens.drop(key, token)
+	}
+
+	return login(ctx, key, ps, p)
+}
+
+// login configures the Terraform provider with the original configuration,
+// so that it logs in, and caches the resulting token. Concurrent logins for
+// the same configuration share the login of the first one.
+func login(ctx context.Context, key string, ps terraform.Setup, p schema.Provider) (terraform.Setup, error) {
+	var own *terraform.Setup
+	v, err, _ := logins.Do(key, func() (any, error) {
+		if token, ok := tokens.get(key); ok {
+			return token, nil
+		}
+		fresh := ps
+		if err := configureNoForkVaultClient(ctx, &fresh, p); err != nil {
+			return "", err
+		}
+		token, expiresAt, err := configuredToken(fresh.Meta)
+		if err != nil {
+			return "", err
+		}
+		tokens.put(key, token, expiresAt)
+		own = &fresh
+		return token, nil
+	})
+	if err != nil {
+		return ps, errors.Wrap(err, errConfigure)
+	}
+	if own != nil {
+		return *own, nil
+	}
+	setup, err := configureWithToken(ctx, ps, p, v.(string))
+	if err != nil {
+		return ps, errors.Wrap(err, errConfigure)
+	}
+	return setup, nil
+}
+
+// configureWithToken configures the Terraform provider with the given token
+// instead of the configured authentication, and makes it authenticate.
+func configureWithToken(ctx context.Context, ps terraform.Setup, p schema.Provider, token string) (terraform.Setup, error) {
+	cached := ps
+	cached.Configuration = withToken(ps.Configuration, token)
+	if err := configureNoForkVaultClient(ctx, &cached, p); err != nil {
+		return ps, err
+	}
+	if _, err := vaultClient(cached.Meta); err != nil {
+		return ps, err
+	}
+	return cached, nil
+}
+
+// isRefused reports whether Vault answered with permission denied, which it
+// does for a revoked or expired token.
+func isRefused(err error) bool {
+	var re *api.ResponseError
+	return errors.As(err, &re) && re.StatusCode == http.StatusForbidden
+}
+
+// configurationKey identifies a provider configuration, credentials included,
+// so that two ProviderConfigs only share a token when they are identical.
+func configurationKey(cfg terraform.ProviderConfiguration) (string, error) {
+	data, err := json.Marshal(cfg)
+	if err != nil {
+		return "", err
+	}
+	sum := sha256.Sum256(data)
+	return hex.EncodeToString(sum[:]), nil
+}
+
+// withToken returns a copy of the configuration that authenticates with the
+// given token instead of any auth_login block, and keeps it as is.
+func withToken(cfg terraform.ProviderConfiguration, token string) terraform.ProviderConfiguration {
+	out := make(terraform.ProviderConfiguration, len(cfg)+2)
+	for k, v := range cfg {
+		if strings.HasPrefix(k, keyAuthLogin) {
+			continue
+		}
+		out[k] = v
+	}
+	out[keyToken] = token
+	out[keySkipChildToken] = true
+	return out
+}
+
+// vaultClient returns the authenticated client of the configured Terraform
+// provider. The first call logs in.
+func vaultClient(meta any) (*api.Client, error) {
+	m, ok := meta.(interface {
+		GetClient() (*api.Client, error)
+	})
+	if !ok {
+		return nil, errors.Errorf("unexpected Terraform provider meta %T", meta)
+	}
+	return m.GetClient()
+}
+
+// configuredToken authenticates the configured Terraform provider and returns
+// the token it uses and when that token expires, read from the token itself
+// so that a child token and a login token are handled alike.
+func configuredToken(meta any) (string, time.Time, error) {
+	c, err := vaultClient(meta)
+	if err != nil {
+		return "", time.Time{}, err
+	}
+	info, err := c.Auth().Token().LookupSelf()
+	if err != nil {
+		return "", time.Time{}, errors.Wrap(err, "cannot look up the Vault token")
+	}
+	ttl, err := info.TokenTTL()
+	if err != nil {
+		return "", time.Time{}, errors.Wrap(err, "cannot read the Vault token TTL")
+	}
+	if ttl <= 0 {
+		ttl = tokenReuseWithoutTTL
+	}
+	return c.Token(), now().Add(ttl), nil
 }
 
 // setProviderConfiguration translates a ProviderConfig spec into the Terraform
