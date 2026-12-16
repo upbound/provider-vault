@@ -132,9 +132,17 @@ spec:
                           type: string
                         secretKey:
                           description: |-
-                            The AWS access key to use.
+                            The AWS secret key to use.
                             The AWS secret key to use
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                       type: object
                     type: array
                   azure:
@@ -177,6 +185,13 @@ spec:
                             The client secret for credentials to query the Azure APIs.
                             The client secret for credentials to query the Azure APIs
                           type: string
+                        encryptionMode:
+                          description: |-
+                            The encryption mode for the key. envelope for
+                            AES-GCM envelope encryption or raw to encrypt directly with the KMS key.
+                            Default is envelope.
+                            The encryption mode to use for the key. `envelope` uses AES-GCM envelope encryption, `raw` encrypts directly with the KMS key. If not set, Vault defaults to envelope.
+                          type: string
                         environment:
                           description: |-
                             The Azure Cloud environment API endpoints to use.
@@ -212,6 +227,14 @@ spec:
                             The tenant id for the Azure Active Directory organization.
                             The tenant id for the Azure Active Directory organization
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                         vaultName:
                           description: |-
                             The Key Vault vault to use for encryption and decryption.
@@ -290,6 +313,14 @@ spec:
                             The AWS region where the keys are stored (or will be stored).
                             The GCP region where the key ring was created.
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                       type: object
                     type: array
                   namespace:
@@ -363,6 +394,11 @@ spec:
                             to lookup the local library path.
                             The name of the kms_library stanza to use from Vault's config to lookup the local library path
                           type: string
+                        maxParallel:
+                          description: |-
+                            The number of concurrent requests that may be in flight to the HSM at any given time.
+                            The number of concurrent requests that may be in flight to the HSM at any given time. Default is 1
+                          type: number
                         mechanism:
                           description: |-
                             The encryption/decryption mechanism to use, specified as a
@@ -379,6 +415,14 @@ spec:
                             The PIN for login.
                             The PIN for login
                           type: string
+                        rsaOaepHash:
+                          description: |-
+                            The hash algorithm to use for RSA-OAEP encryption
+                            with mechanism CKM_RSA_PKCS_OAEP. Only applies when mechanism is set to
+                            CKM_RSA_PKCS_OAEP. Supported values are: sha1, sha224, sha256, sha384,
+                            sha512. If not set, Vault defaults to sha256.
+                            The hash algorithm to use for RSA-OAEP encryption with mechanism CKM_RSA_PKCS_OAEP. Only applies when 'mechanism' is set to 'CKM_RSA_PKCS_OAEP'. Supported values are: sha1, sha224, sha256, sha384, sha512. If not set, Vault defaults to sha256.
+                          type: string
                         slot:
                           description: |-
                             The slot number to use, specified as a string in a decimal format
@@ -390,6 +434,14 @@ spec:
                             The slot token label to use.
                             The slot token label to use
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                       type: object
                     type: array
                 type: object
@@ -479,9 +531,17 @@ spec:
                           type: string
                         secretKey:
                           description: |-
-                            The AWS access key to use.
+                            The AWS secret key to use.
                             The AWS secret key to use
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                       type: object
                     type: array
                   azure:
@@ -524,6 +584,13 @@ spec:
                             The client secret for credentials to query the Azure APIs.
                             The client secret for credentials to query the Azure APIs
                           type: string
+                        encryptionMode:
+                          description: |-
+                            The encryption mode for the key. envelope for
+                            AES-GCM envelope encryption or raw to encrypt directly with the KMS key.
+                            Default is envelope.
+                            The encryption mode to use for the key. `envelope` uses AES-GCM envelope encryption, `raw` encrypts directly with the KMS key. If not set, Vault defaults to envelope.
+                          type: string
                         environment:
                           description: |-
                             The Azure Cloud environment API endpoints to use.
@@ -559,6 +626,14 @@ spec:
                             The tenant id for the Azure Active Directory organization.
                             The tenant id for the Azure Active Directory organization
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                         vaultName:
                           description: |-
                             The Key Vault vault to use for encryption and decryption.
@@ -637,6 +712,14 @@ spec:
                             The AWS region where the keys are stored (or will be stored).
                             The GCP region where the key ring was created.
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                       type: object
                     type: array
                   namespace:
@@ -710,6 +793,11 @@ spec:
                             to lookup the local library path.
                             The name of the kms_library stanza to use from Vault's config to lookup the local library path
                           type: string
+                        maxParallel:
+                          description: |-
+                            The number of concurrent requests that may be in flight to the HSM at any given time.
+                            The number of concurrent requests that may be in flight to the HSM at any given time. Default is 1
+                          type: number
                         mechanism:
                           description: |-
                             The encryption/decryption mechanism to use, specified as a
@@ -726,6 +814,14 @@ spec:
                             The PIN for login.
                             The PIN for login
                           type: string
+                        rsaOaepHash:
+                          description: |-
+                            The hash algorithm to use for RSA-OAEP encryption
+                            with mechanism CKM_RSA_PKCS_OAEP. Only applies when mechanism is set to
+                            CKM_RSA_PKCS_OAEP. Supported values are: sha1, sha224, sha256, sha384,
+                            sha512. If not set, Vault defaults to sha256.
+                            The hash algorithm to use for RSA-OAEP encryption with mechanism CKM_RSA_PKCS_OAEP. Only applies when 'mechanism' is set to 'CKM_RSA_PKCS_OAEP'. Supported values are: sha1, sha224, sha256, sha384, sha512. If not set, Vault defaults to sha256.
+                          type: string
                         slot:
                           description: |-
                             The slot number to use, specified as a string in a decimal format
@@ -737,6 +833,14 @@ spec:
                             The slot token label to use.
                             The slot token label to use
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                       type: object
                     type: array
                 type: object
@@ -876,9 +980,17 @@ spec:
                           type: string
                         secretKey:
                           description: |-
-                            The AWS access key to use.
+                            The AWS secret key to use.
                             The AWS secret key to use
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                         uuid:
                           description: ID of the managed key read from Vault
                           type: string
@@ -924,6 +1036,13 @@ spec:
                             The client secret for credentials to query the Azure APIs.
                             The client secret for credentials to query the Azure APIs
                           type: string
+                        encryptionMode:
+                          description: |-
+                            The encryption mode for the key. envelope for
+                            AES-GCM envelope encryption or raw to encrypt directly with the KMS key.
+                            Default is envelope.
+                            The encryption mode to use for the key. `envelope` uses AES-GCM envelope encryption, `raw` encrypts directly with the KMS key. If not set, Vault defaults to envelope.
+                          type: string
                         environment:
                           description: |-
                             The Azure Cloud environment API endpoints to use.
@@ -959,6 +1078,14 @@ spec:
                             The tenant id for the Azure Active Directory organization.
                             The tenant id for the Azure Active Directory organization
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                         uuid:
                           description: ID of the managed key read from Vault
                           type: string
@@ -1040,6 +1167,14 @@ spec:
                             The AWS region where the keys are stored (or will be stored).
                             The GCP region where the key ring was created.
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                         uuid:
                           description: ID of the managed key read from Vault
                           type: string
@@ -1118,6 +1253,11 @@ spec:
                             to lookup the local library path.
                             The name of the kms_library stanza to use from Vault's config to lookup the local library path
                           type: string
+                        maxParallel:
+                          description: |-
+                            The number of concurrent requests that may be in flight to the HSM at any given time.
+                            The number of concurrent requests that may be in flight to the HSM at any given time. Default is 1
+                          type: number
                         mechanism:
                           description: |-
                             The encryption/decryption mechanism to use, specified as a
@@ -1134,6 +1274,14 @@ spec:
                             The PIN for login.
                             The PIN for login
                           type: string
+                        rsaOaepHash:
+                          description: |-
+                            The hash algorithm to use for RSA-OAEP encryption
+                            with mechanism CKM_RSA_PKCS_OAEP. Only applies when mechanism is set to
+                            CKM_RSA_PKCS_OAEP. Supported values are: sha1, sha224, sha256, sha384,
+                            sha512. If not set, Vault defaults to sha256.
+                            The hash algorithm to use for RSA-OAEP encryption with mechanism CKM_RSA_PKCS_OAEP. Only applies when 'mechanism' is set to 'CKM_RSA_PKCS_OAEP'. Supported values are: sha1, sha224, sha256, sha384, sha512. If not set, Vault defaults to sha256.
+                          type: string
                         slot:
                           description: |-
                             The slot number to use, specified as a string in a decimal format
@@ -1145,6 +1293,14 @@ spec:
                             The slot token label to use.
                             The slot token label to use
                           type: string
+                        usages:
+                          description: |-
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+                            A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+                          items:
+                            type: string
+                          type: array
+                          x-kubernetes-list-type: set
                         uuid:
                           description: ID of the managed key read from Vault
                           type: string

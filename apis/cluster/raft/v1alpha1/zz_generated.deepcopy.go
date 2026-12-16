@@ -362,6 +362,11 @@ func (in *SnapshotAgentConfigInitParameters) DeepCopyInto(out *SnapshotAgentConf
 		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
+	if in.AwsSecretAccessKeyWoSecretRef != nil {
+		in, out := &in.AwsSecretAccessKeyWoSecretRef, &out.AwsSecretAccessKeyWoSecretRef
+		*out = new(v2.SecretKeySelector)
+		**out = **in
+	}
 	if in.AwsSessionTokenSecretRef != nil {
 		in, out := &in.AwsSessionTokenSecretRef, &out.AwsSessionTokenSecretRef
 		*out = new(v2.SecretKeySelector)
@@ -454,6 +459,11 @@ func (in *SnapshotAgentConfigInitParameters) DeepCopyInto(out *SnapshotAgentConf
 	}
 	if in.Retain != nil {
 		in, out := &in.Retain, &out.Retain
+		*out = new(float64)
+		**out = **in
+	}
+	if in.SecretsWoVersion != nil {
+		in, out := &in.SecretsWoVersion, &out.SecretsWoVersion
 		*out = new(float64)
 		**out = **in
 	}
@@ -644,6 +654,11 @@ func (in *SnapshotAgentConfigObservation) DeepCopyInto(out *SnapshotAgentConfigO
 		*out = new(float64)
 		**out = **in
 	}
+	if in.SecretsWoVersion != nil {
+		in, out := &in.SecretsWoVersion, &out.SecretsWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.StorageType != nil {
 		in, out := &in.StorageType, &out.StorageType
 		*out = new(string)
@@ -716,6 +731,11 @@ func (in *SnapshotAgentConfigParameters) DeepCopyInto(out *SnapshotAgentConfigPa
 	}
 	if in.AwsSecretAccessKeySecretRef != nil {
 		in, out := &in.AwsSecretAccessKeySecretRef, &out.AwsSecretAccessKeySecretRef
+		*out = new(v2.SecretKeySelector)
+		**out = **in
+	}
+	if in.AwsSecretAccessKeyWoSecretRef != nil {
+		in, out := &in.AwsSecretAccessKeyWoSecretRef, &out.AwsSecretAccessKeyWoSecretRef
 		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
@@ -811,6 +831,11 @@ func (in *SnapshotAgentConfigParameters) DeepCopyInto(out *SnapshotAgentConfigPa
 	}
 	if in.Retain != nil {
 		in, out := &in.Retain, &out.Retain
+		*out = new(float64)
+		**out = **in
+	}
+	if in.SecretsWoVersion != nil {
+		in, out := &in.SecretsWoVersion, &out.SecretsWoVersion
 		*out = new(float64)
 		**out = **in
 	}

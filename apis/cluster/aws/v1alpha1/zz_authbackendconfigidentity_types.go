@@ -42,7 +42,7 @@ type AuthBackendConfigIdentityInitParameters struct {
 	EC2Metadata []*string `json:"ec2Metadata,omitempty" tf:"ec2_metadata,omitempty"`
 
 	// How to generate the identity alias when using the iam auth method. Valid choices are
-	// role_id, unique_id, and full_arn. Defaults to role_id
+	// role_id, unique_id, full_arn, and canonical_arn. Defaults to role_id. canonical_arn requires Vault 1.16+.
 	// How to generate the identity alias when using the iam auth method.
 	IAMAlias *string `json:"iamAlias,omitempty" tf:"iam_alias,omitempty"`
 
@@ -79,7 +79,7 @@ type AuthBackendConfigIdentityObservation struct {
 	EC2Metadata []*string `json:"ec2Metadata,omitempty" tf:"ec2_metadata,omitempty"`
 
 	// How to generate the identity alias when using the iam auth method. Valid choices are
-	// role_id, unique_id, and full_arn. Defaults to role_id
+	// role_id, unique_id, full_arn, and canonical_arn. Defaults to role_id. canonical_arn requires Vault 1.16+.
 	// How to generate the identity alias when using the iam auth method.
 	IAMAlias *string `json:"iamAlias,omitempty" tf:"iam_alias,omitempty"`
 
@@ -131,7 +131,7 @@ type AuthBackendConfigIdentityParameters struct {
 	EC2Metadata []*string `json:"ec2Metadata,omitempty" tf:"ec2_metadata,omitempty"`
 
 	// How to generate the identity alias when using the iam auth method. Valid choices are
-	// role_id, unique_id, and full_arn. Defaults to role_id
+	// role_id, unique_id, full_arn, and canonical_arn. Defaults to role_id. canonical_arn requires Vault 1.16+.
 	// How to generate the identity alias when using the iam auth method.
 	// +kubebuilder:validation:Optional
 	IAMAlias *string `json:"iamAlias,omitempty" tf:"iam_alias,omitempty"`

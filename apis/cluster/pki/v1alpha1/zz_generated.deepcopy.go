@@ -200,6 +200,16 @@ func (in *SecretBackendCertInitParameters) DeepCopyInto(out *SecretBackendCertIn
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
+	if in.JksPrivateKeyAlias != nil {
+		in, out := &in.JksPrivateKeyAlias, &out.JksPrivateKeyAlias
+		*out = new(string)
+		**out = **in
+	}
 	if in.MinSecondsRemaining != nil {
 		in, out := &in.MinSecondsRemaining, &out.MinSecondsRemaining
 		*out = new(float64)
@@ -240,6 +250,16 @@ func (in *SecretBackendCertInitParameters) DeepCopyInto(out *SecretBackendCertIn
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.PrivateKeyFormat != nil {
 		in, out := &in.PrivateKeyFormat, &out.PrivateKeyFormat
@@ -417,6 +437,16 @@ func (in *SecretBackendCertObservation) DeepCopyInto(out *SecretBackendCertObser
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
+	if in.JksPrivateKeyAlias != nil {
+		in, out := &in.JksPrivateKeyAlias, &out.JksPrivateKeyAlias
+		*out = new(string)
+		**out = **in
+	}
 	if in.MinSecondsRemaining != nil {
 		in, out := &in.MinSecondsRemaining, &out.MinSecondsRemaining
 		*out = new(float64)
@@ -447,6 +477,16 @@ func (in *SecretBackendCertObservation) DeepCopyInto(out *SecretBackendCertObser
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.PrivateKeyFormat != nil {
 		in, out := &in.PrivateKeyFormat, &out.PrivateKeyFormat
@@ -592,6 +632,16 @@ func (in *SecretBackendCertParameters) DeepCopyInto(out *SecretBackendCertParame
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
+	if in.JksPrivateKeyAlias != nil {
+		in, out := &in.JksPrivateKeyAlias, &out.JksPrivateKeyAlias
+		*out = new(string)
+		**out = **in
+	}
 	if in.MinSecondsRemaining != nil {
 		in, out := &in.MinSecondsRemaining, &out.MinSecondsRemaining
 		*out = new(float64)
@@ -632,6 +682,16 @@ func (in *SecretBackendCertParameters) DeepCopyInto(out *SecretBackendCertParame
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.PrivateKeyFormat != nil {
 		in, out := &in.PrivateKeyFormat, &out.PrivateKeyFormat
@@ -1732,6 +1792,17 @@ func (in *SecretBackendConfigUrlsInitParameters) DeepCopyInto(out *SecretBackend
 			}
 		}
 	}
+	if in.DeltaCrlDistributionPoints != nil {
+		in, out := &in.DeltaCrlDistributionPoints, &out.DeltaCrlDistributionPoints
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.EnableTemplating != nil {
 		in, out := &in.EnableTemplating, &out.EnableTemplating
 		*out = new(bool)
@@ -1827,6 +1898,17 @@ func (in *SecretBackendConfigUrlsObservation) DeepCopyInto(out *SecretBackendCon
 			}
 		}
 	}
+	if in.DeltaCrlDistributionPoints != nil {
+		in, out := &in.DeltaCrlDistributionPoints, &out.DeltaCrlDistributionPoints
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.EnableTemplating != nil {
 		in, out := &in.EnableTemplating, &out.EnableTemplating
 		*out = new(bool)
@@ -1896,6 +1978,17 @@ func (in *SecretBackendConfigUrlsParameters) DeepCopyInto(out *SecretBackendConf
 	}
 	if in.CrlDistributionPoints != nil {
 		in, out := &in.CrlDistributionPoints, &out.CrlDistributionPoints
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.DeltaCrlDistributionPoints != nil {
+		in, out := &in.DeltaCrlDistributionPoints, &out.DeltaCrlDistributionPoints
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {
@@ -2522,6 +2615,11 @@ func (in *SecretBackendIntermediateCertRequestInitParameters) DeepCopyInto(out *
 		*out = new(string)
 		**out = **in
 	}
+	if in.ParameterSet != nil {
+		in, out := &in.ParameterSet, &out.ParameterSet
+		*out = new(string)
+		**out = **in
+	}
 	if in.PostalCode != nil {
 		in, out := &in.PostalCode, &out.PostalCode
 		*out = new(string)
@@ -2754,6 +2852,11 @@ func (in *SecretBackendIntermediateCertRequestObservation) DeepCopyInto(out *Sec
 		*out = new(string)
 		**out = **in
 	}
+	if in.ParameterSet != nil {
+		in, out := &in.ParameterSet, &out.ParameterSet
+		*out = new(string)
+		**out = **in
+	}
 	if in.PostalCode != nil {
 		in, out := &in.PostalCode, &out.PostalCode
 		*out = new(string)
@@ -2951,6 +3054,11 @@ func (in *SecretBackendIntermediateCertRequestParameters) DeepCopyInto(out *Secr
 	}
 	if in.Ou != nil {
 		in, out := &in.Ou, &out.Ou
+		*out = new(string)
+		**out = **in
+	}
+	if in.ParameterSet != nil {
+		in, out := &in.ParameterSet, &out.ParameterSet
 		*out = new(string)
 		**out = **in
 	}
@@ -3354,6 +3462,17 @@ func (in *SecretBackendIssuerInitParameters) DeepCopyInto(out *SecretBackendIssu
 			}
 		}
 	}
+	if in.DeltaCrlDistributionPoints != nil {
+		in, out := &in.DeltaCrlDistributionPoints, &out.DeltaCrlDistributionPoints
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.DisableCriticalExtensionChecks != nil {
 		in, out := &in.DisableCriticalExtensionChecks, &out.DisableCriticalExtensionChecks
 		*out = new(bool)
@@ -3515,6 +3634,17 @@ func (in *SecretBackendIssuerObservation) DeepCopyInto(out *SecretBackendIssuerO
 			}
 		}
 	}
+	if in.DeltaCrlDistributionPoints != nil {
+		in, out := &in.DeltaCrlDistributionPoints, &out.DeltaCrlDistributionPoints
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
 	if in.DisableCriticalExtensionChecks != nil {
 		in, out := &in.DisableCriticalExtensionChecks, &out.DisableCriticalExtensionChecks
 		*out = new(bool)
@@ -3645,6 +3775,17 @@ func (in *SecretBackendIssuerParameters) DeepCopyInto(out *SecretBackendIssuerPa
 	}
 	if in.CrlDistributionPoints != nil {
 		in, out := &in.CrlDistributionPoints, &out.CrlDistributionPoints
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
+	}
+	if in.DeltaCrlDistributionPoints != nil {
+		in, out := &in.DeltaCrlDistributionPoints, &out.DeltaCrlDistributionPoints
 		*out = make([]*string, len(*in))
 		for i := range *in {
 			if (*in)[i] != nil {
@@ -4112,6 +4253,11 @@ func (in *SecretBackendRoleInitParameters) DeepCopyInto(out *SecretBackendRoleIn
 			}
 		}
 	}
+	if in.ParameterSet != nil {
+		in, out := &in.ParameterSet, &out.ParameterSet
+		*out = new(string)
+		**out = **in
+	}
 	if in.PolicyIdentifier != nil {
 		in, out := &in.PolicyIdentifier, &out.PolicyIdentifier
 		*out = make([]PolicyIdentifierInitParameters, len(*in))
@@ -4528,6 +4674,11 @@ func (in *SecretBackendRoleObservation) DeepCopyInto(out *SecretBackendRoleObser
 			}
 		}
 	}
+	if in.ParameterSet != nil {
+		in, out := &in.ParameterSet, &out.ParameterSet
+		*out = new(string)
+		**out = **in
+	}
 	if in.PolicyIdentifier != nil {
 		in, out := &in.PolicyIdentifier, &out.PolicyIdentifier
 		*out = make([]PolicyIdentifierObservation, len(*in))
@@ -4917,6 +5068,11 @@ func (in *SecretBackendRoleParameters) DeepCopyInto(out *SecretBackendRoleParame
 			}
 		}
 	}
+	if in.ParameterSet != nil {
+		in, out := &in.ParameterSet, &out.ParameterSet
+		*out = new(string)
+		**out = **in
+	}
 	if in.PolicyIdentifier != nil {
 		in, out := &in.PolicyIdentifier, &out.PolicyIdentifier
 		*out = make([]PolicyIdentifierParameters, len(*in))
@@ -5191,6 +5347,16 @@ func (in *SecretBackendRootCertInitParameters) DeepCopyInto(out *SecretBackendRo
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
+	if in.JksPrivateKeyAlias != nil {
+		in, out := &in.JksPrivateKeyAlias, &out.JksPrivateKeyAlias
+		*out = new(string)
+		**out = **in
+	}
 	if in.KeyBits != nil {
 		in, out := &in.KeyBits, &out.KeyBits
 		*out = new(float64)
@@ -5278,6 +5444,11 @@ func (in *SecretBackendRootCertInitParameters) DeepCopyInto(out *SecretBackendRo
 		*out = new(string)
 		**out = **in
 	}
+	if in.ParameterSet != nil {
+		in, out := &in.ParameterSet, &out.ParameterSet
+		*out = new(string)
+		**out = **in
+	}
 	if in.PermittedDNSDomains != nil {
 		in, out := &in.PermittedDNSDomains, &out.PermittedDNSDomains
 		*out = make([]*string, len(*in))
@@ -5321,6 +5492,16 @@ func (in *SecretBackendRootCertInitParameters) DeepCopyInto(out *SecretBackendRo
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.PostalCode != nil {
 		in, out := &in.PostalCode, &out.PostalCode
@@ -5536,6 +5717,16 @@ func (in *SecretBackendRootCertObservation) DeepCopyInto(out *SecretBackendRootC
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
+	if in.JksPrivateKeyAlias != nil {
+		in, out := &in.JksPrivateKeyAlias, &out.JksPrivateKeyAlias
+		*out = new(string)
+		**out = **in
+	}
 	if in.KeyBits != nil {
 		in, out := &in.KeyBits, &out.KeyBits
 		*out = new(float64)
@@ -5628,6 +5819,11 @@ func (in *SecretBackendRootCertObservation) DeepCopyInto(out *SecretBackendRootC
 		*out = new(string)
 		**out = **in
 	}
+	if in.ParameterSet != nil {
+		in, out := &in.ParameterSet, &out.ParameterSet
+		*out = new(string)
+		**out = **in
+	}
 	if in.PermittedDNSDomains != nil {
 		in, out := &in.PermittedDNSDomains, &out.PermittedDNSDomains
 		*out = make([]*string, len(*in))
@@ -5671,6 +5867,16 @@ func (in *SecretBackendRootCertObservation) DeepCopyInto(out *SecretBackendRootC
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.PostalCode != nil {
 		in, out := &in.PostalCode, &out.PostalCode
@@ -5849,6 +6055,16 @@ func (in *SecretBackendRootCertParameters) DeepCopyInto(out *SecretBackendRootCe
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
+	if in.JksPrivateKeyAlias != nil {
+		in, out := &in.JksPrivateKeyAlias, &out.JksPrivateKeyAlias
+		*out = new(string)
+		**out = **in
+	}
 	if in.KeyBits != nil {
 		in, out := &in.KeyBits, &out.KeyBits
 		*out = new(float64)
@@ -5936,6 +6152,11 @@ func (in *SecretBackendRootCertParameters) DeepCopyInto(out *SecretBackendRootCe
 		*out = new(string)
 		**out = **in
 	}
+	if in.ParameterSet != nil {
+		in, out := &in.ParameterSet, &out.ParameterSet
+		*out = new(string)
+		**out = **in
+	}
 	if in.PermittedDNSDomains != nil {
 		in, out := &in.PermittedDNSDomains, &out.PermittedDNSDomains
 		*out = make([]*string, len(*in))
@@ -5979,6 +6200,16 @@ func (in *SecretBackendRootCertParameters) DeepCopyInto(out *SecretBackendRootCe
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.PostalCode != nil {
 		in, out := &in.PostalCode, &out.PostalCode
@@ -6209,6 +6440,11 @@ func (in *SecretBackendRootSignIntermediateInitParameters) DeepCopyInto(out *Sec
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
 	if in.KeyUsage != nil {
 		in, out := &in.KeyUsage, &out.KeyUsage
 		*out = make([]*string, len(*in))
@@ -6309,6 +6545,16 @@ func (in *SecretBackendRootSignIntermediateInitParameters) DeepCopyInto(out *Sec
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.PostalCode != nil {
 		in, out := &in.PostalCode, &out.PostalCode
@@ -6545,6 +6791,11 @@ func (in *SecretBackendRootSignIntermediateObservation) DeepCopyInto(out *Secret
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
 	if in.KeyUsage != nil {
 		in, out := &in.KeyUsage, &out.KeyUsage
 		*out = make([]*string, len(*in))
@@ -6645,6 +6896,16 @@ func (in *SecretBackendRootSignIntermediateObservation) DeepCopyInto(out *Secret
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.PostalCode != nil {
 		in, out := &in.PostalCode, &out.PostalCode
@@ -6823,6 +7084,11 @@ func (in *SecretBackendRootSignIntermediateParameters) DeepCopyInto(out *SecretB
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
 	if in.KeyUsage != nil {
 		in, out := &in.KeyUsage, &out.KeyUsage
 		*out = make([]*string, len(*in))
@@ -6923,6 +7189,16 @@ func (in *SecretBackendRootSignIntermediateParameters) DeepCopyInto(out *SecretB
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.PostalCode != nil {
 		in, out := &in.PostalCode, &out.PostalCode
@@ -7129,6 +7405,11 @@ func (in *SecretBackendSignInitParameters) DeepCopyInto(out *SecretBackendSignIn
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
 	if in.MinSecondsRemaining != nil {
 		in, out := &in.MinSecondsRemaining, &out.MinSecondsRemaining
 		*out = new(float64)
@@ -7169,6 +7450,16 @@ func (in *SecretBackendSignInitParameters) DeepCopyInto(out *SecretBackendSignIn
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.RemoveRootsFromChain != nil {
 		in, out := &in.RemoveRootsFromChain, &out.RemoveRootsFromChain
@@ -7331,6 +7622,11 @@ func (in *SecretBackendSignObservation) DeepCopyInto(out *SecretBackendSignObser
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
 	if in.MinSecondsRemaining != nil {
 		in, out := &in.MinSecondsRemaining, &out.MinSecondsRemaining
 		*out = new(float64)
@@ -7361,6 +7657,16 @@ func (in *SecretBackendSignObservation) DeepCopyInto(out *SecretBackendSignObser
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.RemoveRootsFromChain != nil {
 		in, out := &in.RemoveRootsFromChain, &out.RemoveRootsFromChain
@@ -7480,6 +7786,11 @@ func (in *SecretBackendSignParameters) DeepCopyInto(out *SecretBackendSignParame
 		*out = new(string)
 		**out = **in
 	}
+	if in.JksPassword != nil {
+		in, out := &in.JksPassword, &out.JksPassword
+		*out = new(string)
+		**out = **in
+	}
 	if in.MinSecondsRemaining != nil {
 		in, out := &in.MinSecondsRemaining, &out.MinSecondsRemaining
 		*out = new(float64)
@@ -7520,6 +7831,16 @@ func (in *SecretBackendSignParameters) DeepCopyInto(out *SecretBackendSignParame
 				**out = **in
 			}
 		}
+	}
+	if in.Pkcs12Encoder != nil {
+		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
+		*out = new(string)
+		**out = **in
+	}
+	if in.Pkcs12Password != nil {
+		in, out := &in.Pkcs12Password, &out.Pkcs12Password
+		*out = new(string)
+		**out = **in
 	}
 	if in.RemoveRootsFromChain != nil {
 		in, out := &in.RemoveRootsFromChain, &out.RemoveRootsFromChain

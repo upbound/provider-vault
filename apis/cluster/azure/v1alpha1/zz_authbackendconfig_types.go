@@ -15,6 +15,10 @@ import (
 
 type AuthBackendConfigInitParameters struct {
 
+	// The authentication method used by Vault to access Azure APIs. The following values are supported: root_creds, plugin_wif, msi, aks_wif. Requires Vault 2.2.0+.
+	// The authentication method used by Vault to access Azure APIs. The following values are supported: root_creds, plugin_wif, msi, aks_wif. plugin_wif requires Vault Enterprise.
+	AuthType *string `json:"authType,omitempty" tf:"auth_type,omitempty"`
+
 	// The path the Azure auth backend being configured was
 	// mounted at.  Defaults to azure.
 	// Unique name of the auth backend to configure.
@@ -129,6 +133,10 @@ type AuthBackendConfigInitParameters struct {
 
 type AuthBackendConfigObservation struct {
 
+	// The authentication method used by Vault to access Azure APIs. The following values are supported: root_creds, plugin_wif, msi, aks_wif. Requires Vault 2.2.0+.
+	// The authentication method used by Vault to access Azure APIs. The following values are supported: root_creds, plugin_wif, msi, aks_wif. plugin_wif requires Vault Enterprise.
+	AuthType *string `json:"authType,omitempty" tf:"auth_type,omitempty"`
+
 	// The path the Azure auth backend being configured was
 	// mounted at.  Defaults to azure.
 	// Unique name of the auth backend to configure.
@@ -212,6 +220,11 @@ type AuthBackendConfigObservation struct {
 }
 
 type AuthBackendConfigParameters struct {
+
+	// The authentication method used by Vault to access Azure APIs. The following values are supported: root_creds, plugin_wif, msi, aks_wif. Requires Vault 2.2.0+.
+	// The authentication method used by Vault to access Azure APIs. The following values are supported: root_creds, plugin_wif, msi, aks_wif. plugin_wif requires Vault Enterprise.
+	// +kubebuilder:validation:Optional
+	AuthType *string `json:"authType,omitempty" tf:"auth_type,omitempty"`
 
 	// The path the Azure auth backend being configured was
 	// mounted at.  Defaults to azure.

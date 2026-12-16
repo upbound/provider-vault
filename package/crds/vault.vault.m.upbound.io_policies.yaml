@@ -59,6 +59,11 @@ spec:
             properties:
               forProvider:
                 properties:
+                  allowOverwrite:
+                    description: |-
+                      Allow overwriting policies with the same name. Defaults to true. This will be removed in the next major release and the default behavior will be not overwrite policies.
+                      Allow overwriting an existing policy. Defaults to `true` for backwards compatibility purposes.
+                    type: boolean
                   name:
                     description: |-
                       The name of the policy
@@ -91,6 +96,11 @@ spec:
                   for example because of an external controller is managing them, like an
                   autoscaler.
                 properties:
+                  allowOverwrite:
+                    description: |-
+                      Allow overwriting policies with the same name. Defaults to true. This will be removed in the next major release and the default behavior will be not overwrite policies.
+                      Allow overwriting an existing policy. Defaults to `true` for backwards compatibility purposes.
+                    type: boolean
                   name:
                     description: |-
                       The name of the policy
@@ -182,6 +192,11 @@ spec:
             properties:
               atProvider:
                 properties:
+                  allowOverwrite:
+                    description: |-
+                      Allow overwriting policies with the same name. Defaults to true. This will be removed in the next major release and the default behavior will be not overwrite policies.
+                      Allow overwriting an existing policy. Defaults to `true` for backwards compatibility purposes.
+                    type: boolean
                   id:
                     type: string
                   name:

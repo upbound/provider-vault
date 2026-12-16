@@ -15,6 +15,10 @@ import (
 
 type PolicyInitParameters struct {
 
+	// Allow overwriting policies with the same name. Defaults to true. This will be removed in the next major release and the default behavior will be not overwrite policies.
+	// Allow overwriting an existing policy. Defaults to `true` for backwards compatibility purposes.
+	AllowOverwrite *bool `json:"allowOverwrite,omitempty" tf:"allow_overwrite,omitempty"`
+
 	// The name of the policy
 	// Name of the policy
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -32,6 +36,11 @@ type PolicyInitParameters struct {
 }
 
 type PolicyObservation struct {
+
+	// Allow overwriting policies with the same name. Defaults to true. This will be removed in the next major release and the default behavior will be not overwrite policies.
+	// Allow overwriting an existing policy. Defaults to `true` for backwards compatibility purposes.
+	AllowOverwrite *bool `json:"allowOverwrite,omitempty" tf:"allow_overwrite,omitempty"`
+
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// The name of the policy
@@ -51,6 +60,11 @@ type PolicyObservation struct {
 }
 
 type PolicyParameters struct {
+
+	// Allow overwriting policies with the same name. Defaults to true. This will be removed in the next major release and the default behavior will be not overwrite policies.
+	// Allow overwriting an existing policy. Defaults to `true` for backwards compatibility purposes.
+	// +kubebuilder:validation:Optional
+	AllowOverwrite *bool `json:"allowOverwrite,omitempty" tf:"allow_overwrite,omitempty"`
 
 	// The name of the policy
 	// Name of the policy

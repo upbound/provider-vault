@@ -55,10 +55,19 @@ type CloudSecretBackendInitParameters struct {
 	// Human-friendly description of the mount for the backend.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
+	// Cancels all upcoming rotations of the root token
+	// until unset. Requires Vault Enterprise 2.2.0+.
+	// Stops rotation of the root credential until set to false.
+	DisableAutomatedRotation *bool `json:"disableAutomatedRotation,omitempty" tf:"disable_automated_rotation,omitempty"`
+
 	// If set, opts out of mount migration on path updates.
 	// See here for more info on Mount Migration
 	// If set, opts out of mount migration on path updates.
 	DisableRemount *bool `json:"disableRemount,omitempty" tf:"disable_remount,omitempty"`
+
+	// The maximum amount of time in seconds the root token
+	// issued by rotation is valid for. Requires Vault 2.2.0+. Acts as an upper-bound safety net; Vault manages the root token lifecycle.
+	ExplicitMaxTTL *float64 `json:"explicitMaxTtl,omitempty" tf:"explicit_max_ttl,omitempty"`
 
 	// Boolean flag that can be explicitly set to true to enable the secrets engine to access Vault's external entropy source
 	// Enable the secrets engine to access Vault's external entropy source
@@ -107,6 +116,26 @@ type CloudSecretBackendInitParameters struct {
 	// registered, the latest versioned plugin registered, or a built-in plugin in that order of precedence.
 	// Specifies the semantic version of the plugin to use, e.g. 'v1.0.0'
 	PluginVersion *string `json:"pluginVersion,omitempty" tf:"plugin_version,omitempty"`
+
+	// The amount of time in seconds Vault should wait before
+	// rotating the root token. A zero value tells Vault not to rotate the root token. The
+	// minimum rotation period is 10 seconds. Requires Vault Enterprise 2.2.0+. Mutually
+	// exclusive with rotation_schedule.
+	// The period of time in seconds between each rotation of the root credential. Cannot be used with rotation_schedule.
+	RotationPeriod *float64 `json:"rotationPeriod,omitempty" tf:"rotation_period,omitempty"`
+
+	// The schedule, in cron-style time format
+	// defining the schedule on which Vault should rotate the root token. Requires Vault
+	// Enterprise 2.2.0+. Mutually exclusive with rotation_period.
+	// The cron-style schedule for the root credential to be rotated on. Cannot be used with rotation_period.
+	RotationSchedule *string `json:"rotationSchedule,omitempty" tf:"rotation_schedule,omitempty"`
+
+	// The maximum amount of time in seconds allowed to complete
+	// a rotation when a scheduled token rotation occurs. The default rotation window is
+	// unbound and the minimum allowable window is 3600. Only valid with rotation_schedule.
+	// Requires Vault Enterprise 2.2.0+.
+	// The maximum amount of time in seconds Vault is allowed to complete a rotation once a scheduled rotation is triggered. Can only be used with rotation_schedule.
+	RotationWindow *float64 `json:"rotationWindow,omitempty" tf:"rotation_window,omitempty"`
 
 	// Boolean flag that can be explicitly set to true to enable seal wrapping for the mount, causing values stored by the mount to be wrapped by the seal's encryption capability
 	// Enable seal wrapping for the mount, causing values stored by the mount to be wrapped by the seal's encryption capability
@@ -167,10 +196,19 @@ type CloudSecretBackendObservation struct {
 	// Human-friendly description of the mount for the backend.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
+	// Cancels all upcoming rotations of the root token
+	// until unset. Requires Vault Enterprise 2.2.0+.
+	// Stops rotation of the root credential until set to false.
+	DisableAutomatedRotation *bool `json:"disableAutomatedRotation,omitempty" tf:"disable_automated_rotation,omitempty"`
+
 	// If set, opts out of mount migration on path updates.
 	// See here for more info on Mount Migration
 	// If set, opts out of mount migration on path updates.
 	DisableRemount *bool `json:"disableRemount,omitempty" tf:"disable_remount,omitempty"`
+
+	// The maximum amount of time in seconds the root token
+	// issued by rotation is valid for. Requires Vault 2.2.0+. Acts as an upper-bound safety net; Vault manages the root token lifecycle.
+	ExplicitMaxTTL *float64 `json:"explicitMaxTtl,omitempty" tf:"explicit_max_ttl,omitempty"`
 
 	// Boolean flag that can be explicitly set to true to enable the secrets engine to access Vault's external entropy source
 	// Enable the secrets engine to access Vault's external entropy source
@@ -221,6 +259,26 @@ type CloudSecretBackendObservation struct {
 	// registered, the latest versioned plugin registered, or a built-in plugin in that order of precedence.
 	// Specifies the semantic version of the plugin to use, e.g. 'v1.0.0'
 	PluginVersion *string `json:"pluginVersion,omitempty" tf:"plugin_version,omitempty"`
+
+	// The amount of time in seconds Vault should wait before
+	// rotating the root token. A zero value tells Vault not to rotate the root token. The
+	// minimum rotation period is 10 seconds. Requires Vault Enterprise 2.2.0+. Mutually
+	// exclusive with rotation_schedule.
+	// The period of time in seconds between each rotation of the root credential. Cannot be used with rotation_schedule.
+	RotationPeriod *float64 `json:"rotationPeriod,omitempty" tf:"rotation_period,omitempty"`
+
+	// The schedule, in cron-style time format
+	// defining the schedule on which Vault should rotate the root token. Requires Vault
+	// Enterprise 2.2.0+. Mutually exclusive with rotation_period.
+	// The cron-style schedule for the root credential to be rotated on. Cannot be used with rotation_period.
+	RotationSchedule *string `json:"rotationSchedule,omitempty" tf:"rotation_schedule,omitempty"`
+
+	// The maximum amount of time in seconds allowed to complete
+	// a rotation when a scheduled token rotation occurs. The default rotation window is
+	// unbound and the minimum allowable window is 3600. Only valid with rotation_schedule.
+	// Requires Vault Enterprise 2.2.0+.
+	// The maximum amount of time in seconds Vault is allowed to complete a rotation once a scheduled rotation is triggered. Can only be used with rotation_schedule.
+	RotationWindow *float64 `json:"rotationWindow,omitempty" tf:"rotation_window,omitempty"`
 
 	// Boolean flag that can be explicitly set to true to enable seal wrapping for the mount, causing values stored by the mount to be wrapped by the seal's encryption capability
 	// Enable seal wrapping for the mount, causing values stored by the mount to be wrapped by the seal's encryption capability
@@ -283,11 +341,22 @@ type CloudSecretBackendParameters struct {
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
+	// Cancels all upcoming rotations of the root token
+	// until unset. Requires Vault Enterprise 2.2.0+.
+	// Stops rotation of the root credential until set to false.
+	// +kubebuilder:validation:Optional
+	DisableAutomatedRotation *bool `json:"disableAutomatedRotation,omitempty" tf:"disable_automated_rotation,omitempty"`
+
 	// If set, opts out of mount migration on path updates.
 	// See here for more info on Mount Migration
 	// If set, opts out of mount migration on path updates.
 	// +kubebuilder:validation:Optional
 	DisableRemount *bool `json:"disableRemount,omitempty" tf:"disable_remount,omitempty"`
+
+	// The maximum amount of time in seconds the root token
+	// issued by rotation is valid for. Requires Vault 2.2.0+. Acts as an upper-bound safety net; Vault manages the root token lifecycle.
+	// +kubebuilder:validation:Optional
+	ExplicitMaxTTL *float64 `json:"explicitMaxTtl,omitempty" tf:"explicit_max_ttl,omitempty"`
 
 	// Boolean flag that can be explicitly set to true to enable the secrets engine to access Vault's external entropy source
 	// Enable the secrets engine to access Vault's external entropy source
@@ -346,6 +415,29 @@ type CloudSecretBackendParameters struct {
 	// Specifies the semantic version of the plugin to use, e.g. 'v1.0.0'
 	// +kubebuilder:validation:Optional
 	PluginVersion *string `json:"pluginVersion,omitempty" tf:"plugin_version,omitempty"`
+
+	// The amount of time in seconds Vault should wait before
+	// rotating the root token. A zero value tells Vault not to rotate the root token. The
+	// minimum rotation period is 10 seconds. Requires Vault Enterprise 2.2.0+. Mutually
+	// exclusive with rotation_schedule.
+	// The period of time in seconds between each rotation of the root credential. Cannot be used with rotation_schedule.
+	// +kubebuilder:validation:Optional
+	RotationPeriod *float64 `json:"rotationPeriod,omitempty" tf:"rotation_period,omitempty"`
+
+	// The schedule, in cron-style time format
+	// defining the schedule on which Vault should rotate the root token. Requires Vault
+	// Enterprise 2.2.0+. Mutually exclusive with rotation_period.
+	// The cron-style schedule for the root credential to be rotated on. Cannot be used with rotation_period.
+	// +kubebuilder:validation:Optional
+	RotationSchedule *string `json:"rotationSchedule,omitempty" tf:"rotation_schedule,omitempty"`
+
+	// The maximum amount of time in seconds allowed to complete
+	// a rotation when a scheduled token rotation occurs. The default rotation window is
+	// unbound and the minimum allowable window is 3600. Only valid with rotation_schedule.
+	// Requires Vault Enterprise 2.2.0+.
+	// The maximum amount of time in seconds Vault is allowed to complete a rotation once a scheduled rotation is triggered. Can only be used with rotation_schedule.
+	// +kubebuilder:validation:Optional
+	RotationWindow *float64 `json:"rotationWindow,omitempty" tf:"rotation_window,omitempty"`
 
 	// Boolean flag that can be explicitly set to true to enable seal wrapping for the mount, causing values stored by the mount to be wrapped by the seal's encryption capability
 	// Enable seal wrapping for the mount, causing values stored by the mount to be wrapped by the seal's encryption capability

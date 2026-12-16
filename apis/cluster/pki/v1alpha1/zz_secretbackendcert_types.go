@@ -49,8 +49,8 @@ type SecretBackendCertInitParameters struct {
 	// Flag to exclude CN from SANs.
 	ExcludeCnFromSans *bool `json:"excludeCnFromSans,omitempty" tf:"exclude_cn_from_sans,omitempty"`
 
-	// The format of data
-	// The format of data.
+	// The format of data. Valid values are "pem", "pem_bundle", "der", "pkcs12_bundle" or "jks_bundle". Values "pkcs12_bundle" and "jks_bundle" require Vault 2.1+.
+	// The format of data. Values "pkcs12_bundle" and "jks_bundle" require Vault version 2.1.0 or later.
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
 	// List of alternative IPs
@@ -59,6 +59,21 @@ type SecretBackendCertInitParameters struct {
 
 	// Specifies the default issuer of this request.
 	IssuerRef *string `json:"issuerRef,omitempty" tf:"issuer_ref,omitempty"`
+
+	// Password for encrypting the Java keystore when format is set to "jks_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the Java keystore
+	// when format is set to "jks_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
+
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle" and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying on case-only differences for unique aliases is not recommended. Defaults to "1". This parameter is ignored by endpoints that return TrustedCertificateEntry values (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1". Requires Vault 2.1+.
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle"
+	// and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying
+	// on case-only differences for unique aliases is not recommended. Defaults to "1".
+	// This parameter is ignored by endpoints that return TrustedCertificateEntry values
+	// (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1".
+	JksPrivateKeyAlias *string `json:"jksPrivateKeyAlias,omitempty" tf:"jks_private_key_alias,omitempty"`
 
 	// Generate a new certificate when the expiration is within this number of seconds, default is 604800 (7 days)
 	// Generate a new certificate when the expiration is within this number of seconds
@@ -92,6 +107,20 @@ type SecretBackendCertInitParameters struct {
 	// List of other SANs
 	// List of other SANs.
 	OtherSans []*string `json:"otherSans,omitempty" tf:"other_sans,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when format is set to "pkcs12_bundle". Valid values are "modern2026" and "modern2023". Defaults to "modern2026", which uses the newer PKCS#12 integrity format (PBMAC1). Requires Vault 2.1+.
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
+
+	// Password for encrypting the PKCS#12 archive when format is set to "pkcs12_bundle". If not provided,defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the PKCS#12
+	// archive when format is set to "pkcs12_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
 
 	// The private key format
 	// The private key format.
@@ -160,8 +189,8 @@ type SecretBackendCertObservation struct {
 	// The certificate expiration as a Unix-style timestamp.
 	Expiration *float64 `json:"expiration,omitempty" tf:"expiration,omitempty"`
 
-	// The format of data
-	// The format of data.
+	// The format of data. Valid values are "pem", "pem_bundle", "der", "pkcs12_bundle" or "jks_bundle". Values "pkcs12_bundle" and "jks_bundle" require Vault 2.1+.
+	// The format of data. Values "pkcs12_bundle" and "jks_bundle" require Vault version 2.1.0 or later.
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -176,6 +205,21 @@ type SecretBackendCertObservation struct {
 	// The issuing CA
 	// The issuing CA.
 	IssuingCA *string `json:"issuingCa,omitempty" tf:"issuing_ca,omitempty"`
+
+	// Password for encrypting the Java keystore when format is set to "jks_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the Java keystore
+	// when format is set to "jks_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
+
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle" and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying on case-only differences for unique aliases is not recommended. Defaults to "1". This parameter is ignored by endpoints that return TrustedCertificateEntry values (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1". Requires Vault 2.1+.
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle"
+	// and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying
+	// on case-only differences for unique aliases is not recommended. Defaults to "1".
+	// This parameter is ignored by endpoints that return TrustedCertificateEntry values
+	// (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1".
+	JksPrivateKeyAlias *string `json:"jksPrivateKeyAlias,omitempty" tf:"jks_private_key_alias,omitempty"`
 
 	// Generate a new certificate when the expiration is within this number of seconds, default is 604800 (7 days)
 	// Generate a new certificate when the expiration is within this number of seconds
@@ -199,6 +243,20 @@ type SecretBackendCertObservation struct {
 	// List of other SANs
 	// List of other SANs.
 	OtherSans []*string `json:"otherSans,omitempty" tf:"other_sans,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when format is set to "pkcs12_bundle". Valid values are "modern2026" and "modern2023". Defaults to "modern2026", which uses the newer PKCS#12 integrity format (PBMAC1). Requires Vault 2.1+.
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
+
+	// Password for encrypting the PKCS#12 archive when format is set to "pkcs12_bundle". If not provided,defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the PKCS#12
+	// archive when format is set to "pkcs12_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
 
 	// The private key format
 	// The private key format.
@@ -283,8 +341,8 @@ type SecretBackendCertParameters struct {
 	// +kubebuilder:validation:Optional
 	ExcludeCnFromSans *bool `json:"excludeCnFromSans,omitempty" tf:"exclude_cn_from_sans,omitempty"`
 
-	// The format of data
-	// The format of data.
+	// The format of data. Valid values are "pem", "pem_bundle", "der", "pkcs12_bundle" or "jks_bundle". Values "pkcs12_bundle" and "jks_bundle" require Vault 2.1+.
+	// The format of data. Values "pkcs12_bundle" and "jks_bundle" require Vault version 2.1.0 or later.
 	// +kubebuilder:validation:Optional
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
@@ -296,6 +354,23 @@ type SecretBackendCertParameters struct {
 	// Specifies the default issuer of this request.
 	// +kubebuilder:validation:Optional
 	IssuerRef *string `json:"issuerRef,omitempty" tf:"issuer_ref,omitempty"`
+
+	// Password for encrypting the Java keystore when format is set to "jks_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the Java keystore
+	// when format is set to "jks_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	// +kubebuilder:validation:Optional
+	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
+
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle" and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying on case-only differences for unique aliases is not recommended. Defaults to "1". This parameter is ignored by endpoints that return TrustedCertificateEntry values (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1". Requires Vault 2.1+.
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle"
+	// and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying
+	// on case-only differences for unique aliases is not recommended. Defaults to "1".
+	// This parameter is ignored by endpoints that return TrustedCertificateEntry values
+	// (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1".
+	// +kubebuilder:validation:Optional
+	JksPrivateKeyAlias *string `json:"jksPrivateKeyAlias,omitempty" tf:"jks_private_key_alias,omitempty"`
 
 	// Generate a new certificate when the expiration is within this number of seconds, default is 604800 (7 days)
 	// Generate a new certificate when the expiration is within this number of seconds
@@ -334,6 +409,22 @@ type SecretBackendCertParameters struct {
 	// List of other SANs.
 	// +kubebuilder:validation:Optional
 	OtherSans []*string `json:"otherSans,omitempty" tf:"other_sans,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when format is set to "pkcs12_bundle". Valid values are "modern2026" and "modern2023". Defaults to "modern2026", which uses the newer PKCS#12 integrity format (PBMAC1). Requires Vault 2.1+.
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	// +kubebuilder:validation:Optional
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
+
+	// Password for encrypting the PKCS#12 archive when format is set to "pkcs12_bundle". If not provided,defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the PKCS#12
+	// archive when format is set to "pkcs12_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	// +kubebuilder:validation:Optional
+	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
 
 	// The private key format
 	// The private key format.

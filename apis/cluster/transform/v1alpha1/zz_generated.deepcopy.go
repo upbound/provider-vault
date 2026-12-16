@@ -837,14 +837,29 @@ func (in *TransformationInitParameters) DeepCopyInto(out *TransformationInitPara
 			}
 		}
 	}
+	if in.Convergent != nil {
+		in, out := &in.Convergent, &out.Convergent
+		*out = new(bool)
+		**out = **in
+	}
 	if in.DeletionAllowed != nil {
 		in, out := &in.DeletionAllowed, &out.DeletionAllowed
 		*out = new(bool)
 		**out = **in
 	}
+	if in.MappingMode != nil {
+		in, out := &in.MappingMode, &out.MappingMode
+		*out = new(string)
+		**out = **in
+	}
 	if in.MaskingCharacter != nil {
 		in, out := &in.MaskingCharacter, &out.MaskingCharacter
 		*out = new(string)
+		**out = **in
+	}
+	if in.MaxTweakLen != nil {
+		in, out := &in.MaxTweakLen, &out.MaxTweakLen
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Name != nil {
@@ -871,6 +886,17 @@ func (in *TransformationInitParameters) DeepCopyInto(out *TransformationInitPara
 		in, out := &in.PathSelector, &out.PathSelector
 		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.Stores != nil {
+		in, out := &in.Stores, &out.Stores
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 	if in.Template != nil {
 		in, out := &in.Template, &out.Template
@@ -956,9 +982,19 @@ func (in *TransformationObservation) DeepCopyInto(out *TransformationObservation
 			}
 		}
 	}
+	if in.Convergent != nil {
+		in, out := &in.Convergent, &out.Convergent
+		*out = new(bool)
+		**out = **in
+	}
 	if in.DeletionAllowed != nil {
 		in, out := &in.DeletionAllowed, &out.DeletionAllowed
 		*out = new(bool)
+		**out = **in
+	}
+	if in.FpeAlgorithm != nil {
+		in, out := &in.FpeAlgorithm, &out.FpeAlgorithm
+		*out = new(string)
 		**out = **in
 	}
 	if in.ID != nil {
@@ -966,9 +1002,19 @@ func (in *TransformationObservation) DeepCopyInto(out *TransformationObservation
 		*out = new(string)
 		**out = **in
 	}
+	if in.MappingMode != nil {
+		in, out := &in.MappingMode, &out.MappingMode
+		*out = new(string)
+		**out = **in
+	}
 	if in.MaskingCharacter != nil {
 		in, out := &in.MaskingCharacter, &out.MaskingCharacter
 		*out = new(string)
+		**out = **in
+	}
+	if in.MaxTweakLen != nil {
+		in, out := &in.MaxTweakLen, &out.MaxTweakLen
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Name != nil {
@@ -985,6 +1031,17 @@ func (in *TransformationObservation) DeepCopyInto(out *TransformationObservation
 		in, out := &in.Path, &out.Path
 		*out = new(string)
 		**out = **in
+	}
+	if in.Stores != nil {
+		in, out := &in.Stores, &out.Stores
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 	if in.Template != nil {
 		in, out := &in.Template, &out.Template
@@ -1038,14 +1095,29 @@ func (in *TransformationParameters) DeepCopyInto(out *TransformationParameters) 
 			}
 		}
 	}
+	if in.Convergent != nil {
+		in, out := &in.Convergent, &out.Convergent
+		*out = new(bool)
+		**out = **in
+	}
 	if in.DeletionAllowed != nil {
 		in, out := &in.DeletionAllowed, &out.DeletionAllowed
 		*out = new(bool)
 		**out = **in
 	}
+	if in.MappingMode != nil {
+		in, out := &in.MappingMode, &out.MappingMode
+		*out = new(string)
+		**out = **in
+	}
 	if in.MaskingCharacter != nil {
 		in, out := &in.MaskingCharacter, &out.MaskingCharacter
 		*out = new(string)
+		**out = **in
+	}
+	if in.MaxTweakLen != nil {
+		in, out := &in.MaxTweakLen, &out.MaxTweakLen
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Name != nil {
@@ -1072,6 +1144,17 @@ func (in *TransformationParameters) DeepCopyInto(out *TransformationParameters) 
 		in, out := &in.PathSelector, &out.PathSelector
 		*out = new(v2.Selector)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.Stores != nil {
+		in, out := &in.Stores, &out.Stores
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 	if in.Template != nil {
 		in, out := &in.Template, &out.Template

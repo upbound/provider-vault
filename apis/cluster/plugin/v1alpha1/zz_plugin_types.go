@@ -23,6 +23,14 @@ type PluginInitParameters struct {
 	// Command to execute the plugin, relative to the plugin_directory.
 	Command *string `json:"command,omitempty" tf:"command,omitempty"`
 
+	// If true, Vault downloads the plugin artifact from
+	// releases.hashicorp.com during registration instead of requiring it to be
+	// pre-staged in the server's plugin_directory. Only valid for official
+	// enterprise plugins (version ending in +ent). Requires Vault Enterprise
+	// 1.20+ (beta feature). Defaults to false.
+	// Whether Vault should download the plugin artifact from releases.hashicorp.com when registering it. Vault Enterprise 1.20+ only, and only for official enterprise plugins (version ending in +ent).
+	Download *bool `json:"download,omitempty" tf:"download,omitempty"`
+
 	Env []*string `json:"envSecretRef,omitempty" tf:"-"`
 
 	// Name of the plugin.
@@ -61,6 +69,14 @@ type PluginObservation struct {
 	// Command to execute the plugin, relative to the server's configured plugin_directory. Need to be set for non-enterprise plugin.
 	// Command to execute the plugin, relative to the plugin_directory.
 	Command *string `json:"command,omitempty" tf:"command,omitempty"`
+
+	// If true, Vault downloads the plugin artifact from
+	// releases.hashicorp.com during registration instead of requiring it to be
+	// pre-staged in the server's plugin_directory. Only valid for official
+	// enterprise plugins (version ending in +ent). Requires Vault Enterprise
+	// 1.20+ (beta feature). Defaults to false.
+	// Whether Vault should download the plugin artifact from releases.hashicorp.com when registering it. Vault Enterprise 1.20+ only, and only for official enterprise plugins (version ending in +ent).
+	Download *bool `json:"download,omitempty" tf:"download,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
@@ -102,6 +118,15 @@ type PluginParameters struct {
 	// Command to execute the plugin, relative to the plugin_directory.
 	// +kubebuilder:validation:Optional
 	Command *string `json:"command,omitempty" tf:"command,omitempty"`
+
+	// If true, Vault downloads the plugin artifact from
+	// releases.hashicorp.com during registration instead of requiring it to be
+	// pre-staged in the server's plugin_directory. Only valid for official
+	// enterprise plugins (version ending in +ent). Requires Vault Enterprise
+	// 1.20+ (beta feature). Defaults to false.
+	// Whether Vault should download the plugin artifact from releases.hashicorp.com when registering it. Vault Enterprise 1.20+ only, and only for official enterprise plugins (version ending in +ent).
+	// +kubebuilder:validation:Optional
+	Download *bool `json:"download,omitempty" tf:"download,omitempty"`
 
 	// List of additional environment variables to run the plugin with in KEY=VALUE form.
 	// List of additional environment variables to run the plugin with in KEY=VALUE form.

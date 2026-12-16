@@ -61,8 +61,8 @@ type SecretBackendRootCertInitParameters struct {
 	// List of URI domains for which certificates are not allowed to be issued.
 	ExcludedURIDomains []*string `json:"excludedUriDomains,omitempty" tf:"excluded_uri_domains,omitempty"`
 
-	// The format of data
-	// The format of data.
+	// The format of data. Valid values are "pem", "pem_bundle", "der", "pkcs12_bundle" or "jks_bundle". Values "pkcs12_bundle" and "jks_bundle" require Vault 2.1+.
+	// The format of data. Values "pkcs12_bundle" and "jks_bundle" require Vault version 2.1.0 or later.
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
 	// List of alternative IPs
@@ -74,6 +74,21 @@ type SecretBackendRootCertInitParameters struct {
 	// Provides a name to the specified issuer. The name must be unique across all issuers and not be the reserved value 'default'.
 	IssuerName *string `json:"issuerName,omitempty" tf:"issuer_name,omitempty"`
 
+	// Password for encrypting the Java keystore when format is set to "jks_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the Java keystore
+	// when format is set to "jks_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
+
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle" and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying on case-only differences for unique aliases is not recommended. Defaults to "1". This parameter is ignored by endpoints that return TrustedCertificateEntry values (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1". Requires Vault 2.1+.
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle"
+	// and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying
+	// on case-only differences for unique aliases is not recommended. Defaults to "1".
+	// This parameter is ignored by endpoints that return TrustedCertificateEntry values
+	// (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1".
+	JksPrivateKeyAlias *string `json:"jksPrivateKeyAlias,omitempty" tf:"jks_private_key_alias,omitempty"`
+
 	// The number of bits to use
 	// The number of bits to use.
 	KeyBits *float64 `json:"keyBits,omitempty" tf:"key_bits,omitempty"`
@@ -84,7 +99,7 @@ type SecretBackendRootCertInitParameters struct {
 	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
 
 	// Specifies the key (either default, by name, or by identifier) to use
-	// for generating this request. Only suitable for type=existing requests.
+	// for generating this request. Only suitable for type=existing requests, otherwise a warning is shown.
 	// Specifies the key to use for generating this request.
 	KeyRef *string `json:"keyRef,omitempty" tf:"key_ref,omitempty"`
 
@@ -101,12 +116,12 @@ type SecretBackendRootCertInitParameters struct {
 	Locality *string `json:"locality,omitempty" tf:"locality,omitempty"`
 
 	// The ID of the previously configured managed key. This field is
-	// required if type is kms and it conflicts with managed_key_name
+	// required if type is kms and it conflicts with managed_key_name. This field is ignored if type is not kms and a warning is shown.
 	// The ID of the previously configured managed key.
 	ManagedKeyID *string `json:"managedKeyId,omitempty" tf:"managed_key_id,omitempty"`
 
 	// The name of the previously configured managed key. This field is
-	// required if type is kms  and it conflicts with managed_key_id
+	// required if type is kms  and it conflicts with managed_key_id. This field is ignored if type is not kms and a warning is shown.
 	// The name of the previously configured managed key.
 	ManagedKeyName *string `json:"managedKeyName,omitempty" tf:"managed_key_name,omitempty"`
 
@@ -141,6 +156,10 @@ type SecretBackendRootCertInitParameters struct {
 	// The organization unit.
 	Ou *string `json:"ou,omitempty" tf:"ou,omitempty"`
 
+	// For ML-DSA keys, specifies the parameter set; must be ml-dsa-44 (default), ml-dsa-65, or ml-dsa-87
+	// The parameter set for ml-dsa.
+	ParameterSet *string `json:"parameterSet,omitempty" tf:"parameter_set,omitempty"`
+
 	// List of domains for which certificates are allowed to be issued
 	// List of domains for which certificates are allowed to be issued.
 	PermittedDNSDomains []*string `json:"permittedDnsDomains,omitempty" tf:"permitted_dns_domains,omitempty"`
@@ -156,6 +175,20 @@ type SecretBackendRootCertInitParameters struct {
 	// List of URI domains for which certificates are allowed to be issued. Requires Vault version 1.19+.
 	// List of URI domains for which certificates are allowed to be issued.
 	PermittedURIDomains []*string `json:"permittedUriDomains,omitempty" tf:"permitted_uri_domains,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when format is set to "pkcs12_bundle". Valid values are "modern2026" and "modern2023". Defaults to "modern2026", which uses the newer PKCS#12 integrity format (PBMAC1). Requires Vault 2.1+.
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
+
+	// Password for encrypting the PKCS#12 archive when format is set to "pkcs12_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the PKCS#12
+	// archive when format is set to "pkcs12_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
 
 	// The postal code
 	// The postal code.
@@ -182,7 +215,7 @@ type SecretBackendRootCertInitParameters struct {
 	TTL *string `json:"ttl,omitempty" tf:"ttl,omitempty"`
 
 	// Type of intermediate to create. Must be either "exported", "internal"
-	// or "kms"
+	// or "kms". Note that managed_key_id and managed_key_name are only supported when type is "kms".
 	// Type of root to create. Must be either "existing", "exported", "internal" or "kms"
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
@@ -237,8 +270,8 @@ type SecretBackendRootCertObservation struct {
 	// List of URI domains for which certificates are not allowed to be issued.
 	ExcludedURIDomains []*string `json:"excludedUriDomains,omitempty" tf:"excluded_uri_domains,omitempty"`
 
-	// The format of data
-	// The format of data.
+	// The format of data. Valid values are "pem", "pem_bundle", "der", "pkcs12_bundle" or "jks_bundle". Values "pkcs12_bundle" and "jks_bundle" require Vault 2.1+.
+	// The format of data. Values "pkcs12_bundle" and "jks_bundle" require Vault version 2.1.0 or later.
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -260,6 +293,21 @@ type SecretBackendRootCertObservation struct {
 	// The issuing CA.
 	IssuingCA *string `json:"issuingCa,omitempty" tf:"issuing_ca,omitempty"`
 
+	// Password for encrypting the Java keystore when format is set to "jks_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the Java keystore
+	// when format is set to "jks_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
+
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle" and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying on case-only differences for unique aliases is not recommended. Defaults to "1". This parameter is ignored by endpoints that return TrustedCertificateEntry values (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1". Requires Vault 2.1+.
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle"
+	// and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying
+	// on case-only differences for unique aliases is not recommended. Defaults to "1".
+	// This parameter is ignored by endpoints that return TrustedCertificateEntry values
+	// (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1".
+	JksPrivateKeyAlias *string `json:"jksPrivateKeyAlias,omitempty" tf:"jks_private_key_alias,omitempty"`
+
 	// The number of bits to use
 	// The number of bits to use.
 	KeyBits *float64 `json:"keyBits,omitempty" tf:"key_bits,omitempty"`
@@ -274,7 +322,7 @@ type SecretBackendRootCertObservation struct {
 	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
 
 	// Specifies the key (either default, by name, or by identifier) to use
-	// for generating this request. Only suitable for type=existing requests.
+	// for generating this request. Only suitable for type=existing requests, otherwise a warning is shown.
 	// Specifies the key to use for generating this request.
 	KeyRef *string `json:"keyRef,omitempty" tf:"key_ref,omitempty"`
 
@@ -291,12 +339,12 @@ type SecretBackendRootCertObservation struct {
 	Locality *string `json:"locality,omitempty" tf:"locality,omitempty"`
 
 	// The ID of the previously configured managed key. This field is
-	// required if type is kms and it conflicts with managed_key_name
+	// required if type is kms and it conflicts with managed_key_name. This field is ignored if type is not kms and a warning is shown.
 	// The ID of the previously configured managed key.
 	ManagedKeyID *string `json:"managedKeyId,omitempty" tf:"managed_key_id,omitempty"`
 
 	// The name of the previously configured managed key. This field is
-	// required if type is kms  and it conflicts with managed_key_id
+	// required if type is kms  and it conflicts with managed_key_id. This field is ignored if type is not kms and a warning is shown.
 	// The name of the previously configured managed key.
 	ManagedKeyName *string `json:"managedKeyName,omitempty" tf:"managed_key_name,omitempty"`
 
@@ -331,6 +379,10 @@ type SecretBackendRootCertObservation struct {
 	// The organization unit.
 	Ou *string `json:"ou,omitempty" tf:"ou,omitempty"`
 
+	// For ML-DSA keys, specifies the parameter set; must be ml-dsa-44 (default), ml-dsa-65, or ml-dsa-87
+	// The parameter set for ml-dsa.
+	ParameterSet *string `json:"parameterSet,omitempty" tf:"parameter_set,omitempty"`
+
 	// List of domains for which certificates are allowed to be issued
 	// List of domains for which certificates are allowed to be issued.
 	PermittedDNSDomains []*string `json:"permittedDnsDomains,omitempty" tf:"permitted_dns_domains,omitempty"`
@@ -346,6 +398,20 @@ type SecretBackendRootCertObservation struct {
 	// List of URI domains for which certificates are allowed to be issued. Requires Vault version 1.19+.
 	// List of URI domains for which certificates are allowed to be issued.
 	PermittedURIDomains []*string `json:"permittedUriDomains,omitempty" tf:"permitted_uri_domains,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when format is set to "pkcs12_bundle". Valid values are "modern2026" and "modern2023". Defaults to "modern2026", which uses the newer PKCS#12 integrity format (PBMAC1). Requires Vault 2.1+.
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
+
+	// Password for encrypting the PKCS#12 archive when format is set to "pkcs12_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the PKCS#12
+	// archive when format is set to "pkcs12_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
 
 	// The postal code
 	// The postal code.
@@ -376,7 +442,7 @@ type SecretBackendRootCertObservation struct {
 	TTL *string `json:"ttl,omitempty" tf:"ttl,omitempty"`
 
 	// Type of intermediate to create. Must be either "exported", "internal"
-	// or "kms"
+	// or "kms". Note that managed_key_id and managed_key_name are only supported when type is "kms".
 	// Type of root to create. Must be either "existing", "exported", "internal" or "kms"
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
@@ -446,8 +512,8 @@ type SecretBackendRootCertParameters struct {
 	// +kubebuilder:validation:Optional
 	ExcludedURIDomains []*string `json:"excludedUriDomains,omitempty" tf:"excluded_uri_domains,omitempty"`
 
-	// The format of data
-	// The format of data.
+	// The format of data. Valid values are "pem", "pem_bundle", "der", "pkcs12_bundle" or "jks_bundle". Values "pkcs12_bundle" and "jks_bundle" require Vault 2.1+.
+	// The format of data. Values "pkcs12_bundle" and "jks_bundle" require Vault version 2.1.0 or later.
 	// +kubebuilder:validation:Optional
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
@@ -462,6 +528,23 @@ type SecretBackendRootCertParameters struct {
 	// +kubebuilder:validation:Optional
 	IssuerName *string `json:"issuerName,omitempty" tf:"issuer_name,omitempty"`
 
+	// Password for encrypting the Java keystore when format is set to "jks_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the Java keystore
+	// when format is set to "jks_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	// +kubebuilder:validation:Optional
+	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
+
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle" and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying on case-only differences for unique aliases is not recommended. Defaults to "1". This parameter is ignored by endpoints that return TrustedCertificateEntry values (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1". Requires Vault 2.1+.
+	// The entry alias in the Java keystore (JKS) when format is set to "jks_bundle"
+	// and bundle contains a single PrivateKeyEntry. This field is case-sensitive, but relying
+	// on case-only differences for unique aliases is not recommended. Defaults to "1".
+	// This parameter is ignored by endpoints that return TrustedCertificateEntry values
+	// (JKS trust stores), and entry aliases are assigned incrementing numeric strings starting at "1".
+	// +kubebuilder:validation:Optional
+	JksPrivateKeyAlias *string `json:"jksPrivateKeyAlias,omitempty" tf:"jks_private_key_alias,omitempty"`
+
 	// The number of bits to use
 	// The number of bits to use.
 	// +kubebuilder:validation:Optional
@@ -474,7 +557,7 @@ type SecretBackendRootCertParameters struct {
 	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
 
 	// Specifies the key (either default, by name, or by identifier) to use
-	// for generating this request. Only suitable for type=existing requests.
+	// for generating this request. Only suitable for type=existing requests, otherwise a warning is shown.
 	// Specifies the key to use for generating this request.
 	// +kubebuilder:validation:Optional
 	KeyRef *string `json:"keyRef,omitempty" tf:"key_ref,omitempty"`
@@ -495,13 +578,13 @@ type SecretBackendRootCertParameters struct {
 	Locality *string `json:"locality,omitempty" tf:"locality,omitempty"`
 
 	// The ID of the previously configured managed key. This field is
-	// required if type is kms and it conflicts with managed_key_name
+	// required if type is kms and it conflicts with managed_key_name. This field is ignored if type is not kms and a warning is shown.
 	// The ID of the previously configured managed key.
 	// +kubebuilder:validation:Optional
 	ManagedKeyID *string `json:"managedKeyId,omitempty" tf:"managed_key_id,omitempty"`
 
 	// The name of the previously configured managed key. This field is
-	// required if type is kms  and it conflicts with managed_key_id
+	// required if type is kms  and it conflicts with managed_key_id. This field is ignored if type is not kms and a warning is shown.
 	// The name of the previously configured managed key.
 	// +kubebuilder:validation:Optional
 	ManagedKeyName *string `json:"managedKeyName,omitempty" tf:"managed_key_name,omitempty"`
@@ -544,6 +627,11 @@ type SecretBackendRootCertParameters struct {
 	// +kubebuilder:validation:Optional
 	Ou *string `json:"ou,omitempty" tf:"ou,omitempty"`
 
+	// For ML-DSA keys, specifies the parameter set; must be ml-dsa-44 (default), ml-dsa-65, or ml-dsa-87
+	// The parameter set for ml-dsa.
+	// +kubebuilder:validation:Optional
+	ParameterSet *string `json:"parameterSet,omitempty" tf:"parameter_set,omitempty"`
+
 	// List of domains for which certificates are allowed to be issued
 	// List of domains for which certificates are allowed to be issued.
 	// +kubebuilder:validation:Optional
@@ -563,6 +651,22 @@ type SecretBackendRootCertParameters struct {
 	// List of URI domains for which certificates are allowed to be issued.
 	// +kubebuilder:validation:Optional
 	PermittedURIDomains []*string `json:"permittedUriDomains,omitempty" tf:"permitted_uri_domains,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when format is set to "pkcs12_bundle". Valid values are "modern2026" and "modern2023". Defaults to "modern2026", which uses the newer PKCS#12 integrity format (PBMAC1). Requires Vault 2.1+.
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	// +kubebuilder:validation:Optional
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
+
+	// Password for encrypting the PKCS#12 archive when format is set to "pkcs12_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the PKCS#12
+	// archive when format is set to "pkcs12_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	// +kubebuilder:validation:Optional
+	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
 
 	// The postal code
 	// The postal code.
@@ -595,7 +699,7 @@ type SecretBackendRootCertParameters struct {
 	TTL *string `json:"ttl,omitempty" tf:"ttl,omitempty"`
 
 	// Type of intermediate to create. Must be either "exported", "internal"
-	// or "kms"
+	// or "kms". Note that managed_key_id and managed_key_name are only supported when type is "kms".
 	// Type of root to create. Must be either "existing", "exported", "internal" or "kms"
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`

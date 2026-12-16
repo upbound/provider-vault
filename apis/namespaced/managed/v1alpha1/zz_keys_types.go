@@ -70,9 +70,14 @@ type AwsInitParameters struct {
 	// The AWS region where the keys are stored (or will be stored)
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// The AWS access key to use.
+	// The AWS secret key to use.
 	// The AWS secret key to use
 	SecretKey *string `json:"secretKey,omitempty" tf:"secret_key,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 }
 
 type AwsObservation struct {
@@ -132,12 +137,17 @@ type AwsObservation struct {
 	// The AWS region where the keys are stored (or will be stored)
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// The AWS access key to use.
+	// The AWS secret key to use.
 	// The AWS secret key to use
 	SecretKey *string `json:"secretKey,omitempty" tf:"secret_key,omitempty"`
 
 	// ID of the managed key read from Vault
 	UUID *string `json:"uuid,omitempty" tf:"uuid,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 }
 
 type AwsParameters struct {
@@ -209,10 +219,16 @@ type AwsParameters struct {
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// The AWS access key to use.
+	// The AWS secret key to use.
 	// The AWS secret key to use
 	// +kubebuilder:validation:Optional
 	SecretKey *string `json:"secretKey" tf:"secret_key,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 }
 
 type AzureInitParameters struct {
@@ -247,6 +263,12 @@ type AzureInitParameters struct {
 	// The client secret for credentials to query the Azure APIs
 	ClientSecret *string `json:"clientSecret,omitempty" tf:"client_secret,omitempty"`
 
+	// The encryption mode for the key. envelope for
+	// AES-GCM envelope encryption or raw to encrypt directly with the KMS key.
+	// Default is envelope.
+	// The encryption mode to use for the key. `envelope` uses AES-GCM envelope encryption, `raw` encrypts directly with the KMS key. If not set, Vault defaults to envelope.
+	EncryptionMode *string `json:"encryptionMode,omitempty" tf:"encryption_mode,omitempty"`
+
 	// The Azure Cloud environment API endpoints to use.
 	// The Azure Cloud environment API endpoints to use
 	Environment *string `json:"environment,omitempty" tf:"environment,omitempty"`
@@ -274,6 +296,11 @@ type AzureInitParameters struct {
 	// The tenant id for the Azure Active Directory organization.
 	// The tenant id for the Azure Active Directory organization
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 
 	// The Key Vault vault to use for encryption and decryption.
 	// The Key Vault vault to use the encryption keys for encryption and decryption
@@ -312,6 +339,12 @@ type AzureObservation struct {
 	// The client secret for credentials to query the Azure APIs
 	ClientSecret *string `json:"clientSecret,omitempty" tf:"client_secret,omitempty"`
 
+	// The encryption mode for the key. envelope for
+	// AES-GCM envelope encryption or raw to encrypt directly with the KMS key.
+	// Default is envelope.
+	// The encryption mode to use for the key. `envelope` uses AES-GCM envelope encryption, `raw` encrypts directly with the KMS key. If not set, Vault defaults to envelope.
+	EncryptionMode *string `json:"encryptionMode,omitempty" tf:"encryption_mode,omitempty"`
+
 	// The Azure Cloud environment API endpoints to use.
 	// The Azure Cloud environment API endpoints to use
 	Environment *string `json:"environment,omitempty" tf:"environment,omitempty"`
@@ -342,6 +375,11 @@ type AzureObservation struct {
 
 	// ID of the managed key read from Vault
 	UUID *string `json:"uuid,omitempty" tf:"uuid,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 
 	// The Key Vault vault to use for encryption and decryption.
 	// The Key Vault vault to use the encryption keys for encryption and decryption
@@ -386,6 +424,13 @@ type AzureParameters struct {
 	// +kubebuilder:validation:Optional
 	ClientSecret *string `json:"clientSecret" tf:"client_secret,omitempty"`
 
+	// The encryption mode for the key. envelope for
+	// AES-GCM envelope encryption or raw to encrypt directly with the KMS key.
+	// Default is envelope.
+	// The encryption mode to use for the key. `envelope` uses AES-GCM envelope encryption, `raw` encrypts directly with the KMS key. If not set, Vault defaults to envelope.
+	// +kubebuilder:validation:Optional
+	EncryptionMode *string `json:"encryptionMode,omitempty" tf:"encryption_mode,omitempty"`
+
 	// The Azure Cloud environment API endpoints to use.
 	// The Azure Cloud environment API endpoints to use
 	// +kubebuilder:validation:Optional
@@ -420,6 +465,12 @@ type AzureParameters struct {
 	// The tenant id for the Azure Active Directory organization
 	// +kubebuilder:validation:Optional
 	TenantID *string `json:"tenantId" tf:"tenant_id,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 
 	// The Key Vault vault to use for encryption and decryption.
 	// The Key Vault vault to use the encryption keys for encryption and decryption
@@ -483,6 +534,11 @@ type GCPInitParameters struct {
 	// The AWS region where the keys are stored (or will be stored).
 	// The GCP region where the key ring was created.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 }
 
 type GCPObservation struct {
@@ -544,6 +600,11 @@ type GCPObservation struct {
 
 	// ID of the managed key read from Vault
 	UUID *string `json:"uuid,omitempty" tf:"uuid,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 }
 
 type GCPParameters struct {
@@ -614,6 +675,12 @@ type GCPParameters struct {
 	// The GCP region where the key ring was created.
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region" tf:"region,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 }
 
 type KeysInitParameters struct {
@@ -740,6 +807,10 @@ type PkcsInitParameters struct {
 	// The name of the kms_library stanza to use from Vault's config to lookup the local library path
 	Library *string `json:"library,omitempty" tf:"library,omitempty"`
 
+	// The number of concurrent requests that may be in flight to the HSM at any given time.
+	// The number of concurrent requests that may be in flight to the HSM at any given time. Default is 1
+	MaxParallel *float64 `json:"maxParallel,omitempty" tf:"max_parallel,omitempty"`
+
 	// The encryption/decryption mechanism to use, specified as a
 	// hexadecimal (prefixed by 0x) string.
 	// The encryption/decryption mechanism to use, specified as a hexadecimal (prefixed by 0x) string.
@@ -753,6 +824,13 @@ type PkcsInitParameters struct {
 	// The PIN for login
 	Pin *string `json:"pin,omitempty" tf:"pin,omitempty"`
 
+	// The hash algorithm to use for RSA-OAEP encryption
+	// with mechanism CKM_RSA_PKCS_OAEP. Only applies when mechanism is set to
+	// CKM_RSA_PKCS_OAEP. Supported values are: sha1, sha224, sha256, sha384,
+	// sha512. If not set, Vault defaults to sha256.
+	// The hash algorithm to use for RSA-OAEP encryption with mechanism CKM_RSA_PKCS_OAEP. Only applies when 'mechanism' is set to 'CKM_RSA_PKCS_OAEP'. Supported values are: sha1, sha224, sha256, sha384, sha512. If not set, Vault defaults to sha256.
+	RsaOaepHash *string `json:"rsaOaepHash,omitempty" tf:"rsa_oaep_hash,omitempty"`
+
 	// The slot number to use, specified as a string in a decimal format
 	// (e.g. 2305843009213693953).
 	// The slot number to use, specified as a string in a decimal format (e.g. '2305843009213693953')
@@ -761,6 +839,11 @@ type PkcsInitParameters struct {
 	// The slot token label to use.
 	// The slot token label to use
 	TokenLabel *string `json:"tokenLabel,omitempty" tf:"token_label,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 }
 
 type PkcsObservation struct {
@@ -814,6 +897,10 @@ type PkcsObservation struct {
 	// The name of the kms_library stanza to use from Vault's config to lookup the local library path
 	Library *string `json:"library,omitempty" tf:"library,omitempty"`
 
+	// The number of concurrent requests that may be in flight to the HSM at any given time.
+	// The number of concurrent requests that may be in flight to the HSM at any given time. Default is 1
+	MaxParallel *float64 `json:"maxParallel,omitempty" tf:"max_parallel,omitempty"`
+
 	// The encryption/decryption mechanism to use, specified as a
 	// hexadecimal (prefixed by 0x) string.
 	// The encryption/decryption mechanism to use, specified as a hexadecimal (prefixed by 0x) string.
@@ -827,6 +914,13 @@ type PkcsObservation struct {
 	// The PIN for login
 	Pin *string `json:"pin,omitempty" tf:"pin,omitempty"`
 
+	// The hash algorithm to use for RSA-OAEP encryption
+	// with mechanism CKM_RSA_PKCS_OAEP. Only applies when mechanism is set to
+	// CKM_RSA_PKCS_OAEP. Supported values are: sha1, sha224, sha256, sha384,
+	// sha512. If not set, Vault defaults to sha256.
+	// The hash algorithm to use for RSA-OAEP encryption with mechanism CKM_RSA_PKCS_OAEP. Only applies when 'mechanism' is set to 'CKM_RSA_PKCS_OAEP'. Supported values are: sha1, sha224, sha256, sha384, sha512. If not set, Vault defaults to sha256.
+	RsaOaepHash *string `json:"rsaOaepHash,omitempty" tf:"rsa_oaep_hash,omitempty"`
+
 	// The slot number to use, specified as a string in a decimal format
 	// (e.g. 2305843009213693953).
 	// The slot number to use, specified as a string in a decimal format (e.g. '2305843009213693953')
@@ -838,6 +932,11 @@ type PkcsObservation struct {
 
 	// ID of the managed key read from Vault
 	UUID *string `json:"uuid,omitempty" tf:"uuid,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 }
 
 type PkcsParameters struct {
@@ -901,6 +1000,11 @@ type PkcsParameters struct {
 	// +kubebuilder:validation:Optional
 	Library *string `json:"library" tf:"library,omitempty"`
 
+	// The number of concurrent requests that may be in flight to the HSM at any given time.
+	// The number of concurrent requests that may be in flight to the HSM at any given time. Default is 1
+	// +kubebuilder:validation:Optional
+	MaxParallel *float64 `json:"maxParallel,omitempty" tf:"max_parallel,omitempty"`
+
 	// The encryption/decryption mechanism to use, specified as a
 	// hexadecimal (prefixed by 0x) string.
 	// The encryption/decryption mechanism to use, specified as a hexadecimal (prefixed by 0x) string.
@@ -917,6 +1021,14 @@ type PkcsParameters struct {
 	// +kubebuilder:validation:Optional
 	Pin *string `json:"pin" tf:"pin,omitempty"`
 
+	// The hash algorithm to use for RSA-OAEP encryption
+	// with mechanism CKM_RSA_PKCS_OAEP. Only applies when mechanism is set to
+	// CKM_RSA_PKCS_OAEP. Supported values are: sha1, sha224, sha256, sha384,
+	// sha512. If not set, Vault defaults to sha256.
+	// The hash algorithm to use for RSA-OAEP encryption with mechanism CKM_RSA_PKCS_OAEP. Only applies when 'mechanism' is set to 'CKM_RSA_PKCS_OAEP'. Supported values are: sha1, sha224, sha256, sha384, sha512. If not set, Vault defaults to sha256.
+	// +kubebuilder:validation:Optional
+	RsaOaepHash *string `json:"rsaOaepHash,omitempty" tf:"rsa_oaep_hash,omitempty"`
+
 	// The slot number to use, specified as a string in a decimal format
 	// (e.g. 2305843009213693953).
 	// The slot number to use, specified as a string in a decimal format (e.g. '2305843009213693953')
@@ -927,6 +1039,12 @@ type PkcsParameters struct {
 	// The slot token label to use
 	// +kubebuilder:validation:Optional
 	TokenLabel *string `json:"tokenLabel,omitempty" tf:"token_label,omitempty"`
+
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random.
+	// A list of the allowed usages of this key. Valid values are encrypt, decrypt, sign, verify, wrap, unwrap, mac, and generate_random. Default values are sign and verify.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	Usages []*string `json:"usages,omitempty" tf:"usages,omitempty"`
 }
 
 // KeysSpec defines the desired state of Keys

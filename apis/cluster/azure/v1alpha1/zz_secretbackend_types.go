@@ -169,6 +169,10 @@ type SecretBackendInitParameters struct {
 	// Enable seal wrapping for the mount, causing values stored by the mount to be wrapped by the seal's encryption capability
 	SealWrap *bool `json:"sealWrap,omitempty" tf:"seal_wrap,omitempty"`
 
+	// Enables automated seamless rotation by default for newly created static roles when true. For more information about seamless rotation, refer to the Static Roles section for the Azure Secrets Engine. Available only for Vault Enterprise 2.2.0 and later.
+	// Enable or disable seamless rotation for static roles. Does not affect existing static roles.
+	SeamlessRotation *bool `json:"seamlessRotation,omitempty" tf:"seamless_rotation,omitempty"`
+
 	// The subscription id for the Azure Active Directory.
 	// The subscription id for the Azure Active Directory.
 	SubscriptionIDSecretRef v2.SecretKeySelector `json:"subscriptionIdSecretRef" tf:"-"`
@@ -323,6 +327,10 @@ type SecretBackendObservation struct {
 	// Boolean flag that can be explicitly set to true to enable seal wrapping for the mount, causing values stored by the mount to be wrapped by the seal's encryption capability
 	// Enable seal wrapping for the mount, causing values stored by the mount to be wrapped by the seal's encryption capability
 	SealWrap *bool `json:"sealWrap,omitempty" tf:"seal_wrap,omitempty"`
+
+	// Enables automated seamless rotation by default for newly created static roles when true. For more information about seamless rotation, refer to the Static Roles section for the Azure Secrets Engine. Available only for Vault Enterprise 2.2.0 and later.
+	// Enable or disable seamless rotation for static roles. Does not affect existing static roles.
+	SeamlessRotation *bool `json:"seamlessRotation,omitempty" tf:"seamless_rotation,omitempty"`
 }
 
 type SecretBackendParameters struct {
@@ -512,6 +520,11 @@ type SecretBackendParameters struct {
 	// Enable seal wrapping for the mount, causing values stored by the mount to be wrapped by the seal's encryption capability
 	// +kubebuilder:validation:Optional
 	SealWrap *bool `json:"sealWrap,omitempty" tf:"seal_wrap,omitempty"`
+
+	// Enables automated seamless rotation by default for newly created static roles when true. For more information about seamless rotation, refer to the Static Roles section for the Azure Secrets Engine. Available only for Vault Enterprise 2.2.0 and later.
+	// Enable or disable seamless rotation for static roles. Does not affect existing static roles.
+	// +kubebuilder:validation:Optional
+	SeamlessRotation *bool `json:"seamlessRotation,omitempty" tf:"seamless_rotation,omitempty"`
 
 	// The subscription id for the Azure Active Directory.
 	// The subscription id for the Azure Active Directory.

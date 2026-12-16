@@ -65,6 +65,11 @@ spec:
                     items:
                       type: string
                     type: array
+                  convergent:
+                    description: |-
+                      If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Default: false
+                      If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Cannot be changed after creation.
+                    type: boolean
                   deletionAllowed:
                     description: |-
                       If true, this transform can be deleted.
@@ -72,11 +77,23 @@ spec:
                       Only supported on vault-1.12+
                       If true, this transform can be deleted. Otherwise deletion is blocked while this value remains false.
                     type: boolean
+                  mappingMode:
+                    description: |-
+                      Specifies the mapping mode for stored values.
+                      Can be "default" or "exportable". Only used when type is "tokenization".
+                      Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+                      Specifies the mapping mode for stored values. Only used when type is "tokenization". Cannot be changed after creation.
+                    type: string
                   maskingCharacter:
                     description: |-
                       The character used to replace data when in masking mode
                       The character used to replace data when in masking mode
                     type: string
+                  maxTweakLen:
+                    description: |-
+                      The maximum length of a tweak value, in bytes. Only valid when type is "fpe". Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource. Requires Vault 2.2.0+
+                      The maximum tweak size, in bytes. Only used when type is "fpe". Cannot be changed after creation. Requires Vault 2.2.0 or later.
+                    type: number
                   name:
                     description: |-
                       The name of the transformation.
@@ -175,6 +192,15 @@ spec:
                             type: string
                         type: object
                     type: object
+                  stores:
+                    description: |-
+                      List of stores to use for tokenization state.
+                      Only used when type is "tokenization".
+                      Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+                      List of stores to use for tokenization state. Only used when type is "tokenization". Cannot be changed after creation.
+                    items:
+                      type: string
+                    type: array
                   template:
                     description: |-
                       The name of the template to use.
@@ -218,6 +244,11 @@ spec:
                     items:
                       type: string
                     type: array
+                  convergent:
+                    description: |-
+                      If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Default: false
+                      If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Cannot be changed after creation.
+                    type: boolean
                   deletionAllowed:
                     description: |-
                       If true, this transform can be deleted.
@@ -225,11 +256,23 @@ spec:
                       Only supported on vault-1.12+
                       If true, this transform can be deleted. Otherwise deletion is blocked while this value remains false.
                     type: boolean
+                  mappingMode:
+                    description: |-
+                      Specifies the mapping mode for stored values.
+                      Can be "default" or "exportable". Only used when type is "tokenization".
+                      Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+                      Specifies the mapping mode for stored values. Only used when type is "tokenization". Cannot be changed after creation.
+                    type: string
                   maskingCharacter:
                     description: |-
                       The character used to replace data when in masking mode
                       The character used to replace data when in masking mode
                     type: string
+                  maxTweakLen:
+                    description: |-
+                      The maximum length of a tweak value, in bytes. Only valid when type is "fpe". Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource. Requires Vault 2.2.0+
+                      The maximum tweak size, in bytes. Only used when type is "fpe". Cannot be changed after creation. Requires Vault 2.2.0 or later.
+                    type: number
                   name:
                     description: |-
                       The name of the transformation.
@@ -328,6 +371,15 @@ spec:
                             type: string
                         type: object
                     type: object
+                  stores:
+                    description: |-
+                      List of stores to use for tokenization state.
+                      Only used when type is "tokenization".
+                      Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+                      List of stores to use for tokenization state. Only used when type is "tokenization". Cannot be changed after creation.
+                    items:
+                      type: string
+                    type: array
                   template:
                     description: |-
                       The name of the template to use.
@@ -426,6 +478,11 @@ spec:
                     items:
                       type: string
                     type: array
+                  convergent:
+                    description: |-
+                      If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Default: false
+                      If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Cannot be changed after creation.
+                    type: boolean
                   deletionAllowed:
                     description: |-
                       If true, this transform can be deleted.
@@ -433,13 +490,30 @@ spec:
                       Only supported on vault-1.12+
                       If true, this transform can be deleted. Otherwise deletion is blocked while this value remains false.
                     type: boolean
+                  fpeAlgorithm:
+                    description: |-
+                      The FPE algorithm used by this transformation. Either "ff1" (default for new FPE transformations) or "ff3-1" (legacy). Only populated when type is "fpe". Requires Vault 2.2.0+
+                      The FPE algorithm used by this transformation. Only used when type is "fpe". Requires Vault 2.2.0 or later.
+                    type: string
                   id:
+                    type: string
+                  mappingMode:
+                    description: |-
+                      Specifies the mapping mode for stored values.
+                      Can be "default" or "exportable". Only used when type is "tokenization".
+                      Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+                      Specifies the mapping mode for stored values. Only used when type is "tokenization". Cannot be changed after creation.
                     type: string
                   maskingCharacter:
                     description: |-
                       The character used to replace data when in masking mode
                       The character used to replace data when in masking mode
                     type: string
+                  maxTweakLen:
+                    description: |-
+                      The maximum length of a tweak value, in bytes. Only valid when type is "fpe". Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource. Requires Vault 2.2.0+
+                      The maximum tweak size, in bytes. Only used when type is "fpe". Cannot be changed after creation. Requires Vault 2.2.0 or later.
+                    type: number
                   name:
                     description: |-
                       The name of the transformation.
@@ -458,6 +532,15 @@ spec:
                       Path to where the back-end is mounted within Vault.
                       The mount path for a back-end, for example, the path given in "$ vault auth enable -path=my-aws aws".
                     type: string
+                  stores:
+                    description: |-
+                      List of stores to use for tokenization state.
+                      Only used when type is "tokenization".
+                      Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+                      List of stores to use for tokenization state. Only used when type is "tokenization". Cannot be changed after creation.
+                    items:
+                      type: string
+                    type: array
                   template:
                     description: |-
                       The name of the template to use.

@@ -9,6 +9,7 @@ metadata:
   namespace: upbound-system
 spec:
   forProvider:
+    allowOverwrite: false
     name: dev-team
     policy: |
       path "secret/my_app" {

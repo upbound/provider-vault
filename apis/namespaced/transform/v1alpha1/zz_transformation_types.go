@@ -19,15 +19,29 @@ type TransformationInitParameters struct {
 	// The set of roles allowed to perform this transformation.
 	AllowedRoles []*string `json:"allowedRoles,omitempty" tf:"allowed_roles,omitempty"`
 
+	// If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Default: false
+	// If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Cannot be changed after creation.
+	Convergent *bool `json:"convergent,omitempty" tf:"convergent,omitempty"`
+
 	// If true, this transform can be deleted.
 	// Otherwise, deletion is blocked while this value remains false. Default: false
 	// Only supported on vault-1.12+
 	// If true, this transform can be deleted. Otherwise deletion is blocked while this value remains false.
 	DeletionAllowed *bool `json:"deletionAllowed,omitempty" tf:"deletion_allowed,omitempty"`
 
+	// Specifies the mapping mode for stored values.
+	// Can be "default" or "exportable". Only used when type is "tokenization".
+	// Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+	// Specifies the mapping mode for stored values. Only used when type is "tokenization". Cannot be changed after creation.
+	MappingMode *string `json:"mappingMode,omitempty" tf:"mapping_mode,omitempty"`
+
 	// The character used to replace data when in masking mode
 	// The character used to replace data when in masking mode
 	MaskingCharacter *string `json:"maskingCharacter,omitempty" tf:"masking_character,omitempty"`
+
+	// The maximum length of a tweak value, in bytes. Only valid when type is "fpe". Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource. Requires Vault 2.2.0+
+	// The maximum tweak size, in bytes. Only used when type is "fpe". Cannot be changed after creation. Requires Vault 2.2.0 or later.
+	MaxTweakLen *float64 `json:"maxTweakLen,omitempty" tf:"max_tweak_len,omitempty"`
 
 	// The name of the transformation.
 	// The name of the transformation.
@@ -54,6 +68,12 @@ type TransformationInitParameters struct {
 	// +kubebuilder:validation:Optional
 	PathSelector *v2.NamespacedSelector `json:"pathSelector,omitempty" tf:"-"`
 
+	// List of stores to use for tokenization state.
+	// Only used when type is "tokenization".
+	// Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+	// List of stores to use for tokenization state. Only used when type is "tokenization". Cannot be changed after creation.
+	Stores []*string `json:"stores,omitempty" tf:"stores,omitempty"`
+
 	// The name of the template to use.
 	// The name of the template to use.
 	Template *string `json:"template,omitempty" tf:"template,omitempty"`
@@ -77,17 +97,35 @@ type TransformationObservation struct {
 	// The set of roles allowed to perform this transformation.
 	AllowedRoles []*string `json:"allowedRoles,omitempty" tf:"allowed_roles,omitempty"`
 
+	// If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Default: false
+	// If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Cannot be changed after creation.
+	Convergent *bool `json:"convergent,omitempty" tf:"convergent,omitempty"`
+
 	// If true, this transform can be deleted.
 	// Otherwise, deletion is blocked while this value remains false. Default: false
 	// Only supported on vault-1.12+
 	// If true, this transform can be deleted. Otherwise deletion is blocked while this value remains false.
 	DeletionAllowed *bool `json:"deletionAllowed,omitempty" tf:"deletion_allowed,omitempty"`
 
+	// The FPE algorithm used by this transformation. Either "ff1" (default for new FPE transformations) or "ff3-1" (legacy). Only populated when type is "fpe". Requires Vault 2.2.0+
+	// The FPE algorithm used by this transformation. Only used when type is "fpe". Requires Vault 2.2.0 or later.
+	FpeAlgorithm *string `json:"fpeAlgorithm,omitempty" tf:"fpe_algorithm,omitempty"`
+
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// Specifies the mapping mode for stored values.
+	// Can be "default" or "exportable". Only used when type is "tokenization".
+	// Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+	// Specifies the mapping mode for stored values. Only used when type is "tokenization". Cannot be changed after creation.
+	MappingMode *string `json:"mappingMode,omitempty" tf:"mapping_mode,omitempty"`
 
 	// The character used to replace data when in masking mode
 	// The character used to replace data when in masking mode
 	MaskingCharacter *string `json:"maskingCharacter,omitempty" tf:"masking_character,omitempty"`
+
+	// The maximum length of a tweak value, in bytes. Only valid when type is "fpe". Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource. Requires Vault 2.2.0+
+	// The maximum tweak size, in bytes. Only used when type is "fpe". Cannot be changed after creation. Requires Vault 2.2.0 or later.
+	MaxTweakLen *float64 `json:"maxTweakLen,omitempty" tf:"max_tweak_len,omitempty"`
 
 	// The name of the transformation.
 	// The name of the transformation.
@@ -103,6 +141,12 @@ type TransformationObservation struct {
 	// Path to where the back-end is mounted within Vault.
 	// The mount path for a back-end, for example, the path given in "$ vault auth enable -path=my-aws aws".
 	Path *string `json:"path,omitempty" tf:"path,omitempty"`
+
+	// List of stores to use for tokenization state.
+	// Only used when type is "tokenization".
+	// Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+	// List of stores to use for tokenization state. Only used when type is "tokenization". Cannot be changed after creation.
+	Stores []*string `json:"stores,omitempty" tf:"stores,omitempty"`
 
 	// The name of the template to use.
 	// The name of the template to use.
@@ -128,6 +172,11 @@ type TransformationParameters struct {
 	// +kubebuilder:validation:Optional
 	AllowedRoles []*string `json:"allowedRoles,omitempty" tf:"allowed_roles,omitempty"`
 
+	// If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Default: false
+	// If true, multiple transformations of the same plaintext will produce the same ciphertext. Only used when type is "tokenization". Cannot be changed after creation.
+	// +kubebuilder:validation:Optional
+	Convergent *bool `json:"convergent,omitempty" tf:"convergent,omitempty"`
+
 	// If true, this transform can be deleted.
 	// Otherwise, deletion is blocked while this value remains false. Default: false
 	// Only supported on vault-1.12+
@@ -135,10 +184,22 @@ type TransformationParameters struct {
 	// +kubebuilder:validation:Optional
 	DeletionAllowed *bool `json:"deletionAllowed,omitempty" tf:"deletion_allowed,omitempty"`
 
+	// Specifies the mapping mode for stored values.
+	// Can be "default" or "exportable". Only used when type is "tokenization".
+	// Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+	// Specifies the mapping mode for stored values. Only used when type is "tokenization". Cannot be changed after creation.
+	// +kubebuilder:validation:Optional
+	MappingMode *string `json:"mappingMode,omitempty" tf:"mapping_mode,omitempty"`
+
 	// The character used to replace data when in masking mode
 	// The character used to replace data when in masking mode
 	// +kubebuilder:validation:Optional
 	MaskingCharacter *string `json:"maskingCharacter,omitempty" tf:"masking_character,omitempty"`
+
+	// The maximum length of a tweak value, in bytes. Only valid when type is "fpe". Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource. Requires Vault 2.2.0+
+	// The maximum tweak size, in bytes. Only used when type is "fpe". Cannot be changed after creation. Requires Vault 2.2.0 or later.
+	// +kubebuilder:validation:Optional
+	MaxTweakLen *float64 `json:"maxTweakLen,omitempty" tf:"max_tweak_len,omitempty"`
 
 	// The name of the transformation.
 	// The name of the transformation.
@@ -167,6 +228,13 @@ type TransformationParameters struct {
 	// Selector for a Mount in vault to populate path.
 	// +kubebuilder:validation:Optional
 	PathSelector *v2.NamespacedSelector `json:"pathSelector,omitempty" tf:"-"`
+
+	// List of stores to use for tokenization state.
+	// Only used when type is "tokenization".
+	// Note: This field is immutable and cannot be changed after creation. Changing this value will force recreation of the resource.
+	// List of stores to use for tokenization state. Only used when type is "tokenization". Cannot be changed after creation.
+	// +kubebuilder:validation:Optional
+	Stores []*string `json:"stores,omitempty" tf:"stores,omitempty"`
 
 	// The name of the template to use.
 	// The name of the template to use.

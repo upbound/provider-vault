@@ -426,6 +426,11 @@ func (in *AuthBackendInitParameters) DeepCopyInto(out *AuthBackendInitParameters
 		*out = new(float64)
 		**out = **in
 	}
+	if in.Schema != nil {
+		in, out := &in.Schema, &out.Schema
+		*out = new(string)
+		**out = **in
+	}
 	if in.Starttls != nil {
 		in, out := &in.Starttls, &out.Starttls
 		*out = new(bool)
@@ -743,6 +748,11 @@ func (in *AuthBackendObservation) DeepCopyInto(out *AuthBackendObservation) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.Schema != nil {
+		in, out := &in.Schema, &out.Schema
+		*out = new(string)
+		**out = **in
+	}
 	if in.Starttls != nil {
 		in, out := &in.Starttls, &out.Starttls
 		*out = new(bool)
@@ -1031,6 +1041,11 @@ func (in *AuthBackendParameters) DeepCopyInto(out *AuthBackendParameters) {
 	if in.RotationWindow != nil {
 		in, out := &in.RotationWindow, &out.RotationWindow
 		*out = new(float64)
+		**out = **in
+	}
+	if in.Schema != nil {
+		in, out := &in.Schema, &out.Schema
+		*out = new(string)
 		**out = **in
 	}
 	if in.Starttls != nil {

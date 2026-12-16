@@ -123,9 +123,19 @@ func (in *CloudSecretBackendInitParameters) DeepCopyInto(out *CloudSecretBackend
 		*out = new(string)
 		**out = **in
 	}
+	if in.DisableAutomatedRotation != nil {
+		in, out := &in.DisableAutomatedRotation, &out.DisableAutomatedRotation
+		*out = new(bool)
+		**out = **in
+	}
 	if in.DisableRemount != nil {
 		in, out := &in.DisableRemount, &out.DisableRemount
 		*out = new(bool)
+		**out = **in
+	}
+	if in.ExplicitMaxTTL != nil {
+		in, out := &in.ExplicitMaxTTL, &out.ExplicitMaxTTL
+		*out = new(float64)
 		**out = **in
 	}
 	if in.ExternalEntropyAccess != nil {
@@ -193,6 +203,21 @@ func (in *CloudSecretBackendInitParameters) DeepCopyInto(out *CloudSecretBackend
 	if in.PluginVersion != nil {
 		in, out := &in.PluginVersion, &out.PluginVersion
 		*out = new(string)
+		**out = **in
+	}
+	if in.RotationPeriod != nil {
+		in, out := &in.RotationPeriod, &out.RotationPeriod
+		*out = new(float64)
+		**out = **in
+	}
+	if in.RotationSchedule != nil {
+		in, out := &in.RotationSchedule, &out.RotationSchedule
+		*out = new(string)
+		**out = **in
+	}
+	if in.RotationWindow != nil {
+		in, out := &in.RotationWindow, &out.RotationWindow
+		*out = new(float64)
 		**out = **in
 	}
 	if in.SealWrap != nil {
@@ -347,9 +372,19 @@ func (in *CloudSecretBackendObservation) DeepCopyInto(out *CloudSecretBackendObs
 		*out = new(string)
 		**out = **in
 	}
+	if in.DisableAutomatedRotation != nil {
+		in, out := &in.DisableAutomatedRotation, &out.DisableAutomatedRotation
+		*out = new(bool)
+		**out = **in
+	}
 	if in.DisableRemount != nil {
 		in, out := &in.DisableRemount, &out.DisableRemount
 		*out = new(bool)
+		**out = **in
+	}
+	if in.ExplicitMaxTTL != nil {
+		in, out := &in.ExplicitMaxTTL, &out.ExplicitMaxTTL
+		*out = new(float64)
 		**out = **in
 	}
 	if in.ExternalEntropyAccess != nil {
@@ -422,6 +457,21 @@ func (in *CloudSecretBackendObservation) DeepCopyInto(out *CloudSecretBackendObs
 	if in.PluginVersion != nil {
 		in, out := &in.PluginVersion, &out.PluginVersion
 		*out = new(string)
+		**out = **in
+	}
+	if in.RotationPeriod != nil {
+		in, out := &in.RotationPeriod, &out.RotationPeriod
+		*out = new(float64)
+		**out = **in
+	}
+	if in.RotationSchedule != nil {
+		in, out := &in.RotationSchedule, &out.RotationSchedule
+		*out = new(string)
+		**out = **in
+	}
+	if in.RotationWindow != nil {
+		in, out := &in.RotationWindow, &out.RotationWindow
+		*out = new(float64)
 		**out = **in
 	}
 	if in.SealWrap != nil {
@@ -529,9 +579,19 @@ func (in *CloudSecretBackendParameters) DeepCopyInto(out *CloudSecretBackendPara
 		*out = new(string)
 		**out = **in
 	}
+	if in.DisableAutomatedRotation != nil {
+		in, out := &in.DisableAutomatedRotation, &out.DisableAutomatedRotation
+		*out = new(bool)
+		**out = **in
+	}
 	if in.DisableRemount != nil {
 		in, out := &in.DisableRemount, &out.DisableRemount
 		*out = new(bool)
+		**out = **in
+	}
+	if in.ExplicitMaxTTL != nil {
+		in, out := &in.ExplicitMaxTTL, &out.ExplicitMaxTTL
+		*out = new(float64)
 		**out = **in
 	}
 	if in.ExternalEntropyAccess != nil {
@@ -599,6 +659,21 @@ func (in *CloudSecretBackendParameters) DeepCopyInto(out *CloudSecretBackendPara
 	if in.PluginVersion != nil {
 		in, out := &in.PluginVersion, &out.PluginVersion
 		*out = new(string)
+		**out = **in
+	}
+	if in.RotationPeriod != nil {
+		in, out := &in.RotationPeriod, &out.RotationPeriod
+		*out = new(float64)
+		**out = **in
+	}
+	if in.RotationSchedule != nil {
+		in, out := &in.RotationSchedule, &out.RotationSchedule
+		*out = new(string)
+		**out = **in
+	}
+	if in.RotationWindow != nil {
+		in, out := &in.RotationWindow, &out.RotationWindow
+		*out = new(float64)
 		**out = **in
 	}
 	if in.SealWrap != nil {

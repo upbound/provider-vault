@@ -184,7 +184,7 @@ type SecretBackendRoleInitParameters struct {
 	// The number of bits of generated keys.
 	KeyBits *float64 `json:"keyBits,omitempty" tf:"key_bits,omitempty"`
 
-	// The generated key type, choices: rsa, ec, ed25519, any
+	// The generated key type, choices: rsa, ec, ed25519, ml-dsa, any
 	// Defaults to rsa
 	// The generated key type.
 	KeyType *string `json:"keyType,omitempty" tf:"key_type,omitempty"`
@@ -237,6 +237,10 @@ type SecretBackendRoleInitParameters struct {
 	// The organization unit of generated certificates
 	// The organization unit of generated certificates.
 	Ou []*string `json:"ou,omitempty" tf:"ou,omitempty"`
+
+	// For ML-DSA keys, specifies the parameter set; must be ml-dsa-44 (default), ml-dsa-65, or ml-dsa-87
+	// Parameter set for an ml-dsa key type.
+	ParameterSet *string `json:"parameterSet,omitempty" tf:"parameter_set,omitempty"`
 
 	// (Vault 1.11+ only) A block for specifying policy identifers. The policy_identifier block can be repeated, and supports the following arguments:
 	// Policy identifier block; can only be used with Vault 1.11+
@@ -406,7 +410,7 @@ type SecretBackendRoleObservation struct {
 	// The number of bits of generated keys.
 	KeyBits *float64 `json:"keyBits,omitempty" tf:"key_bits,omitempty"`
 
-	// The generated key type, choices: rsa, ec, ed25519, any
+	// The generated key type, choices: rsa, ec, ed25519, ml-dsa, any
 	// Defaults to rsa
 	// The generated key type.
 	KeyType *string `json:"keyType,omitempty" tf:"key_type,omitempty"`
@@ -459,6 +463,10 @@ type SecretBackendRoleObservation struct {
 	// The organization unit of generated certificates
 	// The organization unit of generated certificates.
 	Ou []*string `json:"ou,omitempty" tf:"ou,omitempty"`
+
+	// For ML-DSA keys, specifies the parameter set; must be ml-dsa-44 (default), ml-dsa-65, or ml-dsa-87
+	// Parameter set for an ml-dsa key type.
+	ParameterSet *string `json:"parameterSet,omitempty" tf:"parameter_set,omitempty"`
 
 	// (Vault 1.11+ only) A block for specifying policy identifers. The policy_identifier block can be repeated, and supports the following arguments:
 	// Policy identifier block; can only be used with Vault 1.11+
@@ -663,7 +671,7 @@ type SecretBackendRoleParameters struct {
 	// +kubebuilder:validation:Optional
 	KeyBits *float64 `json:"keyBits,omitempty" tf:"key_bits,omitempty"`
 
-	// The generated key type, choices: rsa, ec, ed25519, any
+	// The generated key type, choices: rsa, ec, ed25519, ml-dsa, any
 	// Defaults to rsa
 	// The generated key type.
 	// +kubebuilder:validation:Optional
@@ -728,6 +736,11 @@ type SecretBackendRoleParameters struct {
 	// The organization unit of generated certificates.
 	// +kubebuilder:validation:Optional
 	Ou []*string `json:"ou,omitempty" tf:"ou,omitempty"`
+
+	// For ML-DSA keys, specifies the parameter set; must be ml-dsa-44 (default), ml-dsa-65, or ml-dsa-87
+	// Parameter set for an ml-dsa key type.
+	// +kubebuilder:validation:Optional
+	ParameterSet *string `json:"parameterSet,omitempty" tf:"parameter_set,omitempty"`
 
 	// (Vault 1.11+ only) A block for specifying policy identifers. The policy_identifier block can be repeated, and supports the following arguments:
 	// Policy identifier block; can only be used with Vault 1.11+

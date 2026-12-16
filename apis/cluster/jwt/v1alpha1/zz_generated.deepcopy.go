@@ -137,6 +137,16 @@ func (in *AuthBackendInitParameters) DeepCopyInto(out *AuthBackendInitParameters
 		*out = new(string)
 		**out = **in
 	}
+	if in.OidcClientIDWo != nil {
+		in, out := &in.OidcClientIDWo, &out.OidcClientIDWo
+		*out = new(string)
+		**out = **in
+	}
+	if in.OidcClientIDWoVersion != nil {
+		in, out := &in.OidcClientIDWoVersion, &out.OidcClientIDWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.OidcClientSecretSecretRef != nil {
 		in, out := &in.OidcClientSecretSecretRef, &out.OidcClientSecretSecretRef
 		*out = new(v2.SecretKeySelector)
@@ -210,6 +220,17 @@ func (in *AuthBackendInitParameters) DeepCopyInto(out *AuthBackendInitParameters
 		in, out := &in.Type, &out.Type
 		*out = new(string)
 		**out = **in
+	}
+	if in.UnsupportedCriticalCertExtensions != nil {
+		in, out := &in.UnsupportedCriticalCertExtensions, &out.UnsupportedCriticalCertExtensions
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 }
 
@@ -362,6 +383,16 @@ func (in *AuthBackendObservation) DeepCopyInto(out *AuthBackendObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.OidcClientIDWo != nil {
+		in, out := &in.OidcClientIDWo, &out.OidcClientIDWo
+		*out = new(string)
+		**out = **in
+	}
+	if in.OidcClientIDWoVersion != nil {
+		in, out := &in.OidcClientIDWoVersion, &out.OidcClientIDWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.OidcClientSecretWoVersion != nil {
 		in, out := &in.OidcClientSecretWoVersion, &out.OidcClientSecretWoVersion
 		*out = new(float64)
@@ -425,6 +456,17 @@ func (in *AuthBackendObservation) DeepCopyInto(out *AuthBackendObservation) {
 		in, out := &in.Type, &out.Type
 		*out = new(string)
 		**out = **in
+	}
+	if in.UnsupportedCriticalCertExtensions != nil {
+		in, out := &in.UnsupportedCriticalCertExtensions, &out.UnsupportedCriticalCertExtensions
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 }
 
@@ -535,6 +577,16 @@ func (in *AuthBackendParameters) DeepCopyInto(out *AuthBackendParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.OidcClientIDWo != nil {
+		in, out := &in.OidcClientIDWo, &out.OidcClientIDWo
+		*out = new(string)
+		**out = **in
+	}
+	if in.OidcClientIDWoVersion != nil {
+		in, out := &in.OidcClientIDWoVersion, &out.OidcClientIDWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.OidcClientSecretSecretRef != nil {
 		in, out := &in.OidcClientSecretSecretRef, &out.OidcClientSecretSecretRef
 		*out = new(v2.SecretKeySelector)
@@ -608,6 +660,17 @@ func (in *AuthBackendParameters) DeepCopyInto(out *AuthBackendParameters) {
 		in, out := &in.Type, &out.Type
 		*out = new(string)
 		**out = **in
+	}
+	if in.UnsupportedCriticalCertExtensions != nil {
+		in, out := &in.UnsupportedCriticalCertExtensions, &out.UnsupportedCriticalCertExtensions
+		*out = make([]*string, len(*in))
+		for i := range *in {
+			if (*in)[i] != nil {
+				in, out := &(*in)[i], &(*out)[i]
+				*out = new(string)
+				**out = **in
+			}
+		}
 	}
 }
 

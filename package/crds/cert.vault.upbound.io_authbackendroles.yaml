@@ -202,8 +202,26 @@ spec:
                         type: object
                     type: object
                   certificate:
-                    description: CA certificate used to validate client certificates
+                    description: CA certificate used to validate client certificates.
+                      Exactly one of certificate or certificate_wo must be specified.
+                      Conflicts with certificate_wo. Changing this value updates the
+                      certificate in-place rather than recreating the resource. When
+                      certificate_wo is used, this field is populated from the vault
+                      API response after apply.
                     type: string
+                  certificateWo:
+                    description: 'Write-only CA certificate used to validate client
+                      certificates. Use certificate_wo to supply the certificate from
+                      an ephemeral resource. Exactly one of certificate_wo or  certificate
+                      must be specified. This attribute conflicts with certificate.
+                      Note: This property is write-only and will not be read from
+                      the API.'
+                    type: string
+                  certificateWoVersion:
+                    description: The version of certificate_wo to use during write
+                      operations. Required with certificate_wo. For more info see
+                      updating write-only attributes.
+                    type: number
                   displayName:
                     description: The name to display on tokens issued under this role.
                     type: string
@@ -492,8 +510,26 @@ spec:
                         type: object
                     type: object
                   certificate:
-                    description: CA certificate used to validate client certificates
+                    description: CA certificate used to validate client certificates.
+                      Exactly one of certificate or certificate_wo must be specified.
+                      Conflicts with certificate_wo. Changing this value updates the
+                      certificate in-place rather than recreating the resource. When
+                      certificate_wo is used, this field is populated from the vault
+                      API response after apply.
                     type: string
+                  certificateWo:
+                    description: 'Write-only CA certificate used to validate client
+                      certificates. Use certificate_wo to supply the certificate from
+                      an ephemeral resource. Exactly one of certificate_wo or  certificate
+                      must be specified. This attribute conflicts with certificate.
+                      Note: This property is write-only and will not be read from
+                      the API.'
+                    type: string
+                  certificateWoVersion:
+                    description: The version of certificate_wo to use during write
+                      operations. Required with certificate_wo. For more info see
+                      updating write-only attributes.
+                    type: number
                   displayName:
                     description: The name to display on tokens issued under this role.
                     type: string
@@ -727,10 +763,6 @@ spec:
             - forProvider
             type: object
             x-kubernetes-validations:
-            - message: spec.forProvider.certificate is a required parameter
-              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.certificate)
-                || (has(self.initProvider) && has(self.initProvider.certificate))'
             - message: spec.forProvider.name is a required parameter
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
@@ -795,8 +827,26 @@ spec:
                     description: Path to the mounted Cert auth backend
                     type: string
                   certificate:
-                    description: CA certificate used to validate client certificates
+                    description: CA certificate used to validate client certificates.
+                      Exactly one of certificate or certificate_wo must be specified.
+                      Conflicts with certificate_wo. Changing this value updates the
+                      certificate in-place rather than recreating the resource. When
+                      certificate_wo is used, this field is populated from the vault
+                      API response after apply.
                     type: string
+                  certificateWo:
+                    description: 'Write-only CA certificate used to validate client
+                      certificates. Use certificate_wo to supply the certificate from
+                      an ephemeral resource. Exactly one of certificate_wo or  certificate
+                      must be specified. This attribute conflicts with certificate.
+                      Note: This property is write-only and will not be read from
+                      the API.'
+                    type: string
+                  certificateWoVersion:
+                    description: The version of certificate_wo to use during write
+                      operations. Required with certificate_wo. For more info see
+                      updating write-only attributes.
+                    type: number
                   displayName:
                     description: The name to display on tokens issued under this role.
                     type: string

@@ -45,7 +45,7 @@ type SecretBackendRootSignIntermediateInitParameters struct {
 	// List of URI domains for which certificates are not allowed to be issued.
 	ExcludedURIDomains []*string `json:"excludedUriDomains,omitempty" tf:"excluded_uri_domains,omitempty"`
 
-	// The format of data.
+	// The format of data. Values "pkcs12_bundle" and "jks_bundle" require Vault version 2.1.0 or later.
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
 	// List of alternative IPs.
@@ -53,6 +53,12 @@ type SecretBackendRootSignIntermediateInitParameters struct {
 
 	// Specifies the default issuer of this request.
 	IssuerRef *string `json:"issuerRef,omitempty" tf:"issuer_ref,omitempty"`
+
+	// Password for encrypting the Java keystore
+	// when format is set to "jks_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
 
 	// Specify the key usages to be added to the existing set of key usages ("CRL", "CertSign") on the generated certificate.
 	KeyUsage []*string `json:"keyUsage,omitempty" tf:"key_usage,omitempty"`
@@ -92,6 +98,18 @@ type SecretBackendRootSignIntermediateInitParameters struct {
 
 	// List of URI domains for which certificates are allowed to be issued.
 	PermittedURIDomains []*string `json:"permittedUriDomains,omitempty" tf:"permitted_uri_domains,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
+
+	// Password for encrypting the PKCS#12
+	// archive when format is set to "pkcs12_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
 
 	// The postal code.
 	PostalCode *string `json:"postalCode,omitempty" tf:"postal_code,omitempty"`
@@ -167,7 +185,7 @@ type SecretBackendRootSignIntermediateObservation struct {
 	// List of URI domains for which certificates are not allowed to be issued.
 	ExcludedURIDomains []*string `json:"excludedUriDomains,omitempty" tf:"excluded_uri_domains,omitempty"`
 
-	// The format of data.
+	// The format of data. Values "pkcs12_bundle" and "jks_bundle" require Vault version 2.1.0 or later.
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -180,6 +198,12 @@ type SecretBackendRootSignIntermediateObservation struct {
 
 	// The issuing CA certificate.
 	IssuingCA *string `json:"issuingCa,omitempty" tf:"issuing_ca,omitempty"`
+
+	// Password for encrypting the Java keystore
+	// when format is set to "jks_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
 
 	// Specify the key usages to be added to the existing set of key usages ("CRL", "CertSign") on the generated certificate.
 	KeyUsage []*string `json:"keyUsage,omitempty" tf:"key_usage,omitempty"`
@@ -219,6 +243,18 @@ type SecretBackendRootSignIntermediateObservation struct {
 
 	// List of URI domains for which certificates are allowed to be issued.
 	PermittedURIDomains []*string `json:"permittedUriDomains,omitempty" tf:"permitted_uri_domains,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
+
+	// Password for encrypting the PKCS#12
+	// archive when format is set to "pkcs12_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
 
 	// The postal code.
 	PostalCode *string `json:"postalCode,omitempty" tf:"postal_code,omitempty"`
@@ -298,7 +334,7 @@ type SecretBackendRootSignIntermediateParameters struct {
 	// +kubebuilder:validation:Optional
 	ExcludedURIDomains []*string `json:"excludedUriDomains,omitempty" tf:"excluded_uri_domains,omitempty"`
 
-	// The format of data.
+	// The format of data. Values "pkcs12_bundle" and "jks_bundle" require Vault version 2.1.0 or later.
 	// +kubebuilder:validation:Optional
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
@@ -309,6 +345,13 @@ type SecretBackendRootSignIntermediateParameters struct {
 	// Specifies the default issuer of this request.
 	// +kubebuilder:validation:Optional
 	IssuerRef *string `json:"issuerRef,omitempty" tf:"issuer_ref,omitempty"`
+
+	// Password for encrypting the Java keystore
+	// when format is set to "jks_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	// +kubebuilder:validation:Optional
+	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
 
 	// Specify the key usages to be added to the existing set of key usages ("CRL", "CertSign") on the generated certificate.
 	// +kubebuilder:validation:Optional
@@ -361,6 +404,20 @@ type SecretBackendRootSignIntermediateParameters struct {
 	// List of URI domains for which certificates are allowed to be issued.
 	// +kubebuilder:validation:Optional
 	PermittedURIDomains []*string `json:"permittedUriDomains,omitempty" tf:"permitted_uri_domains,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	// +kubebuilder:validation:Optional
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
+
+	// Password for encrypting the PKCS#12
+	// archive when format is set to "pkcs12_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	// +kubebuilder:validation:Optional
+	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
 
 	// The postal code.
 	// +kubebuilder:validation:Optional

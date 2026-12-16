@@ -145,6 +145,16 @@ func (in *AuthBackendRoleInitParameters) DeepCopyInto(out *AuthBackendRoleInitPa
 		*out = new(string)
 		**out = **in
 	}
+	if in.CertificateWo != nil {
+		in, out := &in.CertificateWo, &out.CertificateWo
+		*out = new(string)
+		**out = **in
+	}
+	if in.CertificateWoVersion != nil {
+		in, out := &in.CertificateWoVersion, &out.CertificateWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.DisplayName != nil {
 		in, out := &in.DisplayName, &out.DisplayName
 		*out = new(string)
@@ -408,6 +418,16 @@ func (in *AuthBackendRoleObservation) DeepCopyInto(out *AuthBackendRoleObservati
 		*out = new(string)
 		**out = **in
 	}
+	if in.CertificateWo != nil {
+		in, out := &in.CertificateWo, &out.CertificateWo
+		*out = new(string)
+		**out = **in
+	}
+	if in.CertificateWoVersion != nil {
+		in, out := &in.CertificateWoVersion, &out.CertificateWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.DisplayName != nil {
 		in, out := &in.DisplayName, &out.DisplayName
 		*out = new(string)
@@ -652,6 +672,16 @@ func (in *AuthBackendRoleParameters) DeepCopyInto(out *AuthBackendRoleParameters
 	if in.Certificate != nil {
 		in, out := &in.Certificate, &out.Certificate
 		*out = new(string)
+		**out = **in
+	}
+	if in.CertificateWo != nil {
+		in, out := &in.CertificateWo, &out.CertificateWo
+		*out = new(string)
+		**out = **in
+	}
+	if in.CertificateWoVersion != nil {
+		in, out := &in.CertificateWoVersion, &out.CertificateWoVersion
+		*out = new(float64)
 		**out = **in
 	}
 	if in.DisplayName != nil {
