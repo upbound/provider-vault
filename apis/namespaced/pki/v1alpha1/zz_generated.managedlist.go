@@ -34,6 +34,15 @@ func (l *SecretBackendConfigCAList) GetItems() []resource.Managed {
 	return items
 }
 
+// GetItems of this SecretBackendConfigIssuersList.
+func (l *SecretBackendConfigIssuersList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
 // GetItems of this SecretBackendConfigUrlsList.
 func (l *SecretBackendConfigUrlsList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
@@ -63,6 +72,15 @@ func (l *SecretBackendIntermediateCertRequestList) GetItems() []resource.Managed
 
 // GetItems of this SecretBackendIntermediateSetSignedList.
 func (l *SecretBackendIntermediateSetSignedList) GetItems() []resource.Managed {
+	items := make([]resource.Managed, len(l.Items))
+	for i := range l.Items {
+		items[i] = &l.Items[i]
+	}
+	return items
+}
+
+// GetItems of this SecretBackendIssuerList.
+func (l *SecretBackendIssuerList) GetItems() []resource.Managed {
 	items := make([]resource.Managed, len(l.Items))
 	for i := range l.Items {
 		items[i] = &l.Items[i]

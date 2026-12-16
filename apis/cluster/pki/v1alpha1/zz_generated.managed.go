@@ -157,6 +157,56 @@ func (mg *SecretBackendConfigCA) SetWriteConnectionSecretToReference(r *xpv2.Sec
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 
+// GetCondition of this SecretBackendConfigIssuers.
+func (mg *SecretBackendConfigIssuers) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this SecretBackendConfigIssuers.
+func (mg *SecretBackendConfigIssuers) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this SecretBackendConfigIssuers.
+func (mg *SecretBackendConfigIssuers) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this SecretBackendConfigIssuers.
+func (mg *SecretBackendConfigIssuers) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this SecretBackendConfigIssuers.
+func (mg *SecretBackendConfigIssuers) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this SecretBackendConfigIssuers.
+func (mg *SecretBackendConfigIssuers) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this SecretBackendConfigIssuers.
+func (mg *SecretBackendConfigIssuers) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this SecretBackendConfigIssuers.
+func (mg *SecretBackendConfigIssuers) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this SecretBackendConfigIssuers.
+func (mg *SecretBackendConfigIssuers) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this SecretBackendConfigIssuers.
+func (mg *SecretBackendConfigIssuers) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
 // GetCondition of this SecretBackendConfigUrls.
 func (mg *SecretBackendConfigUrls) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
 	return mg.Status.GetCondition(ct)
@@ -354,6 +404,56 @@ func (mg *SecretBackendIntermediateSetSigned) SetProviderConfigReference(r *xpv2
 
 // SetWriteConnectionSecretToReference of this SecretBackendIntermediateSetSigned.
 func (mg *SecretBackendIntermediateSetSigned) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
+	mg.Spec.WriteConnectionSecretToReference = r
+}
+
+// GetCondition of this SecretBackendIssuer.
+func (mg *SecretBackendIssuer) GetCondition(ct xpv2.ConditionType) xpv2.Condition {
+	return mg.Status.GetCondition(ct)
+}
+
+// GetDeletionPolicy of this SecretBackendIssuer.
+func (mg *SecretBackendIssuer) GetDeletionPolicy() xpv2.DeletionPolicy {
+	return mg.Spec.DeletionPolicy
+}
+
+// GetManagementPolicies of this SecretBackendIssuer.
+func (mg *SecretBackendIssuer) GetManagementPolicies() xpv2.ManagementPolicies {
+	return mg.Spec.ManagementPolicies
+}
+
+// GetProviderConfigReference of this SecretBackendIssuer.
+func (mg *SecretBackendIssuer) GetProviderConfigReference() *xpv2.Reference {
+	return mg.Spec.ProviderConfigReference
+}
+
+// GetWriteConnectionSecretToReference of this SecretBackendIssuer.
+func (mg *SecretBackendIssuer) GetWriteConnectionSecretToReference() *xpv2.SecretReference {
+	return mg.Spec.WriteConnectionSecretToReference
+}
+
+// SetConditions of this SecretBackendIssuer.
+func (mg *SecretBackendIssuer) SetConditions(c ...xpv2.Condition) {
+	mg.Status.SetConditions(c...)
+}
+
+// SetDeletionPolicy of this SecretBackendIssuer.
+func (mg *SecretBackendIssuer) SetDeletionPolicy(r xpv2.DeletionPolicy) {
+	mg.Spec.DeletionPolicy = r
+}
+
+// SetManagementPolicies of this SecretBackendIssuer.
+func (mg *SecretBackendIssuer) SetManagementPolicies(r xpv2.ManagementPolicies) {
+	mg.Spec.ManagementPolicies = r
+}
+
+// SetProviderConfigReference of this SecretBackendIssuer.
+func (mg *SecretBackendIssuer) SetProviderConfigReference(r *xpv2.Reference) {
+	mg.Spec.ProviderConfigReference = r
+}
+
+// SetWriteConnectionSecretToReference of this SecretBackendIssuer.
+func (mg *SecretBackendIssuer) SetWriteConnectionSecretToReference(r *xpv2.SecretReference) {
 	mg.Spec.WriteConnectionSecretToReference = r
 }
 

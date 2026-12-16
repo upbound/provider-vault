@@ -5,13 +5,39 @@ Copyright 2026 Upbound Inc.
 package pki
 
 import (
+	"slices"
+	"strings"
+
 	"github.com/crossplane/upjet/v2/pkg/config"
 	"github.com/hashicorp/go-secure-stdlib/parseutil"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
 
+var rootCertIssuerID = config.Reference{
+	TerraformName: "vault_pki_secret_backend_root_cert",
+	Extractor:     `github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("issuer_id", true)`,
+}
+
 // Configure configures the pki group resources.
 func Configure(p *config.Provider) {
+	// The ID is derived from the arguments below only on create, so an in-place
+	// change would write to the new target while still observing the old one.
+	p.AddResourceConfigurator("vault_pki_secret_backend_config_issuers", func(r *config.Resource) {
+		r.TerraformResource.Schema["backend"].ForceNew = true
+		// Vault stores the default issuer by ID even when it is set by name, so
+		// a name never matches the observed value and would be written on every
+		// reconcile. Reference the ID instead.
+		r.References["default"] = rootCertIssuerID
+	})
+
+	p.AddResourceConfigurator("vault_pki_secret_backend_issuer", func(r *config.Resource) {
+		r.TerraformResource.Schema["issuer_ref"].ForceNew = true
+		r.References["issuer_ref"] = rootCertIssuerID
+		// Vault returns the usages sorted, so any other order is written on
+		// every reconcile.
+		r.TerraformResource.Schema["usage"].DiffSuppressFunc = suppressEqualUsages
+	})
+
 	p.AddResourceConfigurator("vault_pki_secret_backend_config_auto_tidy", func(r *config.Resource) {
 		// The ID is derived from backend only on create, so an in-place change
 		// writes to the new mount while still observing the old one.
@@ -44,4 +70,22 @@ func suppressEqualDurations(_, o, n string, _ *schema.ResourceData) bool {
 		return false
 	}
 	return o != "" && n != "" && od == nd
+}
+
+// suppressEqualUsages compares the comma separated usages as a set, the way
+// Vault stores them.
+func suppressEqualUsages(_, o, n string, _ *schema.ResourceData) bool {
+	if o == "" || n == "" {
+		return false
+	}
+	return slices.Equal(sortedUsages(o), sortedUsages(n))
+}
+
+func sortedUsages(s string) []string {
+	usages := strings.Split(s, ",")
+	for i := range usages {
+		usages[i] = strings.TrimSpace(usages[i])
+	}
+	slices.Sort(usages)
+	return usages
 }

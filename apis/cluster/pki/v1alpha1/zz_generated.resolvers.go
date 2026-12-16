@@ -180,6 +180,84 @@ func (mg *SecretBackendConfigCA) ResolveReferences(ctx context.Context, c client
 	return nil
 }
 
+// ResolveReferences of this SecretBackendConfigIssuers.
+func (mg *SecretBackendConfigIssuers) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.Backend),
+		Extract:      resource.ExtractParamPath("path", false),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.BackendRef,
+		Selector:     mg.Spec.ForProvider.BackendSelector,
+		To: reference.To{
+			List:    &v1alpha1.MountList{},
+			Managed: &v1alpha1.Mount{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.Backend")
+	}
+	mg.Spec.ForProvider.Backend = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.BackendRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.Default),
+		Extract:      resource.ExtractParamPath("issuer_id", true),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.DefaultRef,
+		Selector:     mg.Spec.ForProvider.DefaultSelector,
+		To: reference.To{
+			List:    &SecretBackendRootCertList{},
+			Managed: &SecretBackendRootCert{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.Default")
+	}
+	mg.Spec.ForProvider.Default = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.DefaultRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.Backend),
+		Extract:      resource.ExtractParamPath("path", false),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.BackendRef,
+		Selector:     mg.Spec.InitProvider.BackendSelector,
+		To: reference.To{
+			List:    &v1alpha1.MountList{},
+			Managed: &v1alpha1.Mount{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.Backend")
+	}
+	mg.Spec.InitProvider.Backend = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.BackendRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.Default),
+		Extract:      resource.ExtractParamPath("issuer_id", true),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.DefaultRef,
+		Selector:     mg.Spec.InitProvider.DefaultSelector,
+		To: reference.To{
+			List:    &SecretBackendRootCertList{},
+			Managed: &SecretBackendRootCert{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.Default")
+	}
+	mg.Spec.InitProvider.Default = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.DefaultRef = rsp.ResolvedReference
+
+	return nil
+}
+
 // ResolveReferences of this SecretBackendConfigUrls.
 func (mg *SecretBackendConfigUrls) ResolveReferences(ctx context.Context, c client.Reader) error {
 	r := reference.NewAPIResolver(c, mg)
@@ -386,6 +464,84 @@ func (mg *SecretBackendIntermediateSetSigned) ResolveReferences(ctx context.Cont
 	}
 	mg.Spec.InitProvider.Certificate = reference.ToPtrValue(rsp.ResolvedValue)
 	mg.Spec.InitProvider.CertificateRef = rsp.ResolvedReference
+
+	return nil
+}
+
+// ResolveReferences of this SecretBackendIssuer.
+func (mg *SecretBackendIssuer) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.Backend),
+		Extract:      resource.ExtractParamPath("backend", false),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.BackendRef,
+		Selector:     mg.Spec.ForProvider.BackendSelector,
+		To: reference.To{
+			List:    &SecretBackendRootCertList{},
+			Managed: &SecretBackendRootCert{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.Backend")
+	}
+	mg.Spec.ForProvider.Backend = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.BackendRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.IssuerRef),
+		Extract:      resource.ExtractParamPath("issuer_id", true),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.IssuerRefRef,
+		Selector:     mg.Spec.ForProvider.IssuerRefSelector,
+		To: reference.To{
+			List:    &SecretBackendRootCertList{},
+			Managed: &SecretBackendRootCert{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.IssuerRef")
+	}
+	mg.Spec.ForProvider.IssuerRef = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.IssuerRefRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.Backend),
+		Extract:      resource.ExtractParamPath("backend", false),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.BackendRef,
+		Selector:     mg.Spec.InitProvider.BackendSelector,
+		To: reference.To{
+			List:    &SecretBackendRootCertList{},
+			Managed: &SecretBackendRootCert{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.Backend")
+	}
+	mg.Spec.InitProvider.Backend = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.BackendRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.IssuerRef),
+		Extract:      resource.ExtractParamPath("issuer_id", true),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.IssuerRefRef,
+		Selector:     mg.Spec.InitProvider.IssuerRefSelector,
+		To: reference.To{
+			List:    &SecretBackendRootCertList{},
+			Managed: &SecretBackendRootCert{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.IssuerRef")
+	}
+	mg.Spec.InitProvider.IssuerRef = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.IssuerRefRef = rsp.ResolvedReference
 
 	return nil
 }
