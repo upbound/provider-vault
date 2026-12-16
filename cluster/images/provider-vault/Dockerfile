@@ -1,4 +1,4 @@
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 RUN apk --no-cache add ca-certificates>=20220614-r0 bash~=5
 
 ARG TARGETOS
