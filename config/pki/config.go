@@ -54,6 +54,13 @@ func Configure(p *config.Provider) {
 		})
 	}
 
+	p.AddResourceConfigurator("vault_pki_secret_backend_role", func(r *config.Resource) {
+		// Vault returns 0 for a zero not_before_duration, which the Terraform
+		// provider reads back as "", so "0s" in the spec would be written on
+		// every reconcile.
+		r.TerraformResource.Schema["not_before_duration"].DiffSuppressFunc = suppressEmptyZeroDuration
+	})
+
 	p.AddResourceConfigurator("vault_pki_secret_backend_config_auto_tidy", func(r *config.Resource) {
 		// The ID is derived from backend only on create, so an in-place change
 		// writes to the new mount while still observing the old one.
@@ -86,6 +93,20 @@ func suppressEqualDurations(_, o, n string, _ *schema.ResourceData) bool {
 		return false
 	}
 	return o != "" && n != "" && od == nd
+}
+
+// suppressEmptyZeroDuration treats an empty value and a zero duration such as
+// "0s" or "0" as equal.
+func suppressEmptyZeroDuration(_, o, n string, _ *schema.ResourceData) bool {
+	return isZeroDuration(o) && isZeroDuration(n)
+}
+
+func isZeroDuration(s string) bool {
+	if s == "" {
+		return true
+	}
+	d, err := parseutil.ParseDurationSecond(s)
+	return err == nil && d == 0
 }
 
 // suppressEqualUsages compares the comma separated usages as a set, the way
