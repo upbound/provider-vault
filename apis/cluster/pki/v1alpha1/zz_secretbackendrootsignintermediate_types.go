@@ -58,7 +58,7 @@ type SecretBackendRootSignIntermediateInitParameters struct {
 	// when format is set to "jks_bundle". If not provided,
 	// defaults to "changeit". It is recommended to use the default password
 	// and protect the file using other means or use a high-entropy password.
-	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
+	JksPasswordSecretRef *v2.SecretKeySelector `json:"jksPasswordSecretRef,omitempty" tf:"-"`
 
 	// Specify the key usages to be added to the existing set of key usages ("CRL", "CertSign") on the generated certificate.
 	KeyUsage []*string `json:"keyUsage,omitempty" tf:"key_usage,omitempty"`
@@ -109,7 +109,7 @@ type SecretBackendRootSignIntermediateInitParameters struct {
 	// archive when format is set to "pkcs12_bundle". If not provided,
 	// defaults to "changeit". It is recommended to use the default password
 	// and protect the file using other means or use a high-entropy password.
-	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
+	Pkcs12PasswordSecretRef *v2.SecretKeySelector `json:"pkcs12PasswordSecretRef,omitempty" tf:"-"`
 
 	// The postal code.
 	PostalCode *string `json:"postalCode,omitempty" tf:"postal_code,omitempty"`
@@ -199,12 +199,6 @@ type SecretBackendRootSignIntermediateObservation struct {
 	// The issuing CA certificate.
 	IssuingCA *string `json:"issuingCa,omitempty" tf:"issuing_ca,omitempty"`
 
-	// Password for encrypting the Java keystore
-	// when format is set to "jks_bundle". If not provided,
-	// defaults to "changeit". It is recommended to use the default password
-	// and protect the file using other means or use a high-entropy password.
-	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
-
 	// Specify the key usages to be added to the existing set of key usages ("CRL", "CertSign") on the generated certificate.
 	KeyUsage []*string `json:"keyUsage,omitempty" tf:"key_usage,omitempty"`
 
@@ -249,12 +243,6 @@ type SecretBackendRootSignIntermediateObservation struct {
 	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
 	// integrity format (PBMAC1).
 	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
-
-	// Password for encrypting the PKCS#12
-	// archive when format is set to "pkcs12_bundle". If not provided,
-	// defaults to "changeit". It is recommended to use the default password
-	// and protect the file using other means or use a high-entropy password.
-	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
 
 	// The postal code.
 	PostalCode *string `json:"postalCode,omitempty" tf:"postal_code,omitempty"`
@@ -351,7 +339,7 @@ type SecretBackendRootSignIntermediateParameters struct {
 	// defaults to "changeit". It is recommended to use the default password
 	// and protect the file using other means or use a high-entropy password.
 	// +kubebuilder:validation:Optional
-	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
+	JksPasswordSecretRef *v2.SecretKeySelector `json:"jksPasswordSecretRef,omitempty" tf:"-"`
 
 	// Specify the key usages to be added to the existing set of key usages ("CRL", "CertSign") on the generated certificate.
 	// +kubebuilder:validation:Optional
@@ -417,7 +405,7 @@ type SecretBackendRootSignIntermediateParameters struct {
 	// defaults to "changeit". It is recommended to use the default password
 	// and protect the file using other means or use a high-entropy password.
 	// +kubebuilder:validation:Optional
-	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
+	Pkcs12PasswordSecretRef *v2.SecretKeySelector `json:"pkcs12PasswordSecretRef,omitempty" tf:"-"`
 
 	// The postal code.
 	// +kubebuilder:validation:Optional

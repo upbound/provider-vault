@@ -200,9 +200,9 @@ func (in *SecretBackendCertInitParameters) DeepCopyInto(out *SecretBackendCertIn
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
+	if in.JksPasswordSecretRef != nil {
+		in, out := &in.JksPasswordSecretRef, &out.JksPasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.JksPrivateKeyAlias != nil {
@@ -256,9 +256,9 @@ func (in *SecretBackendCertInitParameters) DeepCopyInto(out *SecretBackendCertIn
 		*out = new(string)
 		**out = **in
 	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
-		*out = new(string)
+	if in.Pkcs12PasswordSecretRef != nil {
+		in, out := &in.Pkcs12PasswordSecretRef, &out.Pkcs12PasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.PrivateKeyFormat != nil {
@@ -437,11 +437,6 @@ func (in *SecretBackendCertObservation) DeepCopyInto(out *SecretBackendCertObser
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
-		**out = **in
-	}
 	if in.JksPrivateKeyAlias != nil {
 		in, out := &in.JksPrivateKeyAlias, &out.JksPrivateKeyAlias
 		*out = new(string)
@@ -480,11 +475,6 @@ func (in *SecretBackendCertObservation) DeepCopyInto(out *SecretBackendCertObser
 	}
 	if in.Pkcs12Encoder != nil {
 		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
-		*out = new(string)
-		**out = **in
-	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
 		*out = new(string)
 		**out = **in
 	}
@@ -632,9 +622,9 @@ func (in *SecretBackendCertParameters) DeepCopyInto(out *SecretBackendCertParame
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
+	if in.JksPasswordSecretRef != nil {
+		in, out := &in.JksPasswordSecretRef, &out.JksPasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.JksPrivateKeyAlias != nil {
@@ -688,9 +678,9 @@ func (in *SecretBackendCertParameters) DeepCopyInto(out *SecretBackendCertParame
 		*out = new(string)
 		**out = **in
 	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
-		*out = new(string)
+	if in.Pkcs12PasswordSecretRef != nil {
+		in, out := &in.Pkcs12PasswordSecretRef, &out.Pkcs12PasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.PrivateKeyFormat != nil {
@@ -5347,9 +5337,9 @@ func (in *SecretBackendRootCertInitParameters) DeepCopyInto(out *SecretBackendRo
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
+	if in.JksPasswordSecretRef != nil {
+		in, out := &in.JksPasswordSecretRef, &out.JksPasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.JksPrivateKeyAlias != nil {
@@ -5498,9 +5488,9 @@ func (in *SecretBackendRootCertInitParameters) DeepCopyInto(out *SecretBackendRo
 		*out = new(string)
 		**out = **in
 	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
-		*out = new(string)
+	if in.Pkcs12PasswordSecretRef != nil {
+		in, out := &in.Pkcs12PasswordSecretRef, &out.Pkcs12PasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.PostalCode != nil {
@@ -5717,11 +5707,6 @@ func (in *SecretBackendRootCertObservation) DeepCopyInto(out *SecretBackendRootC
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
-		**out = **in
-	}
 	if in.JksPrivateKeyAlias != nil {
 		in, out := &in.JksPrivateKeyAlias, &out.JksPrivateKeyAlias
 		*out = new(string)
@@ -5870,11 +5855,6 @@ func (in *SecretBackendRootCertObservation) DeepCopyInto(out *SecretBackendRootC
 	}
 	if in.Pkcs12Encoder != nil {
 		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
-		*out = new(string)
-		**out = **in
-	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
 		*out = new(string)
 		**out = **in
 	}
@@ -6055,9 +6035,9 @@ func (in *SecretBackendRootCertParameters) DeepCopyInto(out *SecretBackendRootCe
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
+	if in.JksPasswordSecretRef != nil {
+		in, out := &in.JksPasswordSecretRef, &out.JksPasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.JksPrivateKeyAlias != nil {
@@ -6206,9 +6186,9 @@ func (in *SecretBackendRootCertParameters) DeepCopyInto(out *SecretBackendRootCe
 		*out = new(string)
 		**out = **in
 	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
-		*out = new(string)
+	if in.Pkcs12PasswordSecretRef != nil {
+		in, out := &in.Pkcs12PasswordSecretRef, &out.Pkcs12PasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.PostalCode != nil {
@@ -6440,9 +6420,9 @@ func (in *SecretBackendRootSignIntermediateInitParameters) DeepCopyInto(out *Sec
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
+	if in.JksPasswordSecretRef != nil {
+		in, out := &in.JksPasswordSecretRef, &out.JksPasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.KeyUsage != nil {
@@ -6551,9 +6531,9 @@ func (in *SecretBackendRootSignIntermediateInitParameters) DeepCopyInto(out *Sec
 		*out = new(string)
 		**out = **in
 	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
-		*out = new(string)
+	if in.Pkcs12PasswordSecretRef != nil {
+		in, out := &in.Pkcs12PasswordSecretRef, &out.Pkcs12PasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.PostalCode != nil {
@@ -6791,11 +6771,6 @@ func (in *SecretBackendRootSignIntermediateObservation) DeepCopyInto(out *Secret
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
-		**out = **in
-	}
 	if in.KeyUsage != nil {
 		in, out := &in.KeyUsage, &out.KeyUsage
 		*out = make([]*string, len(*in))
@@ -6899,11 +6874,6 @@ func (in *SecretBackendRootSignIntermediateObservation) DeepCopyInto(out *Secret
 	}
 	if in.Pkcs12Encoder != nil {
 		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
-		*out = new(string)
-		**out = **in
-	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
 		*out = new(string)
 		**out = **in
 	}
@@ -7084,9 +7054,9 @@ func (in *SecretBackendRootSignIntermediateParameters) DeepCopyInto(out *SecretB
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
+	if in.JksPasswordSecretRef != nil {
+		in, out := &in.JksPasswordSecretRef, &out.JksPasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.KeyUsage != nil {
@@ -7195,9 +7165,9 @@ func (in *SecretBackendRootSignIntermediateParameters) DeepCopyInto(out *SecretB
 		*out = new(string)
 		**out = **in
 	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
-		*out = new(string)
+	if in.Pkcs12PasswordSecretRef != nil {
+		in, out := &in.Pkcs12PasswordSecretRef, &out.Pkcs12PasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.PostalCode != nil {
@@ -7405,9 +7375,9 @@ func (in *SecretBackendSignInitParameters) DeepCopyInto(out *SecretBackendSignIn
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
+	if in.JksPasswordSecretRef != nil {
+		in, out := &in.JksPasswordSecretRef, &out.JksPasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.MinSecondsRemaining != nil {
@@ -7456,9 +7426,9 @@ func (in *SecretBackendSignInitParameters) DeepCopyInto(out *SecretBackendSignIn
 		*out = new(string)
 		**out = **in
 	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
-		*out = new(string)
+	if in.Pkcs12PasswordSecretRef != nil {
+		in, out := &in.Pkcs12PasswordSecretRef, &out.Pkcs12PasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.RemoveRootsFromChain != nil {
@@ -7622,11 +7592,6 @@ func (in *SecretBackendSignObservation) DeepCopyInto(out *SecretBackendSignObser
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
-		**out = **in
-	}
 	if in.MinSecondsRemaining != nil {
 		in, out := &in.MinSecondsRemaining, &out.MinSecondsRemaining
 		*out = new(float64)
@@ -7660,11 +7625,6 @@ func (in *SecretBackendSignObservation) DeepCopyInto(out *SecretBackendSignObser
 	}
 	if in.Pkcs12Encoder != nil {
 		in, out := &in.Pkcs12Encoder, &out.Pkcs12Encoder
-		*out = new(string)
-		**out = **in
-	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
 		*out = new(string)
 		**out = **in
 	}
@@ -7786,9 +7746,9 @@ func (in *SecretBackendSignParameters) DeepCopyInto(out *SecretBackendSignParame
 		*out = new(string)
 		**out = **in
 	}
-	if in.JksPassword != nil {
-		in, out := &in.JksPassword, &out.JksPassword
-		*out = new(string)
+	if in.JksPasswordSecretRef != nil {
+		in, out := &in.JksPasswordSecretRef, &out.JksPasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.MinSecondsRemaining != nil {
@@ -7837,9 +7797,9 @@ func (in *SecretBackendSignParameters) DeepCopyInto(out *SecretBackendSignParame
 		*out = new(string)
 		**out = **in
 	}
-	if in.Pkcs12Password != nil {
-		in, out := &in.Pkcs12Password, &out.Pkcs12Password
-		*out = new(string)
+	if in.Pkcs12PasswordSecretRef != nil {
+		in, out := &in.Pkcs12PasswordSecretRef, &out.Pkcs12PasswordSecretRef
+		*out = new(v2.SecretKeySelector)
 		**out = **in
 	}
 	if in.RemoveRootsFromChain != nil {

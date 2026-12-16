@@ -73,7 +73,7 @@ type SecretBackendSignInitParameters struct {
 	// when format is set to "jks_bundle". If not provided,
 	// defaults to "changeit". It is recommended to use the default password
 	// and protect the file using other means or use a high-entropy password.
-	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
+	JksPasswordSecretRef *v2.SecretKeySelector `json:"jksPasswordSecretRef,omitempty" tf:"-"`
 
 	// Generate a new certificate when the expiration is within this number of seconds, default is 604800 (7 days)
 	// Generate a new certificate when the expiration is within this number of seconds
@@ -120,7 +120,7 @@ type SecretBackendSignInitParameters struct {
 	// archive when format is set to "pkcs12_bundle". If not provided,
 	// defaults to "changeit". It is recommended to use the default password
 	// and protect the file using other means or use a high-entropy password.
-	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
+	Pkcs12PasswordSecretRef *v2.SecretKeySelector `json:"pkcs12PasswordSecretRef,omitempty" tf:"-"`
 
 	// If set to true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store. Default false.
 	// If true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store.
@@ -198,13 +198,6 @@ type SecretBackendSignObservation struct {
 	// The issuing CA.
 	IssuingCA *string `json:"issuingCa,omitempty" tf:"issuing_ca,omitempty"`
 
-	// Password for encrypting the Java keystore when format is set to "jks_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
-	// Password for encrypting the Java keystore
-	// when format is set to "jks_bundle". If not provided,
-	// defaults to "changeit". It is recommended to use the default password
-	// and protect the file using other means or use a high-entropy password.
-	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
-
 	// Generate a new certificate when the expiration is within this number of seconds, default is 604800 (7 days)
 	// Generate a new certificate when the expiration is within this number of seconds
 	MinSecondsRemaining *float64 `json:"minSecondsRemaining,omitempty" tf:"min_seconds_remaining,omitempty"`
@@ -234,13 +227,6 @@ type SecretBackendSignObservation struct {
 	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
 	// integrity format (PBMAC1).
 	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
-
-	// Password for encrypting the PKCS#12 archive when format is set to "pkcs12_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
-	// Password for encrypting the PKCS#12
-	// archive when format is set to "pkcs12_bundle". If not provided,
-	// defaults to "changeit". It is recommended to use the default password
-	// and protect the file using other means or use a high-entropy password.
-	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
 
 	// If set to true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store. Default false.
 	// If true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store.
@@ -334,7 +320,7 @@ type SecretBackendSignParameters struct {
 	// defaults to "changeit". It is recommended to use the default password
 	// and protect the file using other means or use a high-entropy password.
 	// +kubebuilder:validation:Optional
-	JksPassword *string `json:"jksPassword,omitempty" tf:"jks_password,omitempty"`
+	JksPasswordSecretRef *v2.SecretKeySelector `json:"jksPasswordSecretRef,omitempty" tf:"-"`
 
 	// Generate a new certificate when the expiration is within this number of seconds, default is 604800 (7 days)
 	// Generate a new certificate when the expiration is within this number of seconds
@@ -388,7 +374,7 @@ type SecretBackendSignParameters struct {
 	// defaults to "changeit". It is recommended to use the default password
 	// and protect the file using other means or use a high-entropy password.
 	// +kubebuilder:validation:Optional
-	Pkcs12Password *string `json:"pkcs12Password,omitempty" tf:"pkcs12_password,omitempty"`
+	Pkcs12PasswordSecretRef *v2.SecretKeySelector `json:"pkcs12PasswordSecretRef,omitempty" tf:"-"`
 
 	// If set to true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store. Default false.
 	// If true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store.

@@ -21,7 +21,7 @@ func (mg *SecretBackendRootSignIntermediate) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this SecretBackendRootSignIntermediate
 func (tr *SecretBackendRootSignIntermediate) GetConnectionDetailsMapping() map[string]string {
-	return nil
+	return map[string]string{"jks_password": "jksPasswordSecretRef", "pkcs12_password": "pkcs12PasswordSecretRef"}
 }
 
 // GetObservation of this SecretBackendRootSignIntermediate
