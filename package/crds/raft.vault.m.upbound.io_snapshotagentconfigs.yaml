@@ -305,6 +305,8 @@ spec:
                       the selected storage_type and prefixed accordingly.
                       What storage service to send snapshots to. One of "local", "azure-blob", "aws-s3", or "google-gcs".
                     type: string
+                required:
+                - name
                 type: object
               initProvider:
                 description: |-
@@ -522,11 +524,6 @@ spec:
                       space left in this allowance.
                       The maximum space, in bytes, to use for snapshots.
                     type: number
-                  name:
-                    description: |-
-                      <required> – Name of the configuration to modify.
-                      Name of the snapshot agent configuration.
-                    type: string
                   namespace:
                     description: |-
                       The namespace to provision the resource in.
@@ -629,10 +626,6 @@ spec:
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.intervalSeconds)
                 || (has(self.initProvider) && has(self.initProvider.intervalSeconds))'
-            - message: spec.forProvider.name is a required parameter
-              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
-                || (has(self.initProvider) && has(self.initProvider.name))'
             - message: spec.forProvider.pathPrefix is a required parameter
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.pathPrefix)

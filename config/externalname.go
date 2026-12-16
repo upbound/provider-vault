@@ -131,7 +131,6 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"vault_rabbitmq_secret_backend":                      config.IdentifierFromProvider,
 	"vault_rabbitmq_secret_backend_role":                 config.IdentifierFromProvider,
 	"vault_raft_autopilot":                               config.IdentifierFromProvider,
-	"vault_raft_snapshot_agent_config":                   config.IdentifierFromProvider,
 	"vault_rgp_policy":                                   config.IdentifierFromProvider,
 	"vault_ssh_secret_backend_ca":                        config.IdentifierFromProvider,
 	"vault_ssh_secret_backend_role":                      config.IdentifierFromProvider,
@@ -153,6 +152,11 @@ var TerraformPluginFrameworkExternalNameConfigs = map[string]config.ExternalName
 	// The Vault API addresses a plugin runtime by "<type>/<name>", both of
 	// which are arguments, so the ID is known before the resource exists.
 	"vault_plugin_runtime": config.TemplatedStringAsIdentifier("", "{{ .parameters.type }}/{{ .parameters.name }}"),
+	// The ID is the snapshot configuration name, as it was when this was an
+	// SDKv2 resource, so existing external names stay valid. The framework
+	// client reads by ID before the resource exists, and an empty ID would
+	// read sys/storage/raft/snapshot-auto/config/ instead of a named config.
+	"vault_raft_snapshot_agent_config": config.TemplatedStringAsIdentifier("", "{{ .parameters.name }}"),
 }
 
 // vaultPasswordPolicy returns the external name configuration for
