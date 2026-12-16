@@ -362,11 +362,6 @@ func (in *SnapshotAgentConfigInitParameters) DeepCopyInto(out *SnapshotAgentConf
 		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
-	if in.AwsSecretAccessKeyWoSecretRef != nil {
-		in, out := &in.AwsSecretAccessKeyWoSecretRef, &out.AwsSecretAccessKeyWoSecretRef
-		*out = new(v2.LocalSecretKeySelector)
-		**out = **in
-	}
 	if in.AwsSessionTokenSecretRef != nil {
 		in, out := &in.AwsSessionTokenSecretRef, &out.AwsSessionTokenSecretRef
 		*out = new(v2.LocalSecretKeySelector)
@@ -454,11 +449,6 @@ func (in *SnapshotAgentConfigInitParameters) DeepCopyInto(out *SnapshotAgentConf
 	}
 	if in.Retain != nil {
 		in, out := &in.Retain, &out.Retain
-		*out = new(float64)
-		**out = **in
-	}
-	if in.SecretsWoVersion != nil {
-		in, out := &in.SecretsWoVersion, &out.SecretsWoVersion
 		*out = new(float64)
 		**out = **in
 	}
@@ -729,11 +719,6 @@ func (in *SnapshotAgentConfigParameters) DeepCopyInto(out *SnapshotAgentConfigPa
 		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
-	if in.AwsSecretAccessKeyWoSecretRef != nil {
-		in, out := &in.AwsSecretAccessKeyWoSecretRef, &out.AwsSecretAccessKeyWoSecretRef
-		*out = new(v2.LocalSecretKeySelector)
-		**out = **in
-	}
 	if in.AwsSessionTokenSecretRef != nil {
 		in, out := &in.AwsSessionTokenSecretRef, &out.AwsSessionTokenSecretRef
 		*out = new(v2.LocalSecretKeySelector)
@@ -826,11 +811,6 @@ func (in *SnapshotAgentConfigParameters) DeepCopyInto(out *SnapshotAgentConfigPa
 	}
 	if in.Retain != nil {
 		in, out := &in.Retain, &out.Retain
-		*out = new(float64)
-		**out = **in
-	}
-	if in.SecretsWoVersion != nil {
-		in, out := &in.SecretsWoVersion, &out.SecretsWoVersion
 		*out = new(float64)
 		**out = **in
 	}

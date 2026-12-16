@@ -201,19 +201,6 @@ spec:
                       certificate_wo is used, this field is populated from the vault
                       API response after apply.
                     type: string
-                  certificateWo:
-                    description: 'Write-only CA certificate used to validate client
-                      certificates. Use certificate_wo to supply the certificate from
-                      an ephemeral resource. Exactly one of certificate_wo or  certificate
-                      must be specified. This attribute conflicts with certificate.
-                      Note: This property is write-only and will not be read from
-                      the API.'
-                    type: string
-                  certificateWoVersion:
-                    description: The version of certificate_wo to use during write
-                      operations. Required with certificate_wo. For more info see
-                      updating write-only attributes.
-                    type: number
                   displayName:
                     description: The name to display on tokens issued under this role.
                     type: string
@@ -515,19 +502,6 @@ spec:
                       certificate_wo is used, this field is populated from the vault
                       API response after apply.
                     type: string
-                  certificateWo:
-                    description: 'Write-only CA certificate used to validate client
-                      certificates. Use certificate_wo to supply the certificate from
-                      an ephemeral resource. Exactly one of certificate_wo or  certificate
-                      must be specified. This attribute conflicts with certificate.
-                      Note: This property is write-only and will not be read from
-                      the API.'
-                    type: string
-                  certificateWoVersion:
-                    description: The version of certificate_wo to use during write
-                      operations. Required with certificate_wo. For more info see
-                      updating write-only attributes.
-                    type: number
                   displayName:
                     description: The name to display on tokens issued under this role.
                     type: string
@@ -803,14 +777,6 @@ spec:
                       certificate in-place rather than recreating the resource. When
                       certificate_wo is used, this field is populated from the vault
                       API response after apply.
-                    type: string
-                  certificateWo:
-                    description: 'Write-only CA certificate used to validate client
-                      certificates. Use certificate_wo to supply the certificate from
-                      an ephemeral resource. Exactly one of certificate_wo or  certificate
-                      must be specified. This attribute conflicts with certificate.
-                      Note: This property is write-only and will not be read from
-                      the API.'
                     type: string
                   certificateWoVersion:
                     description: The version of certificate_wo to use during write

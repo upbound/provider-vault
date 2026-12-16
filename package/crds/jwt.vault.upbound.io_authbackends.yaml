@@ -150,16 +150,6 @@ spec:
                       Client ID used for OIDC backends. Note: This field is stored in state. To accept an ephemeral value, use oidc_client_id_wo instead.
                       Client ID used for OIDC
                     type: string
-                  oidcClientIdWo:
-                    description: |-
-                      Write-only Client ID used for OIDC backends. Mutually exclusive with oidc_client_id. Must be used with oidc_client_id_wo_version. To change the client ID, update the value and increment oidc_client_id_wo_version.
-                      Write-only Client ID used for OIDC. Use this instead of oidc_client_id to accept ephemeral values.
-                    type: string
-                  oidcClientIdWoVersion:
-                    description: |-
-                      Version counter for the write-only oidc_client_id_wo field. Must be at least 1. Increment this value to trigger an update of the client ID in Vault. Required when using oidc_client_id_wo.
-                      Version counter for write-only oidc_client_id_wo field. Increment this value to force update of the client ID.
-                    type: number
                   oidcClientSecretSecretRef:
                     description: |-
                       Client Secret used for OIDC backends. Note: This field is stored in state. For enhanced security, use oidc_client_secret_wo instead.
@@ -396,16 +386,6 @@ spec:
                       Client ID used for OIDC backends. Note: This field is stored in state. To accept an ephemeral value, use oidc_client_id_wo instead.
                       Client ID used for OIDC
                     type: string
-                  oidcClientIdWo:
-                    description: |-
-                      Write-only Client ID used for OIDC backends. Mutually exclusive with oidc_client_id. Must be used with oidc_client_id_wo_version. To change the client ID, update the value and increment oidc_client_id_wo_version.
-                      Write-only Client ID used for OIDC. Use this instead of oidc_client_id to accept ephemeral values.
-                    type: string
-                  oidcClientIdWoVersion:
-                    description: |-
-                      Version counter for the write-only oidc_client_id_wo field. Must be at least 1. Increment this value to trigger an update of the client ID in Vault. Required when using oidc_client_id_wo.
-                      Version counter for write-only oidc_client_id_wo field. Increment this value to force update of the client ID.
-                    type: number
                   oidcClientSecretSecretRef:
                     description: |-
                       Client Secret used for OIDC backends. Note: This field is stored in state. For enhanced security, use oidc_client_secret_wo instead.
@@ -726,11 +706,6 @@ spec:
                     description: |-
                       Client ID used for OIDC backends. Note: This field is stored in state. To accept an ephemeral value, use oidc_client_id_wo instead.
                       Client ID used for OIDC
-                    type: string
-                  oidcClientIdWo:
-                    description: |-
-                      Write-only Client ID used for OIDC backends. Mutually exclusive with oidc_client_id. Must be used with oidc_client_id_wo_version. To change the client ID, update the value and increment oidc_client_id_wo_version.
-                      Write-only Client ID used for OIDC. Use this instead of oidc_client_id to accept ephemeral values.
                     type: string
                   oidcClientIdWoVersion:
                     description: |-

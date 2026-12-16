@@ -66,15 +66,6 @@ type SnapshotAgentConfigInitParameters struct {
 	// AWS secret access key.
 	AwsSecretAccessKeySecretRef *v2.LocalSecretKeySelector `json:"awsSecretAccessKeySecretRef,omitempty" tf:"-"`
 
-	// AWS secret access key (write-only). With Vault 2.2.0
-	// if omitted (along with aws_access_key_id), Vault authenticates to
-	// S3 using the AWS SDK default credential chain, which supports IAM Roles for
-	// Service Accounts (IRSA) on EKS. When set, an Access Key ID must also be
-	// provided.
-	// Conflicts with aws_secret_access_key.
-	// AWS secret access key. Write-only: never stored in state. If secrets_wo_version is not set, changes are automatically detected via a hash stored in private state.
-	AwsSecretAccessKeyWoSecretRef *v2.LocalSecretKeySelector `json:"awsSecretAccessKeyWoSecretRef,omitempty" tf:"-"`
-
 	// AWS session token.
 	// AWS session token.
 	AwsSessionTokenSecretRef *v2.LocalSecretKeySelector `json:"awsSessionTokenSecretRef,omitempty" tf:"-"`
@@ -165,13 +156,6 @@ type SnapshotAgentConfigInitParameters struct {
 	// oldest ones will be deleted.
 	// How many snapshots are to be kept.
 	Retain *float64 `json:"retain,omitempty" tf:"retain,omitempty"`
-
-	// Version used with write-only secrets.
-	// If omitted, the provider auto-manages this value and increments it when
-	// write-only secret values change. If set, you manage version increments
-	// manually.
-	// Version number for write-only secret updates. If not set, the provider automatically detects changes to write-only secrets using a SHA-256 hash stored in private state. If set manually, you control when the secret is updated by incrementing this value.
-	SecretsWoVersion *float64 `json:"secretsWoVersion,omitempty" tf:"secrets_wo_version,omitempty"`
 
 	// One of "local", "azure-blob", "aws-s3",
 	// or "google-gcs". The remaining parameters described below are all specific to
@@ -389,16 +373,6 @@ type SnapshotAgentConfigParameters struct {
 	// +kubebuilder:validation:Optional
 	AwsSecretAccessKeySecretRef *v2.LocalSecretKeySelector `json:"awsSecretAccessKeySecretRef,omitempty" tf:"-"`
 
-	// AWS secret access key (write-only). With Vault 2.2.0
-	// if omitted (along with aws_access_key_id), Vault authenticates to
-	// S3 using the AWS SDK default credential chain, which supports IAM Roles for
-	// Service Accounts (IRSA) on EKS. When set, an Access Key ID must also be
-	// provided.
-	// Conflicts with aws_secret_access_key.
-	// AWS secret access key. Write-only: never stored in state. If secrets_wo_version is not set, changes are automatically detected via a hash stored in private state.
-	// +kubebuilder:validation:Optional
-	AwsSecretAccessKeyWoSecretRef *v2.LocalSecretKeySelector `json:"awsSecretAccessKeyWoSecretRef,omitempty" tf:"-"`
-
 	// AWS session token.
 	// AWS session token.
 	// +kubebuilder:validation:Optional
@@ -512,14 +486,6 @@ type SnapshotAgentConfigParameters struct {
 	// How many snapshots are to be kept.
 	// +kubebuilder:validation:Optional
 	Retain *float64 `json:"retain,omitempty" tf:"retain,omitempty"`
-
-	// Version used with write-only secrets.
-	// If omitted, the provider auto-manages this value and increments it when
-	// write-only secret values change. If set, you manage version increments
-	// manually.
-	// Version number for write-only secret updates. If not set, the provider automatically detects changes to write-only secrets using a SHA-256 hash stored in private state. If set manually, you control when the secret is updated by incrementing this value.
-	// +kubebuilder:validation:Optional
-	SecretsWoVersion *float64 `json:"secretsWoVersion,omitempty" tf:"secrets_wo_version,omitempty"`
 
 	// One of "local", "azure-blob", "aws-s3",
 	// or "google-gcs". The remaining parameters described below are all specific to

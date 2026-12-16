@@ -149,30 +149,6 @@ spec:
                     - name
                     - namespace
                     type: object
-                  awsSecretAccessKeyWoSecretRef:
-                    description: |-
-                      AWS secret access key (write-only). With Vault 2.2.0
-                      if omitted (along with aws_access_key_id), Vault authenticates to
-                      S3 using the AWS SDK default credential chain, which supports IAM Roles for
-                      Service Accounts (IRSA) on EKS. When set, an Access Key ID must also be
-                      provided.
-                      Conflicts with aws_secret_access_key.
-                      AWS secret access key. Write-only: never stored in state. If secrets_wo_version is not set, changes are automatically detected via a hash stored in private state.
-                    properties:
-                      key:
-                        description: The key to select.
-                        type: string
-                      name:
-                        description: Name of the secret.
-                        type: string
-                      namespace:
-                        description: Namespace of the secret.
-                        type: string
-                    required:
-                    - key
-                    - name
-                    - namespace
-                    type: object
                   awsSessionTokenSecretRef:
                     description: |-
                       AWS session token.
@@ -329,14 +305,6 @@ spec:
                       oldest ones will be deleted.
                       How many snapshots are to be kept.
                     type: number
-                  secretsWoVersion:
-                    description: |-
-                      Version used with write-only secrets.
-                      If omitted, the provider auto-manages this value and increments it when
-                      write-only secret values change. If set, you manage version increments
-                      manually.
-                      Version number for write-only secret updates. If not set, the provider automatically detects changes to write-only secrets using a SHA-256 hash stored in private state. If set manually, you control when the secret is updated by incrementing this value.
-                    type: number
                   storageType:
                     description: |-
                       One of "local", "azure-blob", "aws-s3",
@@ -421,30 +389,6 @@ spec:
                       Deprecated: use aws_secret_access_key_wo instead.
                       Conflicts with aws_secret_access_key_wo.
                       AWS secret access key.
-                    properties:
-                      key:
-                        description: The key to select.
-                        type: string
-                      name:
-                        description: Name of the secret.
-                        type: string
-                      namespace:
-                        description: Namespace of the secret.
-                        type: string
-                    required:
-                    - key
-                    - name
-                    - namespace
-                    type: object
-                  awsSecretAccessKeyWoSecretRef:
-                    description: |-
-                      AWS secret access key (write-only). With Vault 2.2.0
-                      if omitted (along with aws_access_key_id), Vault authenticates to
-                      S3 using the AWS SDK default credential chain, which supports IAM Roles for
-                      Service Accounts (IRSA) on EKS. When set, an Access Key ID must also be
-                      provided.
-                      Conflicts with aws_secret_access_key.
-                      AWS secret access key. Write-only: never stored in state. If secrets_wo_version is not set, changes are automatically detected via a hash stored in private state.
                     properties:
                       key:
                         description: The key to select.
@@ -610,14 +554,6 @@ spec:
                       snapshot, if there are more snapshots already stored than this number, the
                       oldest ones will be deleted.
                       How many snapshots are to be kept.
-                    type: number
-                  secretsWoVersion:
-                    description: |-
-                      Version used with write-only secrets.
-                      If omitted, the provider auto-manages this value and increments it when
-                      write-only secret values change. If set, you manage version increments
-                      manually.
-                      Version number for write-only secret updates. If not set, the provider automatically detects changes to write-only secrets using a SHA-256 hash stored in private state. If set manually, you control when the secret is updated by incrementing this value.
                     type: number
                   storageType:
                     description: |-

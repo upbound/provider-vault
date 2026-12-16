@@ -137,16 +137,6 @@ func (in *AuthBackendInitParameters) DeepCopyInto(out *AuthBackendInitParameters
 		*out = new(string)
 		**out = **in
 	}
-	if in.OidcClientIDWo != nil {
-		in, out := &in.OidcClientIDWo, &out.OidcClientIDWo
-		*out = new(string)
-		**out = **in
-	}
-	if in.OidcClientIDWoVersion != nil {
-		in, out := &in.OidcClientIDWoVersion, &out.OidcClientIDWoVersion
-		*out = new(float64)
-		**out = **in
-	}
 	if in.OidcClientSecretSecretRef != nil {
 		in, out := &in.OidcClientSecretSecretRef, &out.OidcClientSecretSecretRef
 		*out = new(v2.LocalSecretKeySelector)
@@ -383,11 +373,6 @@ func (in *AuthBackendObservation) DeepCopyInto(out *AuthBackendObservation) {
 		*out = new(string)
 		**out = **in
 	}
-	if in.OidcClientIDWo != nil {
-		in, out := &in.OidcClientIDWo, &out.OidcClientIDWo
-		*out = new(string)
-		**out = **in
-	}
 	if in.OidcClientIDWoVersion != nil {
 		in, out := &in.OidcClientIDWoVersion, &out.OidcClientIDWoVersion
 		*out = new(float64)
@@ -575,16 +560,6 @@ func (in *AuthBackendParameters) DeepCopyInto(out *AuthBackendParameters) {
 	if in.OidcClientID != nil {
 		in, out := &in.OidcClientID, &out.OidcClientID
 		*out = new(string)
-		**out = **in
-	}
-	if in.OidcClientIDWo != nil {
-		in, out := &in.OidcClientIDWo, &out.OidcClientIDWo
-		*out = new(string)
-		**out = **in
-	}
-	if in.OidcClientIDWoVersion != nil {
-		in, out := &in.OidcClientIDWoVersion, &out.OidcClientIDWoVersion
-		*out = new(float64)
 		**out = **in
 	}
 	if in.OidcClientSecretSecretRef != nil {

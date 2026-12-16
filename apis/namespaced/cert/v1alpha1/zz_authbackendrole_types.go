@@ -62,12 +62,6 @@ type AuthBackendRoleInitParameters struct {
 	// CA certificate used to validate client certificates. Exactly one of certificate or certificate_wo must be specified. Conflicts with certificate_wo. Changing this value updates the certificate in-place rather than recreating the resource. When certificate_wo is used, this field is populated from the vault API response after apply.
 	Certificate *string `json:"certificate,omitempty" tf:"certificate,omitempty"`
 
-	// Write-only CA certificate used to validate client certificates. Use certificate_wo to supply the certificate from an ephemeral resource. Exactly one of certificate_wo or  certificate must be specified. This attribute conflicts with certificate. Note: This property is write-only and will not be read from the API.
-	CertificateWo *string `json:"certificateWo,omitempty" tf:"certificate_wo,omitempty"`
-
-	// The version of certificate_wo to use during write operations. Required with certificate_wo. For more info see updating write-only attributes.
-	CertificateWoVersion *float64 `json:"certificateWoVersion,omitempty" tf:"certificate_wo_version,omitempty"`
-
 	// The name to display on tokens issued under this role.
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
@@ -226,9 +220,6 @@ type AuthBackendRoleObservation struct {
 
 	// CA certificate used to validate client certificates. Exactly one of certificate or certificate_wo must be specified. Conflicts with certificate_wo. Changing this value updates the certificate in-place rather than recreating the resource. When certificate_wo is used, this field is populated from the vault API response after apply.
 	Certificate *string `json:"certificate,omitempty" tf:"certificate,omitempty"`
-
-	// Write-only CA certificate used to validate client certificates. Use certificate_wo to supply the certificate from an ephemeral resource. Exactly one of certificate_wo or  certificate must be specified. This attribute conflicts with certificate. Note: This property is write-only and will not be read from the API.
-	CertificateWo *string `json:"certificateWo,omitempty" tf:"certificate_wo,omitempty"`
 
 	// The version of certificate_wo to use during write operations. Required with certificate_wo. For more info see updating write-only attributes.
 	CertificateWoVersion *float64 `json:"certificateWoVersion,omitempty" tf:"certificate_wo_version,omitempty"`
@@ -412,14 +403,6 @@ type AuthBackendRoleParameters struct {
 	// CA certificate used to validate client certificates. Exactly one of certificate or certificate_wo must be specified. Conflicts with certificate_wo. Changing this value updates the certificate in-place rather than recreating the resource. When certificate_wo is used, this field is populated from the vault API response after apply.
 	// +kubebuilder:validation:Optional
 	Certificate *string `json:"certificate,omitempty" tf:"certificate,omitempty"`
-
-	// Write-only CA certificate used to validate client certificates. Use certificate_wo to supply the certificate from an ephemeral resource. Exactly one of certificate_wo or  certificate must be specified. This attribute conflicts with certificate. Note: This property is write-only and will not be read from the API.
-	// +kubebuilder:validation:Optional
-	CertificateWo *string `json:"certificateWo,omitempty" tf:"certificate_wo,omitempty"`
-
-	// The version of certificate_wo to use during write operations. Required with certificate_wo. For more info see updating write-only attributes.
-	// +kubebuilder:validation:Optional
-	CertificateWoVersion *float64 `json:"certificateWoVersion,omitempty" tf:"certificate_wo_version,omitempty"`
 
 	// The name to display on tokens issued under this role.
 	// +kubebuilder:validation:Optional

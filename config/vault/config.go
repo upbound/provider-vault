@@ -23,5 +23,12 @@ func Configure(p *config.Provider) {
 		} {
 			r.TerraformResource.Schema[key].Sensitive = true
 		}
+
+		// aws_secret_access_key_wo is a write-only Terraform field with no
+		// persisted state, which upjet can't represent;
+		// aws_secret_access_key covers the same input. Marking it sensitive
+		// before moving it to status drops it from the CRD.
+		r.TerraformResource.Schema["aws_secret_access_key_wo"].Sensitive = true
+		config.MoveToStatus(r.TerraformResource, "aws_secret_access_key_wo", "secrets_wo_version")
 	})
 }

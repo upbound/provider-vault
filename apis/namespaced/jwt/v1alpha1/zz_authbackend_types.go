@@ -71,14 +71,6 @@ type AuthBackendInitParameters struct {
 	// Client ID used for OIDC
 	OidcClientID *string `json:"oidcClientId,omitempty" tf:"oidc_client_id,omitempty"`
 
-	// Write-only Client ID used for OIDC backends. Mutually exclusive with oidc_client_id. Must be used with oidc_client_id_wo_version. To change the client ID, update the value and increment oidc_client_id_wo_version.
-	// Write-only Client ID used for OIDC. Use this instead of oidc_client_id to accept ephemeral values.
-	OidcClientIDWo *string `json:"oidcClientIdWo,omitempty" tf:"oidc_client_id_wo,omitempty"`
-
-	// Version counter for the write-only oidc_client_id_wo field. Must be at least 1. Increment this value to trigger an update of the client ID in Vault. Required when using oidc_client_id_wo.
-	// Version counter for write-only oidc_client_id_wo field. Increment this value to force update of the client ID.
-	OidcClientIDWoVersion *float64 `json:"oidcClientIdWoVersion,omitempty" tf:"oidc_client_id_wo_version,omitempty"`
-
 	// Client Secret used for OIDC backends. Note: This field is stored in state. For enhanced security, use oidc_client_secret_wo instead.
 	// Client Secret used for OIDC
 	OidcClientSecretSecretRef *v2.LocalSecretKeySelector `json:"oidcClientSecretSecretRef,omitempty" tf:"-"`
@@ -190,10 +182,6 @@ type AuthBackendObservation struct {
 	// Client ID used for OIDC backends. Note: This field is stored in state. To accept an ephemeral value, use oidc_client_id_wo instead.
 	// Client ID used for OIDC
 	OidcClientID *string `json:"oidcClientId,omitempty" tf:"oidc_client_id,omitempty"`
-
-	// Write-only Client ID used for OIDC backends. Mutually exclusive with oidc_client_id. Must be used with oidc_client_id_wo_version. To change the client ID, update the value and increment oidc_client_id_wo_version.
-	// Write-only Client ID used for OIDC. Use this instead of oidc_client_id to accept ephemeral values.
-	OidcClientIDWo *string `json:"oidcClientIdWo,omitempty" tf:"oidc_client_id_wo,omitempty"`
 
 	// Version counter for the write-only oidc_client_id_wo field. Must be at least 1. Increment this value to trigger an update of the client ID in Vault. Required when using oidc_client_id_wo.
 	// Version counter for write-only oidc_client_id_wo field. Increment this value to force update of the client ID.
@@ -309,16 +297,6 @@ type AuthBackendParameters struct {
 	// Client ID used for OIDC
 	// +kubebuilder:validation:Optional
 	OidcClientID *string `json:"oidcClientId,omitempty" tf:"oidc_client_id,omitempty"`
-
-	// Write-only Client ID used for OIDC backends. Mutually exclusive with oidc_client_id. Must be used with oidc_client_id_wo_version. To change the client ID, update the value and increment oidc_client_id_wo_version.
-	// Write-only Client ID used for OIDC. Use this instead of oidc_client_id to accept ephemeral values.
-	// +kubebuilder:validation:Optional
-	OidcClientIDWo *string `json:"oidcClientIdWo,omitempty" tf:"oidc_client_id_wo,omitempty"`
-
-	// Version counter for the write-only oidc_client_id_wo field. Must be at least 1. Increment this value to trigger an update of the client ID in Vault. Required when using oidc_client_id_wo.
-	// Version counter for write-only oidc_client_id_wo field. Increment this value to force update of the client ID.
-	// +kubebuilder:validation:Optional
-	OidcClientIDWoVersion *float64 `json:"oidcClientIdWoVersion,omitempty" tf:"oidc_client_id_wo_version,omitempty"`
 
 	// Client Secret used for OIDC backends. Note: This field is stored in state. For enhanced security, use oidc_client_secret_wo instead.
 	// Client Secret used for OIDC
