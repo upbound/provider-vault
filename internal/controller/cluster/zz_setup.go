@@ -103,10 +103,12 @@ import (
 	secretbackendcert "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendcert"
 	secretbackendconfigautotidy "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendconfigautotidy"
 	secretbackendconfigca "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendconfigca"
+	secretbackendconfigissuers "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendconfigissuers"
 	secretbackendconfigurls "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendconfigurls"
 	secretbackendcrlconfig "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendcrlconfig"
 	secretbackendintermediatecertrequest "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendintermediatecertrequest"
 	secretbackendintermediatesetsigned "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendintermediatesetsigned"
+	secretbackendissuer "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendissuer"
 	secretbackendrolepki "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendrole"
 	secretbackendrootcert "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendrootcert"
 	secretbackendrootsignintermediate "github.com/upbound/provider-vault/v4/internal/controller/cluster/pki/secretbackendrootsignintermediate"
@@ -238,10 +240,12 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		secretbackendcert.Setup,
 		secretbackendconfigautotidy.Setup,
 		secretbackendconfigca.Setup,
+		secretbackendconfigissuers.Setup,
 		secretbackendconfigurls.Setup,
 		secretbackendcrlconfig.Setup,
 		secretbackendintermediatecertrequest.Setup,
 		secretbackendintermediatesetsigned.Setup,
+		secretbackendissuer.Setup,
 		secretbackendrolepki.Setup,
 		secretbackendrootcert.Setup,
 		secretbackendrootsignintermediate.Setup,
@@ -379,10 +383,12 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		secretbackendcert.SetupGated,
 		secretbackendconfigautotidy.SetupGated,
 		secretbackendconfigca.SetupGated,
+		secretbackendconfigissuers.SetupGated,
 		secretbackendconfigurls.SetupGated,
 		secretbackendcrlconfig.SetupGated,
 		secretbackendintermediatecertrequest.SetupGated,
 		secretbackendintermediatesetsigned.SetupGated,
+		secretbackendissuer.SetupGated,
 		secretbackendrolepki.SetupGated,
 		secretbackendrootcert.SetupGated,
 		secretbackendrootsignintermediate.SetupGated,

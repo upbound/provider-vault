@@ -16,6 +16,9 @@ func (tr *SecretBackendConfigAutoTidy) Hub() {}
 func (tr *SecretBackendConfigCA) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *SecretBackendConfigIssuers) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *SecretBackendConfigUrls) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -26,6 +29,9 @@ func (tr *SecretBackendIntermediateCertRequest) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *SecretBackendIntermediateSetSigned) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecretBackendIssuer) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *SecretBackendRole) Hub() {}
