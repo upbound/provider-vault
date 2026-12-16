@@ -1,0 +1,19 @@
+apiVersion: ldap.vault.m.upbound.io/v1alpha1
+kind: AuthBackend
+metadata:
+  annotations:
+    meta.upbound.io/example-id: ldap/v1alpha1/authbackend
+  labels:
+    testing.upbound.io/example-name: ldap-authbackend
+  name: ldap-authbackend
+  namespace: vault
+spec:
+  forProvider:
+    path: ldap-uptest-namespaced
+    url: ldap://ldap.example.org
+    userdn: ou=Users,dc=example,dc=org
+    userattr: uid
+    groupdn: ou=Groups,dc=example,dc=org
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: vault-provider-config

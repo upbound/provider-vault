@@ -1,0 +1,52 @@
+apiVersion: cert.vault.m.upbound.io/v1alpha1
+kind: AuthBackendRole
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cert/v1alpha1/authbackendrole
+  labels:
+    testing.upbound.io/example-name: cert-authbackendrole
+  name: cert-authbackendrole
+  namespace: vault
+spec:
+  forProvider:
+    backendSelector:
+      matchLabels:
+        testing.upbound.io/example-name: cert-authbackendrole
+    name: uptest
+    allowedNames:
+      - uptest.example.org
+    certificate: |-
+      -----BEGIN CERTIFICATE-----
+      MIIBfjCCASSgAwIBAgIUUkb0UDklCL7qomDcigW3fo94GNswCgYIKoZIzj0EAwIw
+      JTEjMCEGA1UEAwwacHJvdmlkZXItdmF1bHQtdXB0ZXN0LWNhLTEwHhcNMjYxMjE2
+      MTE0ODIxWhcNMzYxMjEzMTE0ODIxWjAlMSMwIQYDVQQDDBpwcm92aWRlci12YXVs
+      dC11cHRlc3QtY2EtMTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABF9rFmymry6r
+      cQkrlxWchqULAx8thx33N/PeSC9qqTQyEy5FWlVIH/fy5E2YetJxiI5V0sdHbVaV
+      U2/cbb4enEWjMjAwMB0GA1UdDgQWBBSwDpTO166q4jmDF8hfZUZe6CRwFTAPBgNV
+      HRMBAf8EBTADAQH/MAoGCCqGSM49BAMCA0gAMEUCIEKWaXMfuq7LUNUkehtf/Xjf
+      DMdASgXcbfmmmd2BObkDAiEAhjsJ/v6GkoDGPfkt38QKEVZzpClCAS/gjsyS/rK1
+      stc=
+      -----END CERTIFICATE-----
+    tokenPolicies:
+      - default
+    tokenTtl: 300
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: vault-provider-config
+---
+apiVersion: auth.vault.m.upbound.io/v1alpha1
+kind: Backend
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cert/v1alpha1/authbackendrole
+  labels:
+    testing.upbound.io/example-name: cert-authbackendrole
+  name: cert-authbackendrole
+  namespace: vault
+spec:
+  forProvider:
+    path: cert-uptest-namespaced
+    type: cert
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: vault-provider-config

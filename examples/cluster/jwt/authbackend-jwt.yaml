@@ -1,0 +1,22 @@
+apiVersion: jwt.vault.upbound.io/v1alpha1
+kind: AuthBackend
+metadata:
+  annotations:
+    meta.upbound.io/example-id: jwt/v1alpha1/authbackend
+  labels:
+    testing.upbound.io/example-name: jwt-authbackend-jwt
+  name: jwt-authbackend-jwt
+spec:
+  forProvider:
+    path: jwt-uptest
+    type: jwt
+    description: JWT auth backend that validates tokens with a static public key
+    boundIssuer: https://issuer.example.org
+    jwtValidationPubkeys:
+      - |-
+        -----BEGIN PUBLIC KEY-----
+        MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0Mvq1pcp2LpdLJR+idA6E8U+bbFO
+        tKYINBW221W7bMKpk0kBhTvGOM9c9RGlEkQBV98tl4l5qpNIdnhZMfl+kg==
+        -----END PUBLIC KEY-----
+  providerConfigRef:
+    name: vault-provider-config

@@ -1,0 +1,51 @@
+apiVersion: identity.vault.upbound.io/v1alpha1
+kind: GroupAlias
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/groupalias
+  labels:
+    testing.upbound.io/example-name: identity-groupalias
+  name: identity-groupalias
+spec:
+  forProvider:
+    name: uptest-external-group
+    canonicalIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: identity-groupalias
+    mountAccessorSelector:
+      matchLabels:
+        testing.upbound.io/example-name: identity-groupalias
+  providerConfigRef:
+    name: vault-provider-config
+---
+apiVersion: identity.vault.upbound.io/v1alpha1
+kind: Group
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/groupalias
+  labels:
+    testing.upbound.io/example-name: identity-groupalias
+  name: identity-groupalias
+spec:
+  forProvider:
+    name: uptest-external-group
+    type: external
+    policies:
+      - default
+  providerConfigRef:
+    name: vault-provider-config
+---
+apiVersion: auth.vault.upbound.io/v1alpha1
+kind: Backend
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/groupalias
+  labels:
+    testing.upbound.io/example-name: identity-groupalias
+  name: identity-groupalias
+spec:
+  forProvider:
+    path: userpass-groupalias
+    type: userpass
+  providerConfigRef:
+    name: vault-provider-config

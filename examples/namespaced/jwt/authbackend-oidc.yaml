@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: jwt-authbackend-oidc-namespaced
+  namespace: vault
+type: Opaque
+stringData:
+  client-secret: uptest-dummy-client-secret
+---
+apiVersion: jwt.vault.m.upbound.io/v1alpha1
+kind: AuthBackend
+metadata:
+  annotations:
+    meta.upbound.io/example-id: jwt/v1alpha1/authbackend
+  labels:
+    testing.upbound.io/example-name: jwt-authbackend-oidc
+  name: jwt-authbackend-oidc
+  namespace: vault
+spec:
+  forProvider:
+    path: oidc-uptest-namespaced
+    type: oidc
+    description: OIDC auth backend with dummy client credentials, Vault only fetches the public discovery document
+    oidcDiscoveryUrl: https://accounts.google.com
+    oidcClientId: uptest-dummy-client-id
+    oidcClientSecretSecretRef:
+      name: jwt-authbackend-oidc-namespaced
+      key: client-secret
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: vault-provider-config
