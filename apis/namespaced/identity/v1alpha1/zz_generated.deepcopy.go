@@ -91,6 +91,16 @@ func (in *EntityAliasInitParameters) DeepCopyInto(out *EntityAliasInitParameters
 			(*out)[key] = outVal
 		}
 	}
+	if in.ExternalID != nil {
+		in, out := &in.ExternalID, &out.ExternalID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Issuer != nil {
+		in, out := &in.Issuer, &out.Issuer
+		*out = new(string)
+		**out = **in
+	}
 	if in.MountAccessor != nil {
 		in, out := &in.MountAccessor, &out.MountAccessor
 		*out = new(string)
@@ -174,8 +184,18 @@ func (in *EntityAliasObservation) DeepCopyInto(out *EntityAliasObservation) {
 			(*out)[key] = outVal
 		}
 	}
+	if in.ExternalID != nil {
+		in, out := &in.ExternalID, &out.ExternalID
+		*out = new(string)
+		**out = **in
+	}
 	if in.ID != nil {
 		in, out := &in.ID, &out.ID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Issuer != nil {
+		in, out := &in.Issuer, &out.Issuer
 		*out = new(string)
 		**out = **in
 	}
@@ -229,6 +249,16 @@ func (in *EntityAliasParameters) DeepCopyInto(out *EntityAliasParameters) {
 			}
 			(*out)[key] = outVal
 		}
+	}
+	if in.ExternalID != nil {
+		in, out := &in.ExternalID, &out.ExternalID
+		*out = new(string)
+		**out = **in
+	}
+	if in.Issuer != nil {
+		in, out := &in.Issuer, &out.Issuer
+		*out = new(string)
+		**out = **in
 	}
 	if in.MountAccessor != nil {
 		in, out := &in.MountAccessor, &out.MountAccessor

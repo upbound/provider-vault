@@ -20,6 +20,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	tfschema "github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 
+	"github.com/upbound/provider-vault/v4/config/cert"
+	"github.com/upbound/provider-vault/v4/config/jwt"
 	"github.com/upbound/provider-vault/v4/config/pki"
 	"github.com/upbound/provider-vault/v4/config/plugin"
 	"github.com/upbound/provider-vault/v4/config/templates"
@@ -92,6 +94,8 @@ func GetProvider(_ context.Context, sdkProvider *tfschema.Provider, fwProvider p
 
 	for _, configure := range []func(provider *ujconfig.Provider){
 		// add custom config functions
+		cert.Configure,
+		jwt.Configure,
 		pki.Configure,
 		plugin.Configure,
 		vault.Configure,
@@ -138,6 +142,8 @@ func GetProviderNamespaced(_ context.Context, sdkProvider *tfschema.Provider, fw
 
 	for _, configure := range []func(provider *ujconfig.Provider){
 		// add custom config functions
+		cert.Configure,
+		jwt.Configure,
 		pki.Configure,
 		plugin.Configure,
 		vault.Configure,

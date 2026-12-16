@@ -172,7 +172,7 @@ spec:
                   iamAlias:
                     description: |-
                       How to generate the identity alias when using the iam auth method. Valid choices are
-                      role_id, unique_id, and full_arn. Defaults to role_id
+                      role_id, unique_id, full_arn, and canonical_arn. Defaults to role_id. canonical_arn requires Vault 1.16+.
                       How to generate the identity alias when using the iam auth method.
                     type: string
                   iamMetadata:
@@ -304,7 +304,7 @@ spec:
                   iamAlias:
                     description: |-
                       How to generate the identity alias when using the iam auth method. Valid choices are
-                      role_id, unique_id, and full_arn. Defaults to role_id
+                      role_id, unique_id, full_arn, and canonical_arn. Defaults to role_id. canonical_arn requires Vault 1.16+.
                       How to generate the identity alias when using the iam auth method.
                     type: string
                   iamMetadata:
@@ -441,7 +441,7 @@ spec:
                   iamAlias:
                     description: |-
                       How to generate the identity alias when using the iam auth method. Valid choices are
-                      role_id, unique_id, and full_arn. Defaults to role_id
+                      role_id, unique_id, full_arn, and canonical_arn. Defaults to role_id. canonical_arn requires Vault 1.16+.
                       How to generate the identity alias when using the iam auth method.
                     type: string
                   iamMetadata:

@@ -437,11 +437,6 @@ func (in *SnapshotAgentConfigInitParameters) DeepCopyInto(out *SnapshotAgentConf
 		*out = new(float64)
 		**out = **in
 	}
-	if in.Name != nil {
-		in, out := &in.Name, &out.Name
-		*out = new(string)
-		**out = **in
-	}
 	if in.Namespace != nil {
 		in, out := &in.Namespace, &out.Namespace
 		*out = new(string)
@@ -641,6 +636,11 @@ func (in *SnapshotAgentConfigObservation) DeepCopyInto(out *SnapshotAgentConfigO
 	}
 	if in.Retain != nil {
 		in, out := &in.Retain, &out.Retain
+		*out = new(float64)
+		**out = **in
+	}
+	if in.SecretsWoVersion != nil {
+		in, out := &in.SecretsWoVersion, &out.SecretsWoVersion
 		*out = new(float64)
 		**out = **in
 	}

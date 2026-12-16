@@ -147,7 +147,7 @@ spec:
                     type: boolean
                   oidcClientId:
                     description: |-
-                      Client ID used for OIDC backends
+                      Client ID used for OIDC backends. Note: This field is stored in state. To accept an ephemeral value, use oidc_client_id_wo instead.
                       Client ID used for OIDC
                     type: string
                   oidcClientSecretSecretRef:
@@ -288,6 +288,13 @@ spec:
                       Type of auth backend. Should be one of jwt or oidc. Default - jwt
                       Type of backend. Can be either 'jwt' or 'oidc'
                     type: string
+                  unsupportedCriticalCertExtensions:
+                    description: |-
+                      A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments. Requires Vault 1.18+.
+                      A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments.
+                    items:
+                      type: string
+                    type: array
                 type: object
               initProvider:
                 description: |-
@@ -376,7 +383,7 @@ spec:
                     type: boolean
                   oidcClientId:
                     description: |-
-                      Client ID used for OIDC backends
+                      Client ID used for OIDC backends. Note: This field is stored in state. To accept an ephemeral value, use oidc_client_id_wo instead.
                       Client ID used for OIDC
                     type: string
                   oidcClientSecretSecretRef:
@@ -517,6 +524,13 @@ spec:
                       Type of auth backend. Should be one of jwt or oidc. Default - jwt
                       Type of backend. Can be either 'jwt' or 'oidc'
                     type: string
+                  unsupportedCriticalCertExtensions:
+                    description: |-
+                      A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments. Requires Vault 1.18+.
+                      A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments.
+                    items:
+                      type: string
+                    type: array
                 type: object
               managementPolicies:
                 default:
@@ -690,9 +704,14 @@ spec:
                     type: boolean
                   oidcClientId:
                     description: |-
-                      Client ID used for OIDC backends
+                      Client ID used for OIDC backends. Note: This field is stored in state. To accept an ephemeral value, use oidc_client_id_wo instead.
                       Client ID used for OIDC
                     type: string
+                  oidcClientIdWoVersion:
+                    description: |-
+                      Version counter for the write-only oidc_client_id_wo field. Must be at least 1. Increment this value to trigger an update of the client ID in Vault. Required when using oidc_client_id_wo.
+                      Version counter for write-only oidc_client_id_wo field. Increment this value to force update of the client ID.
+                    type: number
                   oidcClientSecretWoVersion:
                     description: |-
                       Version counter for the write-only oidc_client_secret_wo field. Increment this value to trigger an update of the client secret in Vault. Required when using oidc_client_secret_wo.
@@ -793,6 +812,13 @@ spec:
                       Type of auth backend. Should be one of jwt or oidc. Default - jwt
                       Type of backend. Can be either 'jwt' or 'oidc'
                     type: string
+                  unsupportedCriticalCertExtensions:
+                    description: |-
+                      A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments. Requires Vault 1.18+.
+                      A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments.
+                    items:
+                      type: string
+                    type: array
                 type: object
               conditions:
                 description: Conditions of the resource.

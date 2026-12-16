@@ -1,0 +1,19 @@
+apiVersion: vault.vault.m.upbound.io/v1alpha1
+kind: Policy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: vault/v1alpha1/policy
+  labels:
+    testing.upbound.io/example-name: vault-policy
+  name: vault-policy
+  namespace: vault
+spec:
+  forProvider:
+    name: uptest-policy-namespaced
+    policy: |
+      path "secret/data/uptest/*" {
+        capabilities = ["read"]
+      }
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: vault-provider-config

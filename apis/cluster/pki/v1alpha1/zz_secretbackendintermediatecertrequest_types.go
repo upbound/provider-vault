@@ -70,7 +70,7 @@ type SecretBackendIntermediateCertRequestInitParameters struct {
 	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
 
 	// Specifies the key (either default, by name, or by identifier) to use
-	// for generating this request. Only suitable for type=existing requests.
+	// for generating this request. Only suitable for type=existing requests, otherwise a warning is shown.
 	// Specifies the key to use for generating this request.
 	KeyRef *string `json:"keyRef,omitempty" tf:"key_ref,omitempty"`
 
@@ -87,12 +87,12 @@ type SecretBackendIntermediateCertRequestInitParameters struct {
 	Locality *string `json:"locality,omitempty" tf:"locality,omitempty"`
 
 	// The ID of the previously configured managed key. This field is
-	// required if type is kms and it conflicts with managed_key_name
+	// required if type is kms and it conflicts with managed_key_name. This field is ignored if type is not kms and a warning is shown.
 	// The ID of the previously configured managed key.
 	ManagedKeyID *string `json:"managedKeyId,omitempty" tf:"managed_key_id,omitempty"`
 
 	// The name of the previously configured managed key. This field is
-	// required if type is kms  and it conflicts with managed_key_id
+	// required if type is kms  and it conflicts with managed_key_id. This field is ignored if type is not kms and a warning is shown.
 	// The name of the previously configured managed key.
 	ManagedKeyName *string `json:"managedKeyName,omitempty" tf:"managed_key_name,omitempty"`
 
@@ -114,6 +114,10 @@ type SecretBackendIntermediateCertRequestInitParameters struct {
 	// The organization unit
 	// The organization unit.
 	Ou *string `json:"ou,omitempty" tf:"ou,omitempty"`
+
+	// For ML-DSA keys, specifies the parameter set; must be ml-dsa-44 (default), ml-dsa-65, or ml-dsa-87
+	// The parameter set for ml-dsa keys
+	ParameterSet *string `json:"parameterSet,omitempty" tf:"parameter_set,omitempty"`
 
 	// The postal code
 	// The postal code.
@@ -140,7 +144,7 @@ type SecretBackendIntermediateCertRequestInitParameters struct {
 	StreetAddress *string `json:"streetAddress,omitempty" tf:"street_address,omitempty"`
 
 	// Type of intermediate to create. Must be either "exported" or "internal"
-	// or "kms"
+	// or "kms". Note that managed_key_id and managed_key_name are only supported when type is "kms".
 	// Type of intermediate to create. Must be either "existing", "exported", "internal" or "kms"
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
@@ -206,7 +210,7 @@ type SecretBackendIntermediateCertRequestObservation struct {
 	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
 
 	// Specifies the key (either default, by name, or by identifier) to use
-	// for generating this request. Only suitable for type=existing requests.
+	// for generating this request. Only suitable for type=existing requests, otherwise a warning is shown.
 	// Specifies the key to use for generating this request.
 	KeyRef *string `json:"keyRef,omitempty" tf:"key_ref,omitempty"`
 
@@ -223,12 +227,12 @@ type SecretBackendIntermediateCertRequestObservation struct {
 	Locality *string `json:"locality,omitempty" tf:"locality,omitempty"`
 
 	// The ID of the previously configured managed key. This field is
-	// required if type is kms and it conflicts with managed_key_name
+	// required if type is kms and it conflicts with managed_key_name. This field is ignored if type is not kms and a warning is shown.
 	// The ID of the previously configured managed key.
 	ManagedKeyID *string `json:"managedKeyId,omitempty" tf:"managed_key_id,omitempty"`
 
 	// The name of the previously configured managed key. This field is
-	// required if type is kms  and it conflicts with managed_key_id
+	// required if type is kms  and it conflicts with managed_key_id. This field is ignored if type is not kms and a warning is shown.
 	// The name of the previously configured managed key.
 	ManagedKeyName *string `json:"managedKeyName,omitempty" tf:"managed_key_name,omitempty"`
 
@@ -250,6 +254,10 @@ type SecretBackendIntermediateCertRequestObservation struct {
 	// The organization unit
 	// The organization unit.
 	Ou *string `json:"ou,omitempty" tf:"ou,omitempty"`
+
+	// For ML-DSA keys, specifies the parameter set; must be ml-dsa-44 (default), ml-dsa-65, or ml-dsa-87
+	// The parameter set for ml-dsa keys
+	ParameterSet *string `json:"parameterSet,omitempty" tf:"parameter_set,omitempty"`
 
 	// The postal code
 	// The postal code.
@@ -280,7 +288,7 @@ type SecretBackendIntermediateCertRequestObservation struct {
 	StreetAddress *string `json:"streetAddress,omitempty" tf:"street_address,omitempty"`
 
 	// Type of intermediate to create. Must be either "exported" or "internal"
-	// or "kms"
+	// or "kms". Note that managed_key_id and managed_key_name are only supported when type is "kms".
 	// Type of intermediate to create. Must be either "existing", "exported", "internal" or "kms"
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
@@ -356,7 +364,7 @@ type SecretBackendIntermediateCertRequestParameters struct {
 	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
 
 	// Specifies the key (either default, by name, or by identifier) to use
-	// for generating this request. Only suitable for type=existing requests.
+	// for generating this request. Only suitable for type=existing requests, otherwise a warning is shown.
 	// Specifies the key to use for generating this request.
 	// +kubebuilder:validation:Optional
 	KeyRef *string `json:"keyRef,omitempty" tf:"key_ref,omitempty"`
@@ -377,13 +385,13 @@ type SecretBackendIntermediateCertRequestParameters struct {
 	Locality *string `json:"locality,omitempty" tf:"locality,omitempty"`
 
 	// The ID of the previously configured managed key. This field is
-	// required if type is kms and it conflicts with managed_key_name
+	// required if type is kms and it conflicts with managed_key_name. This field is ignored if type is not kms and a warning is shown.
 	// The ID of the previously configured managed key.
 	// +kubebuilder:validation:Optional
 	ManagedKeyID *string `json:"managedKeyId,omitempty" tf:"managed_key_id,omitempty"`
 
 	// The name of the previously configured managed key. This field is
-	// required if type is kms  and it conflicts with managed_key_id
+	// required if type is kms  and it conflicts with managed_key_id. This field is ignored if type is not kms and a warning is shown.
 	// The name of the previously configured managed key.
 	// +kubebuilder:validation:Optional
 	ManagedKeyName *string `json:"managedKeyName,omitempty" tf:"managed_key_name,omitempty"`
@@ -410,6 +418,11 @@ type SecretBackendIntermediateCertRequestParameters struct {
 	// The organization unit.
 	// +kubebuilder:validation:Optional
 	Ou *string `json:"ou,omitempty" tf:"ou,omitempty"`
+
+	// For ML-DSA keys, specifies the parameter set; must be ml-dsa-44 (default), ml-dsa-65, or ml-dsa-87
+	// The parameter set for ml-dsa keys
+	// +kubebuilder:validation:Optional
+	ParameterSet *string `json:"parameterSet,omitempty" tf:"parameter_set,omitempty"`
 
 	// The postal code
 	// The postal code.
@@ -442,7 +455,7 @@ type SecretBackendIntermediateCertRequestParameters struct {
 	StreetAddress *string `json:"streetAddress,omitempty" tf:"street_address,omitempty"`
 
 	// Type of intermediate to create. Must be either "exported" or "internal"
-	// or "kms"
+	// or "kms". Note that managed_key_id and managed_key_name are only supported when type is "kms".
 	// Type of intermediate to create. Must be either "existing", "exported", "internal" or "kms"
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`

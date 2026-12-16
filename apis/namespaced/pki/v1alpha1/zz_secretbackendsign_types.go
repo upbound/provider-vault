@@ -53,7 +53,7 @@ type SecretBackendSignInitParameters struct {
 	// Flag to exclude CN from SANs.
 	ExcludeCnFromSans *bool `json:"excludeCnFromSans,omitempty" tf:"exclude_cn_from_sans,omitempty"`
 
-	// The format of data
+	// The format of data. Valid values are "pem", "pem_bundle", "der", "pkcs12_bundle" or "jks_bundle". Values "pkcs12_bundle" and "jks_bundle" require Vault 2.1+.
 	// The format of data.
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
@@ -67,6 +67,13 @@ type SecretBackendSignInitParameters struct {
 	// overriding the role's issuer_ref value.
 	// Specifies the default issuer of this request.
 	IssuerRef *string `json:"issuerRef,omitempty" tf:"issuer_ref,omitempty"`
+
+	// Password for encrypting the Java keystore when format is set to "jks_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the Java keystore
+	// when format is set to "jks_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	JksPasswordSecretRef *v2.LocalSecretKeySelector `json:"jksPasswordSecretRef,omitempty" tf:"-"`
 
 	// Generate a new certificate when the expiration is within this number of seconds, default is 604800 (7 days)
 	// Generate a new certificate when the expiration is within this number of seconds
@@ -100,6 +107,20 @@ type SecretBackendSignInitParameters struct {
 	// List of other SANs
 	// List of other SANs.
 	OtherSans []*string `json:"otherSans,omitempty" tf:"other_sans,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when format is set to "pkcs12_bundle". Valid values are "modern2026" and "modern2023". Defaults to "modern2026", which uses the newer PKCS#12 integrity format (PBMAC1). Requires Vault 2.1+.
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
+
+	// Password for encrypting the PKCS#12 archive when format is set to "pkcs12_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the PKCS#12
+	// archive when format is set to "pkcs12_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	Pkcs12PasswordSecretRef *v2.LocalSecretKeySelector `json:"pkcs12PasswordSecretRef,omitempty" tf:"-"`
 
 	// If set to true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store. Default false.
 	// If true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store.
@@ -156,7 +177,7 @@ type SecretBackendSignObservation struct {
 	// The certificate expiration as a Unix-style timestamp.
 	Expiration *float64 `json:"expiration,omitempty" tf:"expiration,omitempty"`
 
-	// The format of data
+	// The format of data. Valid values are "pem", "pem_bundle", "der", "pkcs12_bundle" or "jks_bundle". Values "pkcs12_bundle" and "jks_bundle" require Vault 2.1+.
 	// The format of data.
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
@@ -199,6 +220,13 @@ type SecretBackendSignObservation struct {
 	// List of other SANs
 	// List of other SANs.
 	OtherSans []*string `json:"otherSans,omitempty" tf:"other_sans,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when format is set to "pkcs12_bundle". Valid values are "modern2026" and "modern2023". Defaults to "modern2026", which uses the newer PKCS#12 integrity format (PBMAC1). Requires Vault 2.1+.
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
 
 	// If set to true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store. Default false.
 	// If true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store.
@@ -268,7 +296,7 @@ type SecretBackendSignParameters struct {
 	// +kubebuilder:validation:Optional
 	ExcludeCnFromSans *bool `json:"excludeCnFromSans,omitempty" tf:"exclude_cn_from_sans,omitempty"`
 
-	// The format of data
+	// The format of data. Valid values are "pem", "pem_bundle", "der", "pkcs12_bundle" or "jks_bundle". Values "pkcs12_bundle" and "jks_bundle" require Vault 2.1+.
 	// The format of data.
 	// +kubebuilder:validation:Optional
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
@@ -285,6 +313,14 @@ type SecretBackendSignParameters struct {
 	// Specifies the default issuer of this request.
 	// +kubebuilder:validation:Optional
 	IssuerRef *string `json:"issuerRef,omitempty" tf:"issuer_ref,omitempty"`
+
+	// Password for encrypting the Java keystore when format is set to "jks_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the Java keystore
+	// when format is set to "jks_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	// +kubebuilder:validation:Optional
+	JksPasswordSecretRef *v2.LocalSecretKeySelector `json:"jksPasswordSecretRef,omitempty" tf:"-"`
 
 	// Generate a new certificate when the expiration is within this number of seconds, default is 604800 (7 days)
 	// Generate a new certificate when the expiration is within this number of seconds
@@ -323,6 +359,22 @@ type SecretBackendSignParameters struct {
 	// List of other SANs.
 	// +kubebuilder:validation:Optional
 	OtherSans []*string `json:"otherSans,omitempty" tf:"other_sans,omitempty"`
+
+	// Encoder profile to use for PKCS#12 archives when format is set to "pkcs12_bundle". Valid values are "modern2026" and "modern2023". Defaults to "modern2026", which uses the newer PKCS#12 integrity format (PBMAC1). Requires Vault 2.1+.
+	// Encoder profile to use for PKCS#12 archives when
+	// format is set to "pkcs12_bundle". Valid values are "modern2026" and
+	// "modern2023". Defaults to "modern2026", which uses the newer PKCS#12
+	// integrity format (PBMAC1).
+	// +kubebuilder:validation:Optional
+	Pkcs12Encoder *string `json:"pkcs12Encoder,omitempty" tf:"pkcs12_encoder,omitempty"`
+
+	// Password for encrypting the PKCS#12 archive when format is set to "pkcs12_bundle". If not provided, defaults to "changeit". It is recommended to use the default password and protect the file using other means or use a high-entropy password. Requires Vault 2.1+.
+	// Password for encrypting the PKCS#12
+	// archive when format is set to "pkcs12_bundle". If not provided,
+	// defaults to "changeit". It is recommended to use the default password
+	// and protect the file using other means or use a high-entropy password.
+	// +kubebuilder:validation:Optional
+	Pkcs12PasswordSecretRef *v2.LocalSecretKeySelector `json:"pkcs12PasswordSecretRef,omitempty" tf:"-"`
 
 	// If set to true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store. Default false.
 	// If true, the returned ca_chain field will not include any self-signed CA certificates. Useful if end-users already have the root CA in their trust store.

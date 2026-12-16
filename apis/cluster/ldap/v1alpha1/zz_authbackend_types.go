@@ -91,6 +91,9 @@ type AuthBackendInitParameters struct {
 	// The maximum amount of time in seconds Vault is allowed to complete a rotation once a scheduled rotation is triggered. Can only be used with rotation_schedule.
 	RotationWindow *float64 `json:"rotationWindow,omitempty" tf:"rotation_window,omitempty"`
 
+	// The LDAP schema to use when storing entry passwords. Valid schemas include openldap and ad.
+	Schema *string `json:"schema,omitempty" tf:"schema,omitempty"`
+
 	Starttls *bool `json:"starttls,omitempty" tf:"starttls,omitempty"`
 
 	TLSMaxVersion *string `json:"tlsMaxVersion,omitempty" tf:"tls_max_version,omitempty"`
@@ -219,6 +222,9 @@ type AuthBackendObservation struct {
 
 	// The maximum amount of time in seconds Vault is allowed to complete a rotation once a scheduled rotation is triggered. Can only be used with rotation_schedule.
 	RotationWindow *float64 `json:"rotationWindow,omitempty" tf:"rotation_window,omitempty"`
+
+	// The LDAP schema to use when storing entry passwords. Valid schemas include openldap and ad.
+	Schema *string `json:"schema,omitempty" tf:"schema,omitempty"`
 
 	Starttls *bool `json:"starttls,omitempty" tf:"starttls,omitempty"`
 
@@ -380,6 +386,10 @@ type AuthBackendParameters struct {
 	// The maximum amount of time in seconds Vault is allowed to complete a rotation once a scheduled rotation is triggered. Can only be used with rotation_schedule.
 	// +kubebuilder:validation:Optional
 	RotationWindow *float64 `json:"rotationWindow,omitempty" tf:"rotation_window,omitempty"`
+
+	// The LDAP schema to use when storing entry passwords. Valid schemas include openldap and ad.
+	// +kubebuilder:validation:Optional
+	Schema *string `json:"schema,omitempty" tf:"schema,omitempty"`
 
 	// +kubebuilder:validation:Optional
 	Starttls *bool `json:"starttls,omitempty" tf:"starttls,omitempty"`

@@ -67,9 +67,23 @@ spec:
                   customMetadata:
                     additionalProperties:
                       type: string
-                    description: Custom metadata to be associated with this alias.
+                    description: |-
+                      Custom metadata to be associated with this alias.
+                      Custom metadata to be associated with this alias.
                     type: object
                     x-kubernetes-map-type: granular
+                  externalId:
+                    description: |-
+                      Unique external identifier from the external IdP.
+                      Available only for Vault Enterprise.
+                      Unique external identifier from the external IdP.
+                    type: string
+                  issuer:
+                    description: |-
+                      Issuer name associated with this alias.
+                      Available only for Vault Enterprise.
+                      Issuer name associated with this alias.
+                    type: string
                   mountAccessor:
                     description: |-
                       Accessor of the mount to which the alias should belong to.
@@ -110,9 +124,23 @@ spec:
                   customMetadata:
                     additionalProperties:
                       type: string
-                    description: Custom metadata to be associated with this alias.
+                    description: |-
+                      Custom metadata to be associated with this alias.
+                      Custom metadata to be associated with this alias.
                     type: object
                     x-kubernetes-map-type: granular
+                  externalId:
+                    description: |-
+                      Unique external identifier from the external IdP.
+                      Available only for Vault Enterprise.
+                      Unique external identifier from the external IdP.
+                    type: string
+                  issuer:
+                    description: |-
+                      Issuer name associated with this alias.
+                      Available only for Vault Enterprise.
+                      Issuer name associated with this alias.
+                    type: string
                   mountAccessor:
                     description: |-
                       Accessor of the mount to which the alias should belong to.
@@ -216,11 +244,25 @@ spec:
                   customMetadata:
                     additionalProperties:
                       type: string
-                    description: Custom metadata to be associated with this alias.
+                    description: |-
+                      Custom metadata to be associated with this alias.
+                      Custom metadata to be associated with this alias.
                     type: object
                     x-kubernetes-map-type: granular
+                  externalId:
+                    description: |-
+                      Unique external identifier from the external IdP.
+                      Available only for Vault Enterprise.
+                      Unique external identifier from the external IdP.
+                    type: string
                   id:
                     description: ID of the entity alias.
+                    type: string
+                  issuer:
+                    description: |-
+                      Issuer name associated with this alias.
+                      Available only for Vault Enterprise.
+                      Issuer name associated with this alias.
                     type: string
                   mountAccessor:
                     description: |-

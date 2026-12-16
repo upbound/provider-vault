@@ -1,0 +1,31 @@
+apiVersion: aws.vault.upbound.io/v1alpha1
+kind: AuthBackendConfigIdentity
+metadata:
+  annotations:
+    meta.upbound.io/example-id: aws/v1alpha1/authbackendconfigidentity
+  labels:
+    testing.upbound.io/example-name: aws-authbackendconfigidentity
+  name: aws-authbackendconfigidentity
+spec:
+  forProvider:
+    backendSelector:
+      matchLabels:
+        testing.upbound.io/example-name: aws-authbackendconfigidentity
+    iamAlias: canonical_arn
+  providerConfigRef:
+    name: vault-provider-config
+---
+apiVersion: auth.vault.upbound.io/v1alpha1
+kind: Backend
+metadata:
+  annotations:
+    meta.upbound.io/example-id: aws/v1alpha1/authbackendconfigidentity
+  labels:
+    testing.upbound.io/example-name: aws-authbackendconfigidentity
+  name: aws-authbackendconfigidentity
+spec:
+  forProvider:
+    path: aws-uptest
+    type: aws
+  providerConfigRef:
+    name: vault-provider-config

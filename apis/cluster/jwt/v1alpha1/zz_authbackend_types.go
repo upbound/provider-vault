@@ -67,7 +67,7 @@ type AuthBackendInitParameters struct {
 	// Pass namespace in the OIDC state parameter instead of as a separate query parameter. With this setting, the allowed redirect URL(s) in Vault and on the provider side should not contain a namespace query parameter. This means only one redirect URL entry needs to be maintained on the OIDC provider side for all vault namespaces that will be authenticating against it. Defaults to true for new configs.
 	NamespaceInState *bool `json:"namespaceInState,omitempty" tf:"namespace_in_state,omitempty"`
 
-	// Client ID used for OIDC backends
+	// Client ID used for OIDC backends. Note: This field is stored in state. To accept an ephemeral value, use oidc_client_id_wo instead.
 	// Client ID used for OIDC
 	OidcClientID *string `json:"oidcClientId,omitempty" tf:"oidc_client_id,omitempty"`
 
@@ -113,6 +113,10 @@ type AuthBackendInitParameters struct {
 	// Type of auth backend. Should be one of jwt or oidc. Default - jwt
 	// Type of backend. Can be either 'jwt' or 'oidc'
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+
+	// A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments. Requires Vault 1.18+.
+	// A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments.
+	UnsupportedCriticalCertExtensions []*string `json:"unsupportedCriticalCertExtensions,omitempty" tf:"unsupported_critical_cert_extensions,omitempty"`
 }
 
 type AuthBackendObservation struct {
@@ -175,9 +179,13 @@ type AuthBackendObservation struct {
 	// Pass namespace in the OIDC state parameter instead of as a separate query parameter. With this setting, the allowed redirect URL(s) in Vault and on the provider side should not contain a namespace query parameter. This means only one redirect URL entry needs to be maintained on the OIDC provider side for all vault namespaces that will be authenticating against it. Defaults to true for new configs.
 	NamespaceInState *bool `json:"namespaceInState,omitempty" tf:"namespace_in_state,omitempty"`
 
-	// Client ID used for OIDC backends
+	// Client ID used for OIDC backends. Note: This field is stored in state. To accept an ephemeral value, use oidc_client_id_wo instead.
 	// Client ID used for OIDC
 	OidcClientID *string `json:"oidcClientId,omitempty" tf:"oidc_client_id,omitempty"`
+
+	// Version counter for the write-only oidc_client_id_wo field. Must be at least 1. Increment this value to trigger an update of the client ID in Vault. Required when using oidc_client_id_wo.
+	// Version counter for write-only oidc_client_id_wo field. Increment this value to force update of the client ID.
+	OidcClientIDWoVersion *float64 `json:"oidcClientIdWoVersion,omitempty" tf:"oidc_client_id_wo_version,omitempty"`
 
 	// Version counter for the write-only oidc_client_secret_wo field. Increment this value to trigger an update of the client secret in Vault. Required when using oidc_client_secret_wo.
 	// Version counter for write-only oidc_client_secret field. Increment this value to force update of the secret.
@@ -213,6 +221,10 @@ type AuthBackendObservation struct {
 	// Type of auth backend. Should be one of jwt or oidc. Default - jwt
 	// Type of backend. Can be either 'jwt' or 'oidc'
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+
+	// A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments. Requires Vault 1.18+.
+	// A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments.
+	UnsupportedCriticalCertExtensions []*string `json:"unsupportedCriticalCertExtensions,omitempty" tf:"unsupported_critical_cert_extensions,omitempty"`
 }
 
 type AuthBackendParameters struct {
@@ -281,7 +293,7 @@ type AuthBackendParameters struct {
 	// +kubebuilder:validation:Optional
 	NamespaceInState *bool `json:"namespaceInState,omitempty" tf:"namespace_in_state,omitempty"`
 
-	// Client ID used for OIDC backends
+	// Client ID used for OIDC backends. Note: This field is stored in state. To accept an ephemeral value, use oidc_client_id_wo instead.
 	// Client ID used for OIDC
 	// +kubebuilder:validation:Optional
 	OidcClientID *string `json:"oidcClientId,omitempty" tf:"oidc_client_id,omitempty"`
@@ -339,6 +351,11 @@ type AuthBackendParameters struct {
 	// Type of backend. Can be either 'jwt' or 'oidc'
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
+
+	// A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments. Requires Vault 1.18+.
+	// A list of ASN1 OIDs of certificate extensions marked Critical that are unsupported by Vault and should be ignored. This option should very rarely be needed except in specialized PKI environments.
+	// +kubebuilder:validation:Optional
+	UnsupportedCriticalCertExtensions []*string `json:"unsupportedCriticalCertExtensions,omitempty" tf:"unsupported_critical_cert_extensions,omitempty"`
 }
 
 type TuneInitParameters struct {

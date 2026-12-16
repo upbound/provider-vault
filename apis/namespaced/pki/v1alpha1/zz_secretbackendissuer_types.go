@@ -35,6 +35,10 @@ type SecretBackendIssuerInitParameters struct {
 	// Specifies the URL values for the CRL Distribution Points field.
 	CrlDistributionPoints []*string `json:"crlDistributionPoints,omitempty" tf:"crl_distribution_points,omitempty"`
 
+	// Specifies the URL values for the Delta CRL Distribution Points field. Requires Vault 1.20+.
+	// Specifies the URL values for the Delta CRL Distribution Points field.
+	DeltaCrlDistributionPoints []*string `json:"deltaCrlDistributionPoints,omitempty" tf:"delta_crl_distribution_points,omitempty"`
+
 	// This determines whether this
 	// issuer is able to issue certificates where the chain of trust (including the
 	// issued certificate) contain critical extensions not processed by Vault.
@@ -132,6 +136,10 @@ type SecretBackendIssuerObservation struct {
 	// Distribution Points field.
 	// Specifies the URL values for the CRL Distribution Points field.
 	CrlDistributionPoints []*string `json:"crlDistributionPoints,omitempty" tf:"crl_distribution_points,omitempty"`
+
+	// Specifies the URL values for the Delta CRL Distribution Points field. Requires Vault 1.20+.
+	// Specifies the URL values for the Delta CRL Distribution Points field.
+	DeltaCrlDistributionPoints []*string `json:"deltaCrlDistributionPoints,omitempty" tf:"delta_crl_distribution_points,omitempty"`
 
 	// This determines whether this
 	// issuer is able to issue certificates where the chain of trust (including the
@@ -238,6 +246,11 @@ type SecretBackendIssuerParameters struct {
 	// Specifies the URL values for the CRL Distribution Points field.
 	// +kubebuilder:validation:Optional
 	CrlDistributionPoints []*string `json:"crlDistributionPoints,omitempty" tf:"crl_distribution_points,omitempty"`
+
+	// Specifies the URL values for the Delta CRL Distribution Points field. Requires Vault 1.20+.
+	// Specifies the URL values for the Delta CRL Distribution Points field.
+	// +kubebuilder:validation:Optional
+	DeltaCrlDistributionPoints []*string `json:"deltaCrlDistributionPoints,omitempty" tf:"delta_crl_distribution_points,omitempty"`
 
 	// This determines whether this
 	// issuer is able to issue certificates where the chain of trust (including the

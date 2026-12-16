@@ -71,6 +71,15 @@ spec:
                       Command to execute the plugin, relative to the server's configured plugin_directory. Need to be set for non-enterprise plugin.
                       Command to execute the plugin, relative to the plugin_directory.
                     type: string
+                  download:
+                    description: |-
+                      If true, Vault downloads the plugin artifact from
+                      releases.hashicorp.com during registration instead of requiring it to be
+                      pre-staged in the server's plugin_directory. Only valid for official
+                      enterprise plugins (version ending in +ent). Requires Vault Enterprise
+                      1.20+ (beta feature). Defaults to false.
+                      Whether Vault should download the plugin artifact from releases.hashicorp.com when registering it. Vault Enterprise 1.20+ only, and only for official enterprise plugins (version ending in +ent).
+                    type: boolean
                   envSecretRef:
                     description: |-
                       List of additional environment variables to run the plugin with in KEY=VALUE form.
@@ -148,6 +157,15 @@ spec:
                       Command to execute the plugin, relative to the server's configured plugin_directory. Need to be set for non-enterprise plugin.
                       Command to execute the plugin, relative to the plugin_directory.
                     type: string
+                  download:
+                    description: |-
+                      If true, Vault downloads the plugin artifact from
+                      releases.hashicorp.com during registration instead of requiring it to be
+                      pre-staged in the server's plugin_directory. Only valid for official
+                      enterprise plugins (version ending in +ent). Requires Vault Enterprise
+                      1.20+ (beta feature). Defaults to false.
+                      Whether Vault should download the plugin artifact from releases.hashicorp.com when registering it. Vault Enterprise 1.20+ only, and only for official enterprise plugins (version ending in +ent).
+                    type: boolean
                   envSecretRef:
                     items:
                       type: string
@@ -269,6 +287,15 @@ spec:
                       Command to execute the plugin, relative to the server's configured plugin_directory. Need to be set for non-enterprise plugin.
                       Command to execute the plugin, relative to the plugin_directory.
                     type: string
+                  download:
+                    description: |-
+                      If true, Vault downloads the plugin artifact from
+                      releases.hashicorp.com during registration instead of requiring it to be
+                      pre-staged in the server's plugin_directory. Only valid for official
+                      enterprise plugins (version ending in +ent). Requires Vault Enterprise
+                      1.20+ (beta feature). Defaults to false.
+                      Whether Vault should download the plugin artifact from releases.hashicorp.com when registering it. Vault Enterprise 1.20+ only, and only for official enterprise plugins (version ending in +ent).
+                    type: boolean
                   id:
                     type: string
                   name:

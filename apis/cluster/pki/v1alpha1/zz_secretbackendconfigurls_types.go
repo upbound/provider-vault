@@ -33,6 +33,10 @@ type SecretBackendConfigUrlsInitParameters struct {
 	// Specifies the URL values for the CRL Distribution Points field.
 	CrlDistributionPoints []*string `json:"crlDistributionPoints,omitempty" tf:"crl_distribution_points,omitempty"`
 
+	// Specifies the URL values for the Delta CRL Distribution Points field. Requires Vault 1.20+.
+	// Specifies the URL values for the Delta CRL Distribution Points field.
+	DeltaCrlDistributionPoints []*string `json:"deltaCrlDistributionPoints,omitempty" tf:"delta_crl_distribution_points,omitempty"`
+
 	// Specifies that templating of AIA fields is allowed.
 	// Specifies that templating of AIA fields is allowed.
 	EnableTemplating *bool `json:"enableTemplating,omitempty" tf:"enable_templating,omitempty"`
@@ -62,6 +66,10 @@ type SecretBackendConfigUrlsObservation struct {
 	// Specifies the URL values for the CRL Distribution Points field.
 	// Specifies the URL values for the CRL Distribution Points field.
 	CrlDistributionPoints []*string `json:"crlDistributionPoints,omitempty" tf:"crl_distribution_points,omitempty"`
+
+	// Specifies the URL values for the Delta CRL Distribution Points field. Requires Vault 1.20+.
+	// Specifies the URL values for the Delta CRL Distribution Points field.
+	DeltaCrlDistributionPoints []*string `json:"deltaCrlDistributionPoints,omitempty" tf:"delta_crl_distribution_points,omitempty"`
 
 	// Specifies that templating of AIA fields is allowed.
 	// Specifies that templating of AIA fields is allowed.
@@ -106,6 +114,11 @@ type SecretBackendConfigUrlsParameters struct {
 	// Specifies the URL values for the CRL Distribution Points field.
 	// +kubebuilder:validation:Optional
 	CrlDistributionPoints []*string `json:"crlDistributionPoints,omitempty" tf:"crl_distribution_points,omitempty"`
+
+	// Specifies the URL values for the Delta CRL Distribution Points field. Requires Vault 1.20+.
+	// Specifies the URL values for the Delta CRL Distribution Points field.
+	// +kubebuilder:validation:Optional
+	DeltaCrlDistributionPoints []*string `json:"deltaCrlDistributionPoints,omitempty" tf:"delta_crl_distribution_points,omitempty"`
 
 	// Specifies that templating of AIA fields is allowed.
 	// Specifies that templating of AIA fields is allowed.

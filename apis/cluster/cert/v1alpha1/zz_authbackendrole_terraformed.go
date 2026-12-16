@@ -21,7 +21,7 @@ func (mg *AuthBackendRole) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this AuthBackendRole
 func (tr *AuthBackendRole) GetConnectionDetailsMapping() map[string]string {
-	return nil
+	return map[string]string{"certificate_wo": "status.atProvider.certificateWo"}
 }
 
 // GetObservation of this AuthBackendRole

@@ -20,8 +20,19 @@ type EntityAliasInitParameters struct {
 	CanonicalID *string `json:"canonicalId,omitempty" tf:"canonical_id,omitempty"`
 
 	// Custom metadata to be associated with this alias.
+	// Custom metadata to be associated with this alias.
 	// +mapType=granular
 	CustomMetadata map[string]*string `json:"customMetadata,omitempty" tf:"custom_metadata,omitempty"`
+
+	// Unique external identifier from the external IdP.
+	// Available only for Vault Enterprise.
+	// Unique external identifier from the external IdP.
+	ExternalID *string `json:"externalId,omitempty" tf:"external_id,omitempty"`
+
+	// Issuer name associated with this alias.
+	// Available only for Vault Enterprise.
+	// Issuer name associated with this alias.
+	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
 
 	// Accessor of the mount to which the alias should belong to.
 	// Mount accessor to which this alias belongs toMount accessor to which this alias belongs to.
@@ -46,11 +57,22 @@ type EntityAliasObservation struct {
 	CanonicalID *string `json:"canonicalId,omitempty" tf:"canonical_id,omitempty"`
 
 	// Custom metadata to be associated with this alias.
+	// Custom metadata to be associated with this alias.
 	// +mapType=granular
 	CustomMetadata map[string]*string `json:"customMetadata,omitempty" tf:"custom_metadata,omitempty"`
 
+	// Unique external identifier from the external IdP.
+	// Available only for Vault Enterprise.
+	// Unique external identifier from the external IdP.
+	ExternalID *string `json:"externalId,omitempty" tf:"external_id,omitempty"`
+
 	// ID of the entity alias.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
+
+	// Issuer name associated with this alias.
+	// Available only for Vault Enterprise.
+	// Issuer name associated with this alias.
+	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
 
 	// Accessor of the mount to which the alias should belong to.
 	// Mount accessor to which this alias belongs toMount accessor to which this alias belongs to.
@@ -76,9 +98,22 @@ type EntityAliasParameters struct {
 	CanonicalID *string `json:"canonicalId,omitempty" tf:"canonical_id,omitempty"`
 
 	// Custom metadata to be associated with this alias.
+	// Custom metadata to be associated with this alias.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	CustomMetadata map[string]*string `json:"customMetadata,omitempty" tf:"custom_metadata,omitempty"`
+
+	// Unique external identifier from the external IdP.
+	// Available only for Vault Enterprise.
+	// Unique external identifier from the external IdP.
+	// +kubebuilder:validation:Optional
+	ExternalID *string `json:"externalId,omitempty" tf:"external_id,omitempty"`
+
+	// Issuer name associated with this alias.
+	// Available only for Vault Enterprise.
+	// Issuer name associated with this alias.
+	// +kubebuilder:validation:Optional
+	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
 
 	// Accessor of the mount to which the alias should belong to.
 	// Mount accessor to which this alias belongs toMount accessor to which this alias belongs to.

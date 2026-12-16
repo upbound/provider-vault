@@ -204,6 +204,10 @@ spec:
                       to complete a rotation once a scheduled rotation is triggered.
                       Can only be used with rotation_schedule.
                     type: number
+                  schema:
+                    description: The LDAP schema to use when storing entry passwords.
+                      Valid schemas include openldap and ad.
+                    type: string
                   starttls:
                     type: boolean
                   tlsMaxVersion:
@@ -437,6 +441,10 @@ spec:
                       to complete a rotation once a scheduled rotation is triggered.
                       Can only be used with rotation_schedule.
                     type: number
+                  schema:
+                    description: The LDAP schema to use when storing entry passwords.
+                      Valid schemas include openldap and ad.
+                    type: string
                   starttls:
                     type: boolean
                   tlsMaxVersion:
@@ -705,6 +713,10 @@ spec:
                       to complete a rotation once a scheduled rotation is triggered.
                       Can only be used with rotation_schedule.
                     type: number
+                  schema:
+                    description: The LDAP schema to use when storing entry passwords.
+                      Valid schemas include openldap and ad.
+                    type: string
                   starttls:
                     type: boolean
                   tlsMaxVersion:

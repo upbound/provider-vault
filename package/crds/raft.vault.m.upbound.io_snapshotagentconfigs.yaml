@@ -63,7 +63,7 @@ spec:
                     description: |-
                       Have Vault automatically load the latest snapshot after it is written. This will replace the previously loaded snapshot. Note that this does not mean the snapshot is automatically applied to the cluster, it is just loaded and available for recovery operations.
                       Note: Not supported with storage_type = "local".
-                      Have Vault automatically load the latest snapshot after it is written. This will replace the previously loaded snapshot. Note that this does not mean the snapshot is automatically applied to the cluster, it is just loaded and available for recovery operations. Requires Vault Enterprise 1.21.0+. Not supported with storage_type = "local".
+                      Have Vault automatically load the latest snapshot after it is written. Note that this does not mean the snapshot is automatically applied to the cluster, it is just loaded and available for recovery operations. Requires Vault Enterprise 1.21.0+. Not supported with storage_type = "local".
                     type: boolean
                   awsAccessKeyId:
                     description: |-
@@ -117,6 +117,8 @@ spec:
                   awsSecretAccessKeySecretRef:
                     description: |-
                       AWS secret access key.
+                      Deprecated: use aws_secret_access_key_wo instead.
+                      Conflicts with aws_secret_access_key_wo.
                       AWS secret access key.
                     properties:
                       key:
@@ -258,9 +260,9 @@ spec:
                     description: |-
                       For storage_type = "local", the directory to
                       write the snapshots in. For cloud storage types, the bucket prefix to use.
-                      Types azure-s3 and google-gcs require a trailing / (slash).
+                      Types azure-blob and google-gcs require a trailing / (slash).
                       Types local and aws-s3 the trailing / is optional.
-                      The directory or bucket prefix to to use.
+                      The directory or bucket prefix to use.
                     type: string
                   retain:
                     description: |-
@@ -276,6 +278,8 @@ spec:
                       the selected storage_type and prefixed accordingly.
                       What storage service to send snapshots to. One of "local", "azure-blob", "aws-s3", or "google-gcs".
                     type: string
+                required:
+                - name
                 type: object
               initProvider:
                 description: |-
@@ -294,7 +298,7 @@ spec:
                     description: |-
                       Have Vault automatically load the latest snapshot after it is written. This will replace the previously loaded snapshot. Note that this does not mean the snapshot is automatically applied to the cluster, it is just loaded and available for recovery operations.
                       Note: Not supported with storage_type = "local".
-                      Have Vault automatically load the latest snapshot after it is written. This will replace the previously loaded snapshot. Note that this does not mean the snapshot is automatically applied to the cluster, it is just loaded and available for recovery operations. Requires Vault Enterprise 1.21.0+. Not supported with storage_type = "local".
+                      Have Vault automatically load the latest snapshot after it is written. Note that this does not mean the snapshot is automatically applied to the cluster, it is just loaded and available for recovery operations. Requires Vault Enterprise 1.21.0+. Not supported with storage_type = "local".
                     type: boolean
                   awsAccessKeyId:
                     description: |-
@@ -348,6 +352,8 @@ spec:
                   awsSecretAccessKeySecretRef:
                     description: |-
                       AWS secret access key.
+                      Deprecated: use aws_secret_access_key_wo instead.
+                      Conflicts with aws_secret_access_key_wo.
                       AWS secret access key.
                     properties:
                       key:
@@ -472,11 +478,6 @@ spec:
                       space left in this allowance.
                       The maximum space, in bytes, to use for snapshots.
                     type: number
-                  name:
-                    description: |-
-                      <required> – Name of the configuration to modify.
-                      Name of the snapshot agent configuration.
-                    type: string
                   namespace:
                     description: |-
                       The namespace to provision the resource in.
@@ -489,9 +490,9 @@ spec:
                     description: |-
                       For storage_type = "local", the directory to
                       write the snapshots in. For cloud storage types, the bucket prefix to use.
-                      Types azure-s3 and google-gcs require a trailing / (slash).
+                      Types azure-blob and google-gcs require a trailing / (slash).
                       Types local and aws-s3 the trailing / is optional.
-                      The directory or bucket prefix to to use.
+                      The directory or bucket prefix to use.
                     type: string
                   retain:
                     description: |-
@@ -571,10 +572,6 @@ spec:
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.intervalSeconds)
                 || (has(self.initProvider) && has(self.initProvider.intervalSeconds))'
-            - message: spec.forProvider.name is a required parameter
-              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
-                || (has(self.initProvider) && has(self.initProvider.name))'
             - message: spec.forProvider.pathPrefix is a required parameter
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.pathPrefix)
@@ -592,7 +589,7 @@ spec:
                     description: |-
                       Have Vault automatically load the latest snapshot after it is written. This will replace the previously loaded snapshot. Note that this does not mean the snapshot is automatically applied to the cluster, it is just loaded and available for recovery operations.
                       Note: Not supported with storage_type = "local".
-                      Have Vault automatically load the latest snapshot after it is written. This will replace the previously loaded snapshot. Note that this does not mean the snapshot is automatically applied to the cluster, it is just loaded and available for recovery operations. Requires Vault Enterprise 1.21.0+. Not supported with storage_type = "local".
+                      Have Vault automatically load the latest snapshot after it is written. Note that this does not mean the snapshot is automatically applied to the cluster, it is just loaded and available for recovery operations. Requires Vault Enterprise 1.21.0+. Not supported with storage_type = "local".
                     type: boolean
                   awsAccessKeyId:
                     description: |-
@@ -732,9 +729,9 @@ spec:
                     description: |-
                       For storage_type = "local", the directory to
                       write the snapshots in. For cloud storage types, the bucket prefix to use.
-                      Types azure-s3 and google-gcs require a trailing / (slash).
+                      Types azure-blob and google-gcs require a trailing / (slash).
                       Types local and aws-s3 the trailing / is optional.
-                      The directory or bucket prefix to to use.
+                      The directory or bucket prefix to use.
                     type: string
                   retain:
                     description: |-
@@ -742,6 +739,14 @@ spec:
                       snapshot, if there are more snapshots already stored than this number, the
                       oldest ones will be deleted.
                       How many snapshots are to be kept.
+                    type: number
+                  secretsWoVersion:
+                    description: |-
+                      Version used with write-only secrets.
+                      If omitted, the provider auto-manages this value and increments it when
+                      write-only secret values change. If set, you manage version increments
+                      manually.
+                      Version number for write-only secret updates. If not set, the provider automatically detects changes to write-only secrets using a SHA-256 hash stored in private state. If set manually, you control when the secret is updated by incrementing this value.
                     type: number
                   storageType:
                     description: |-

@@ -308,6 +308,11 @@ func (in *PluginInitParameters) DeepCopyInto(out *PluginInitParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.Download != nil {
+		in, out := &in.Download, &out.Download
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Env != nil {
 		in, out := &in.Env, &out.Env
 		*out = make([]*string, len(*in))
@@ -412,6 +417,11 @@ func (in *PluginObservation) DeepCopyInto(out *PluginObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.Download != nil {
+		in, out := &in.Download, &out.Download
+		*out = new(bool)
+		**out = **in
+	}
 	if in.ID != nil {
 		in, out := &in.ID, &out.ID
 		*out = new(string)
@@ -476,6 +486,11 @@ func (in *PluginParameters) DeepCopyInto(out *PluginParameters) {
 	if in.Command != nil {
 		in, out := &in.Command, &out.Command
 		*out = new(string)
+		**out = **in
+	}
+	if in.Download != nil {
+		in, out := &in.Download, &out.Download
+		*out = new(bool)
 		**out = **in
 	}
 	if in.EnvSecretRef != nil {
